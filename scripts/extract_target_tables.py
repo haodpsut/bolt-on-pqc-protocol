@@ -1,0 +1,171 @@
+"""Trich Bang III, IV, V cua bai dich TU PDF, va tinh moi hieu so tu do.
+
+⛔ VI SAO TEP NAY TON TAI — mot loi that, cua chinh toi, ngay 24/08/2026.
+Ghi chu buoc 0 chep TAY so tham so tu bang cua bai dich va ghi "+152". Toi da dung
+con so do de suy nguoc ra ansatz, viet ca mot khoi mo phong 152 tham so, cho no qua
+bon cong kiem, va MOI CONG DEU BAO PASS — vi moi cong chi hoi "cai dat co khop dac
+ta khong", khong cong nao hoi "dac ta co khop BAI GOC khong".
+
+Trich tu dong moi lo ra: 23.518.923 -> 23.519.003 = **+80**, khong phai 152. Con so
+152 la co that nhung o BANG KHAC (Bang IV, DeepSense).
+
+Day dung lop loi da ghi trong so tay: so headline phai co MOT CHO O. Cho o cua moi
+con so thuoc bai dich la tep nay. Go tay mot con so cua ho o bat ky cho nao khac deu
+la loi, ke ca trong ghi chu.
+
+⭐ VA CHINH VIEC TRICH TU DONG LAI SINH RA MOT PHAT HIEN:
+hieu `Quantum-KAN-X` tru `KAN-X` KHONG NHU NHAU giua cac bang cua chinh ho:
+    Bang III (RSSCN7)    +80        Bang V (GenSC-6G)   +80        Bang IV (DeepSense) +152
+trong khi bai mo ta DUY NHAT mot mo-dun 8 qubit 10 lop dung chung cho moi thi nghiem.
+Bang tham so cua ho ngu y HAI mach khac nhau. Bai khong khai su khac biet nay o dau.
+"""
+from __future__ import annotations
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PDF = ROOT.parent / "target-paper-TNSE-2026.pdf"
+
+MODELS = ["ResNet50", "KAN-ResNet50", "Quantum-KAN-ResNet50",
+          "SwinT", "KAN-SwinT", "Quantum-KAN-SwinT"]
+# Bang -> (nhan bo du lieu, chi so cot DO CHINH XAC TREN TAP KIEM TRA, ten cot).
+#
+# ⛔ PHAI KHAI TUNG BANG. Ba bang co ba bo cot KHAC NHAU va cot dau tien KHONG phai
+# lucnao cung la do chinh xac kiem tra:
+#     Bang III  Parameter | Accuracy | Precision | Recall | F1 | Loss      -> cot 0
+#     Bang IV   Parameter | Top-1 | Top-2 | Top-3 | Loss                   -> cot 0
+#     Bang V    Parameter | Training | Validation | Test | Training Loss   -> cot 2  ⭐
+# Lan chay dau tien toi lay cot 0 cho ca ba, tuc lay do chinh xac HUAN LUYEN cho
+# Bang V, va no cho hieu +1,05 / -0,55 thay vi +7,24 / -2,15 that su. Cung lop loi
+# nhu vu "+152": mot chi so cot sai khong lam chuong trinh do, no chi lam so sai.
+TABLES = {"III": ("RSSCN7", 0, "Accuracy"),
+          "IV": ("DeepSense 6G", 0, "Top-1"),
+          "V": ("GenSC-6G", 2, "Test")}
+LINE = re.compile(
+    r"^\s*(Quantum-KAN-ResNet50|Quantum-KAN-SwinT|KAN-ResNet50|KAN-SwinT|ResNet50|SwinT)"
+    r"\s+([\d,]{7,})\s+(.*)$")
+
+
+def main():
+    if not PDF.exists():
+        print("  ⛔ khong thay %s" % PDF)
+        return 1
+    txt = subprocess.run(["pdftotext", "-layout", str(PDF), "-"],
+                         capture_output=True, text=True).stdout
+    lines = txt.splitlines()
+
+    # vi tri moi TABLE n
+    marks = []
+    for i, L in enumerate(lines):
+        m = re.match(r"\s*TABLE ([IVX]+)\s*$", L)
+        if m:
+            marks.append((i, m.group(1)))
+    marks.append((len(lines), "END"))
+
+    out, flags = {}, []
+    for k in range(len(marks) - 1):
+        i, num = marks[k]
+        if num not in TABLES:
+            continue
+        blk = lines[i:marks[k + 1][0]]
+        rows = []
+        for L in blk:
+            m = LINE.match(L)
+            if not m:
+                continue
+            nums = re.findall(r"\d\.\d+", m.group(3))
+            rows.append({"model": m.group(1),
+                         "params": int(m.group(2).replace(",", "")),
+                         "metrics": [float(x) for x in nums]})
+        if rows:
+            nm, col, cn = TABLES[num]
+            out.setdefault(num, {"dataset": nm, "acc_col": col,
+                                 "acc_col_name": cn, "rows": []})["rows"] += rows
+
+    print("=" * 84)
+    print("  TRICH BANG CUA BAI DICH TU PDF  (khong go tay mot con so nao)")
+    print("=" * 84)
+
+    deltas, alld = {}, []
+    for num in ("III", "IV", "V"):
+        if num not in out:
+            print("\n  ⛔ khong doc duoc Bang %s" % num)
+            flags.append("thieu Bang %s" % num)
+            continue
+        rows = out[num]["rows"]
+        col = out[num]["acc_col"]
+        print("\n  ── Bang %s: %s  (%d dong, cot do chinh xac = \"%s\") ──"
+              % (num, out[num]["dataset"], len(rows), out[num]["acc_col_name"]))
+        by = {}
+        for r in rows:
+            by.setdefault(r["model"], []).append(r)
+        for m in MODELS:
+            for r in by.get(m, []):
+                print("     %-24s %12s   %s" % (m, "{:,}".format(r["params"]),
+                                                " ".join("%.4f" % x for x in r["metrics"][:4])))
+        # hieu so, tinh RIENG cho tung khoi (Bang IV co ba kich ban)
+        for bb, kan, q in (("ResNet50", "KAN-ResNet50", "Quantum-KAN-ResNet50"),
+                           ("SwinT", "KAN-SwinT", "Quantum-KAN-SwinT")):
+            if kan not in by or q not in by:
+                continue
+            for a, b in zip(by[kan], by[q]):
+                dp = b["params"] - a["params"]
+                deltas.setdefault(dp, []).append("Bang %s / %s" % (num, bb))
+        # hieu do chinh xac: PQC dong gop gi khi so DUNG xuong song
+        print("     hieu do chinh xac Quantum-KAN-X tru KAN-X (pp), phep so DUY NHAT co lap PQC:")
+        for bb, kan, q in (("ResNet50", "KAN-ResNet50", "Quantum-KAN-ResNet50"),
+                           ("SwinT", "KAN-SwinT", "Quantum-KAN-SwinT")):
+            if kan not in by or q not in by:
+                continue
+            for a, b in zip(by[kan], by[q]):
+                if len(a["metrics"]) > col and len(b["metrics"]) > col:
+                    d = 100 * (b["metrics"][col] - a["metrics"][col])
+                    alld.append((num, bb, d))
+                    print("        %-10s %+6.2f" % (bb, d))
+
+    # ⭐ CONG: hieu tham so cua mo-dun luong tu co NHAT QUAN khong
+    print("\n" + "=" * 84)
+    print("  ⭐ CONG: mo-dun PQC them BAO NHIEU tham so — co nhat quan giua cac bang khong")
+    print("=" * 84)
+    for dp in sorted(deltas):
+        print("     +%-4d  <-  %s" % (dp, ", ".join(deltas[dp])))
+    if len(deltas) > 1:
+        print("\n  ⛔ KHONG NHAT QUAN: bai mo ta DUY NHAT mot mo-dun 8 qubit 10 lop,")
+        print("     nhung bang tham so cua chinh ho ngu y %d mach khac nhau: %s"
+              % (len(deltas), sorted(deltas)))
+        print("     +80 = 10 lop x 8 qubit x 1 goc quay, rang buoc KHONG tham so")
+        print("     +152 = 80 + 9 x 8, tuc rang buoc CO tham so")
+        print("     Bai khong khai su khac biet nay o dau. => PHAT HIEN, khong phai loi cua ta.")
+    else:
+        print("\n  ✅ nhat quan: %d tham so o moi bang" % list(deltas)[0])
+
+    neg = sum(1 for _, _, d in alld if d < 0)
+    zer = sum(1 for _, _, d in alld if d == 0)
+    pos = sum(1 for _, _, d in alld if d > 0)
+    print("\n" + "=" * 84)
+    print("  ⭐ TONG: PQC dong gop gi, tren TAT CA %d o co lap duoc no" % len(alld))
+    print("=" * 84)
+    print("     AM %d o · BANG 0 %d o · DUONG %d o" % (neg, zer, pos))
+    print("     bien do: tu %+.2f den %+.2f pp"
+          % (min(d for _, _, d in alld), max(d for _, _, d in alld)))
+    print("     Cau tong ket cua bai: PQC \"further boosts accuracy\".")
+    print("     Bai so Quantum-KAN-X voi xuong song TRAN, khong so voi KAN-X.")
+
+    (ROOT / "results").mkdir(parents=True, exist_ok=True)
+    (ROOT / "results" / "target_tables.json").write_text(
+        json.dumps({"tables": out,
+                    "pqc_param_deltas": {str(k): v for k, v in deltas.items()},
+                    "pqc_acc_deltas_pp": [{"table": a, "backbone": b, "delta_pp": round(d, 2)}
+                                          for a, b, d in alld],
+                    "summary": {"n_cells": len(alld), "negative": neg,
+                                "zero": zer, "positive": pos}},
+                   indent=2, ensure_ascii=False), encoding="utf-8")
+    print("\n  ✅ ghi results/target_tables.json — CHO O DUY NHAT cua moi so thuoc bai dich")
+    return 1 if flags else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

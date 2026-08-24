@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+# cache anh 551 MB: sinh lai duoc bang scripts/prep_cache.py
+results/rsscn7_256.pt
+# chi muc tro toi duong dan cache HuggingFace tren MAY NAY, khong mang di duoc
+results/rsscn7_index.json
+data/
+results/sweep.log

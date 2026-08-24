@@ -1,0 +1,405 @@
+{
+  "tables": {
+    "III": {
+      "dataset": "RSSCN7",
+      "acc_col": 0,
+      "acc_col_name": "Accuracy",
+      "rows": [
+        {
+          "model": "ResNet50",
+          "params": 23518277,
+          "metrics": [
+            0.8446,
+            0.8473,
+            0.8446,
+            0.8447,
+            0.6185
+          ]
+        },
+        {
+          "model": "KAN-ResNet50",
+          "params": 23518923,
+          "metrics": [
+            0.8482,
+            0.8516,
+            0.8482,
+            0.8474,
+            0.563
+          ]
+        },
+        {
+          "model": "Quantum-KAN-ResNet50",
+          "params": 23519003,
+          "metrics": [
+            0.8464,
+            0.848,
+            0.8464,
+            0.8463,
+            0.5547
+          ]
+        },
+        {
+          "model": "SwinT",
+          "params": 27581999,
+          "metrics": [
+            0.8571,
+            0.855,
+            0.8562,
+            0.8553,
+            0.5535
+          ]
+        },
+        {
+          "model": "KAN-SwinT",
+          "params": 27582911,
+          "metrics": [
+            0.8589,
+            0.8565,
+            0.8579,
+            0.8566,
+            0.5071
+          ]
+        },
+        {
+          "model": "Quantum-KAN-SwinT",
+          "params": 27582991,
+          "metrics": [
+            0.8696,
+            0.8698,
+            0.8693,
+            0.8671,
+            0.5446
+          ]
+        }
+      ]
+    },
+    "IV": {
+      "dataset": "DeepSense 6G",
+      "acc_col": 0,
+      "acc_col_name": "Top-1",
+      "rows": [
+        {
+          "model": "ResNet50",
+          "params": 23562056,
+          "metrics": [
+            0.3716,
+            0.7541,
+            0.8579,
+            0.2727
+          ]
+        },
+        {
+          "model": "KAN-ResNet50",
+          "params": 23562702,
+          "metrics": [
+            0.4317,
+            0.776,
+            0.9016,
+            0.2635
+          ]
+        },
+        {
+          "model": "Quantum-KAN-ResNet50",
+          "params": 23562854,
+          "metrics": [
+            0.4208,
+            0.776,
+            0.8689,
+            0.263
+          ]
+        },
+        {
+          "model": "SwinT",
+          "params": 38613810,
+          "metrics": [
+            0.4317,
+            0.776,
+            0.8798,
+            0.2626
+          ]
+        },
+        {
+          "model": "KAN-SwinT",
+          "params": 38614722,
+          "metrics": [
+            0.4317,
+            0.776,
+            0.8798,
+            0.2626
+          ]
+        },
+        {
+          "model": "Quantum-KAN-SwinT",
+          "params": 38614874,
+          "metrics": [
+            0.4317,
+            0.776,
+            0.8798,
+            0.2659
+          ]
+        },
+        {
+          "model": "ResNet50",
+          "params": 23562056,
+          "metrics": [
+            0.5569,
+            0.849,
+            0.9567,
+            0.2987
+          ]
+        },
+        {
+          "model": "KAN-ResNet50",
+          "params": 23562702,
+          "metrics": [
+            0.5631,
+            0.8379,
+            0.9431,
+            0.2563
+          ]
+        },
+        {
+          "model": "Quantum-KAN-ResNet50",
+          "params": 23562854,
+          "metrics": [
+            0.5545,
+            0.8465,
+            0.9431,
+            0.3184
+          ]
+        },
+        {
+          "model": "SwinT",
+          "params": 38613810,
+          "metrics": [
+            0.5718,
+            0.8478,
+            0.9592,
+            0.2175
+          ]
+        },
+        {
+          "model": "KAN-SwinT",
+          "params": 38614722,
+          "metrics": [
+            0.5978,
+            0.8713,
+            0.9703,
+            0.2197
+          ]
+        },
+        {
+          "model": "Quantum-KAN-SwinT",
+          "params": 38614874,
+          "metrics": [
+            0.5804,
+            0.8589,
+            0.9604,
+            0.2152
+          ]
+        },
+        {
+          "model": "ResNet50",
+          "params": 23562056,
+          "metrics": [
+            0.5084,
+            0.7819,
+            0.901,
+            0.2711
+          ]
+        },
+        {
+          "model": "KAN-ResNet50",
+          "params": 23562702,
+          "metrics": [
+            0.5243,
+            0.7768,
+            0.9102,
+            0.2561
+          ]
+        },
+        {
+          "model": "Quantum-KAN-ResNet50",
+          "params": 23562854,
+          "metrics": [
+            0.4874,
+            0.7559,
+            0.8901,
+            0.2739
+          ]
+        },
+        {
+          "model": "SwinT",
+          "params": 38613810,
+          "metrics": [
+            0.4924,
+            0.7827,
+            0.9027,
+            0.2519
+          ]
+        },
+        {
+          "model": "KAN-SwinT",
+          "params": 38614722,
+          "metrics": [
+            0.5109,
+            0.7961,
+            0.9169,
+            0.2471
+          ]
+        },
+        {
+          "model": "Quantum-KAN-SwinT",
+          "params": 38614874,
+          "metrics": [
+            0.5101,
+            0.7911,
+            0.9169,
+            0.2489
+          ]
+        }
+      ]
+    },
+    "V": {
+      "dataset": "GenSC-6G",
+      "acc_col": 2,
+      "acc_col_name": "Test",
+      "rows": [
+        {
+          "model": "ResNet50",
+          "params": 23518277,
+          "metrics": [
+            0.99677,
+            0.78516,
+            0.64635,
+            0.03213
+          ]
+        },
+        {
+          "model": "KAN-ResNet50",
+          "params": 23518923,
+          "metrics": [
+            0.98086,
+            0.8125,
+            0.61146,
+            0.08061
+          ]
+        },
+        {
+          "model": "Quantum-KAN-ResNet50",
+          "params": 23519003,
+          "metrics": [
+            0.99138,
+            0.79688,
+            0.68385,
+            0.05015
+          ]
+        },
+        {
+          "model": "SwinT",
+          "params": 27581999,
+          "metrics": [
+            0.99452,
+            0.70614,
+            0.6129,
+            0.04967
+          ]
+        },
+        {
+          "model": "KAN-SwinT",
+          "params": 27582911,
+          "metrics": [
+            0.99671,
+            0.74123,
+            0.63441,
+            0.02767
+          ]
+        },
+        {
+          "model": "Quantum-KAN-SwinT",
+          "params": 27582991,
+          "metrics": [
+            0.99123,
+            0.74561,
+            0.6129,
+            0.06569
+          ]
+        }
+      ]
+    }
+  },
+  "pqc_param_deltas": {
+    "80": [
+      "Bang III / ResNet50",
+      "Bang III / SwinT",
+      "Bang V / ResNet50",
+      "Bang V / SwinT"
+    ],
+    "152": [
+      "Bang IV / ResNet50",
+      "Bang IV / ResNet50",
+      "Bang IV / ResNet50",
+      "Bang IV / SwinT",
+      "Bang IV / SwinT",
+      "Bang IV / SwinT"
+    ]
+  },
+  "pqc_acc_deltas_pp": [
+    {
+      "table": "III",
+      "backbone": "ResNet50",
+      "delta_pp": -0.18
+    },
+    {
+      "table": "III",
+      "backbone": "SwinT",
+      "delta_pp": 1.07
+    },
+    {
+      "table": "IV",
+      "backbone": "ResNet50",
+      "delta_pp": -1.09
+    },
+    {
+      "table": "IV",
+      "backbone": "ResNet50",
+      "delta_pp": -0.86
+    },
+    {
+      "table": "IV",
+      "backbone": "ResNet50",
+      "delta_pp": -3.69
+    },
+    {
+      "table": "IV",
+      "backbone": "SwinT",
+      "delta_pp": 0.0
+    },
+    {
+      "table": "IV",
+      "backbone": "SwinT",
+      "delta_pp": -1.74
+    },
+    {
+      "table": "IV",
+      "backbone": "SwinT",
+      "delta_pp": -0.08
+    },
+    {
+      "table": "V",
+      "backbone": "ResNet50",
+      "delta_pp": 7.24
+    },
+    {
+      "table": "V",
+      "backbone": "SwinT",
+      "delta_pp": -2.15
+    }
+  ],
+  "summary": {
+    "n_cells": 10,
+    "negative": 7,
+    "zero": 1,
+    "positive": 2
+  }
+}

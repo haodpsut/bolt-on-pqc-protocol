@@ -1,0 +1,30 @@
+{
+  "source": "huggingface:blanchon/RSSCN7",
+  "snapshot_dir": "/Users/agentra/.cache/huggingface/hub/datasets--blanchon--RSSCN7/snapshots/b2945b3547480de95ee6440c8894c20c598d8f97/data",
+  "n_images": 2800,
+  "n_classes": 7,
+  "classes": [
+    "aGrass",
+    "bField",
+    "cIndustry",
+    "dRiverLake",
+    "eForest",
+    "fResident",
+    "gParking"
+  ],
+  "per_class": {
+    "aGrass": 400,
+    "bField": 400,
+    "cIndustry": 400,
+    "dRiverLake": 400,
+    "eForest": 400,
+    "fResident": 400,
+    "gParking": 400
+  },
+  "native_size_sample": [
+    "400x400"
+  ],
+  "excluded": "thumbnail.png o goc snapshot, khong phai anh du lieu",
+  "input_size_we_chose": 224,
+  "note": "Bai dich KHONG khai co anh dau vao. 224x224 la lua chon cua CHUNG TOI (chuan ResNet50/ImageNet), phai khai trong bai nhu mot bien tu quyet."
+}
