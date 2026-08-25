@@ -113,6 +113,21 @@ def main():
            else "cuda" if torch.cuda.is_available() else "cpu")
     mean, std = MEAN.to(dev), STD.to(dev)
 
+    # ⛔ DA THU mmap=True LUC 17:10 VA DA DAO LAI LUC 20:12. GHI LAI DE KHONG THU LAI.
+    #
+    # Trieu chung: 2 trong 150 epoch mat 1024s va 754s thay vi 41s (bao page-in, swap
+    # dang o 87%). Toi doi sang anh xa bo nho de bo 551 MB thuong tru moi lan chay.
+    # Toi CO kiem 200 anh ngau nhien va chung khop tung byte, nen phep doi la DUNG VE
+    # DU LIEU. Nhung toi KHONG DO TOC DO truoc khi doi.
+    #
+    # Ket qua do duoc: mmap lam MOI epoch mat 418s thay vi 41s — cham deu 10 lan, vi
+    # moi lo du lieu truy cap NGAU NHIEN vao 2.800 anh nen sinh doc dia lien tuc. Doi
+    # ~30 phut mat rai rac lay ~5,8 gio mat deu. Tinh ra la doi 44 phut/lan chay lay
+    # 348 phut/lan chay.
+    #
+    # BAI HOC: "dung ve du lieu" khong ket luan duoc gi ve chi phi. Phep kiem toi chay
+    # (khop tung byte) tra loi dung cau hoi no duoc hoi, va cau do khong phai cau quan
+    # trong. Nap vao RAM va chiu vai lan dung la lua chon dung.
     c = torch.load(ROOT / "results" / "rsscn7_256.pt")
     X, y, classes, labels = c["X"], c["y"], c["classes"], c["labels"]
     tr, te = split_80_20(labels, classes, a.seed)

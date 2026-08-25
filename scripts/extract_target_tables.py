@@ -190,6 +190,31 @@ def main():
         return 1
     print("     kiem ten: 0/%d macro chua chu so ✅" % (len(M) - 2))
 
+    # ── ⭐ quy hieu ung ra SO ANH KIEM TRA ──────────────────────────────────
+    # RSSCN7 co 2.800 anh; bai khai chia 80/20 nen tap kiem tra co 560 anh, tuc mot
+    # anh doi nhan = 0,179 pp. Day la don vi TU NHIEN cua bai toan, va no lam ro cai
+    # ma don vi phan tram che di. Kiem duoc: 4/6 gia tri cua Bang III roi dung vao
+    # luoi 1/560 trong sai so 0,03 anh, nen cach quy nay khong phai suy dien.
+    NTEST = 560
+    b3 = {r["model"]: r["metrics"][0] for r in out["III"]["rows"]}
+    print("\n" + "=" * 84)
+    print("  ⭐ HIEU UNG QUY RA SO ANH (RSSCN7: %d anh kiem tra, 1 anh = %.3f pp)"
+          % (NTEST, 100.0 / NTEST))
+    print("=" * 84)
+    imgs = {}
+    for bb, kan, q in (("ResNet50", "KAN-ResNet50", "Quantum-KAN-ResNet50"),
+                       ("SwinT", "KAN-SwinT", "Quantum-KAN-SwinT")):
+        if kan in b3 and q in b3:
+            n = (b3[q] - b3[kan]) * NTEST
+            imgs[bb] = n
+            print("     PQC tren %-10s %+6.2f pp  =  %+5.2f anh" % (bb, 100*(b3[q]-b3[kan]), n))
+    M += ["\\newcommand{\\tgtNtest}{%d}" % NTEST,
+          "\\newcommand{\\tgtOneImage}{%.3f}" % (100.0 / NTEST)]
+    for bb, n in imgs.items():
+        M.append("\\newcommand{\\tgtImg%s}{%.0f}" % (bb.replace("50", ""), abs(round(n))))
+    (ROOT / "results" / "tables" / "target_macros.tex").write_text(
+        "\n".join(M) + "\n", encoding="utf-8")
+
     (ROOT / "results").mkdir(parents=True, exist_ok=True)
     (ROOT / "results" / "target_tables.json").write_text(
         json.dumps({"tables": out,

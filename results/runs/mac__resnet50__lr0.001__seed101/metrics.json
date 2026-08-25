@@ -1,0 +1,30 @@
+{
+  "variant": "resnet50",
+  "seed": 101,
+  "tag": "main",
+  "device": "mps",
+  "n_params": 23522375,
+  "epochs": 50,
+  "batch": 32,
+  "lr": 0.001,
+  "pretrained": true,
+  "img_size": 224,
+  "cache_size": 256,
+  "n_train": 2240,
+  "n_test": 560,
+  "classes": [
+    "aGrass",
+    "bField",
+    "cIndustry",
+    "dRiverLake",
+    "eForest",
+    "fResident",
+    "gParking"
+  ],
+  "acc_final": 0.9446428571428571,
+  "acc_best": 0.9482142857142857,
+  "acc_mean_last5": 0.9417857142857142,
+  "wall_sec": 2043.1,
+  "torch": "2.8.0",
+  "platform": "macOS-26.3-arm64-arm-64bit"
+}

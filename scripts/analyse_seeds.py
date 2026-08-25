@@ -33,11 +33,30 @@ VAR = ["resnet50", "kan_resnet50", "qkan_resnet50",
 NICE = {"resnet50": "ResNet50", "kan_resnet50": "KAN-ResNet50",
         "qkan_resnet50": "Quantum-KAN-ResNet50",
         "qkan_frozen_resnet50": "Q-KAN (mach DONG BANG)",
-        "ckan_resnet50": "C-KAN (null co dien, 152 t.s.)"}
+        "ckan_resnet50": "C-KAN (null co dien, 80 t.s.)"}
 METRIC = "acc_final"
 
-# Chenh lech ma bai dich DIEN GIAI, tu Bang III va IV cua chinh ho (don vi pp).
-PAPER_DELTAS = [-1.09, 0.00, -0.86, -1.74, -3.69, -0.08, -0.18, 1.07]
+# ⛔ TEN MACRO KHONG DUOC CHUA CHU SO. `\accresnet50` la ten KHONG HOP LE: LaTeX doc
+# no thanh `\accresnet` roi bo lai "50" lam van ban lac. Day la loi da lam vo preamble
+# IoT-J ngay 21/08 (trang dau con 9 tu, moi cong bao PASS vi chung doc canh bao chu
+# khong doc dong loi). Toi vua lap lai no lan thu ba trong ngay: cong kiem ten CO trong
+# extract_target_tables.py nhung toi quen dat vao day. Nay ca hai deu co.
+KEY = {"resnet50": "ResNet", "kan_resnet50": "KanResNet",
+       "qkan_resnet50": "QkanResNet", "qkan_frozen_resnet50": "QkanFrozenResNet",
+       "ckan_resnet50": "CkanResNet"}
+
+def paper_deltas():
+    """Chenh lech ma bai dich DIEN GIAI — DOC TU TEP TRICH, khong go tay.
+
+    ⛔ Ban dau day la mot danh sach 8 so go tay trong ma nguon. No SAI theo hai duong:
+    thieu ca Bang V (nen 8 o thay vi 10), va cac gia tri lay tu ghi chu chep tay chu
+    khong tu PDF. Dung lop loi ma chinh bai nay di bat, nam ngay trong cong do no.
+    Nay doc tu results/target_tables.json, do extract_target_tables.py sinh tu PDF.
+    """
+    f = ROOT / "results" / "target_tables.json"
+    if not f.exists():
+        raise SystemExit("  ⛔ thieu target_tables.json — chay extract_target_tables.py truoc")
+    return [r["delta_pp"] for r in json.loads(f.read_text())["pqc_acc_deltas_pp"]]
 
 
 def load():
@@ -133,6 +152,26 @@ def wilcoxon_p(d):
     return min(1.0, cnt / (1 << n))
 
 
+def holm(ps):
+    """Holm-Bonferroni. Tra ve nguong cho tung phep va co qua khong.
+
+    VI SAO BAT BUOC. Bai nay di bat loi quy cong o bai khac; neu no bao cao 4 phep so
+    roi khoanh cai co p nho nhat va goi la "co y nghia", no pham dung lop loi do o
+    dang khac. Bon phep so voi alpha 0,05: Bonferroni thang doi p < 0,0125.
+    Holm chat che nhung it bao thu hon, va la lua chon chuan.
+    """
+    m = len(ps)
+    order = sorted(range(m), key=lambda i: ps[i])
+    thr = [0.0] * m
+    ok = [False] * m
+    prev_ok = True
+    for rank, i in enumerate(order):
+        thr[i] = 0.05 / (m - rank)
+        prev_ok = prev_ok and ps[i] <= thr[i]
+        ok[i] = prev_ok
+    return thr, ok
+
+
 def main():
     d = load()
     have = {v: sorted(d[v]) for v in VAR}
@@ -163,11 +202,12 @@ def main():
               % (NICE[v], len(a), st.mean(a), sd, min(a), max(a), max(a) - min(a)))
 
     # ─────────── ⭐ doi chieu voi chenh lech bai dich dien giai ─────────────
-    mx = max(abs(x) for x in PAPER_DELTAS)
-    typ = st.median([abs(x) for x in PAPER_DELTAS])
+    pd_ = paper_deltas()
+    mx = max(abs(x) for x in pd_)
+    typ = st.median([abs(x) for x in pd_])
     sd_med = st.median(list(sds.values()))
     print("\n  ── ⭐ phep doi chieu QUYET DINH ──")
-    print("     chenh lech bai dich DIEN GIAI (8 o, tu Bang III+IV cua ho):")
+    print("     chenh lech bai dich DIEN GIAI (%d o, trich tu PDF cua ho):" % len(pd_))
     print("        lon nhat |%.2f| pp,  trung vi |%.2f| pp" % (mx, typ))
     print("     do lech chuan GIUA SEED do duoc o day: trung vi %.2f pp" % sd_med)
     if sd_med > 0:
@@ -177,8 +217,8 @@ def main():
     # ─────────── bang 2: bon phep so ghep cap ──────────────────────────────
     PAIRS = [("kan_resnet50", "resnet50", "lop KAN dong gop gi"),
              ("qkan_resnet50", "kan_resnet50", "⭐ PQC dong gop gi (bai dich KHONG lam phep nay)"),
-             ("qkan_resnet50", "ckan_resnet50", "tinh LUONG TU, khi so t.s. bang nhau"),
-             ("qkan_resnet50", "qkan_frozen_resnet50", "viec HOC 152 t.s. do")]
+             ("qkan_resnet50", "ckan_resnet50", "tinh LUONG TU, khi so tham so BANG NHAU"),
+             ("qkan_resnet50", "qkan_frozen_resnet50", "viec HOC 80 tham so mach do")]
     print("\n  ── bang 2: phep so GHEP CAP theo seed ──")
     print("  %-46s %2s %8s %18s %8s %8s %6s" %
           ("co lap cai gi", "n", "hieu", "KTC 95%", "p(t)", "p(W)", "thang"))
@@ -197,29 +237,145 @@ def main():
               % (why, len(sp), st.mean(diff), lo, hi, pt, pw, win, len(sp)))
         rows.append((A, B, why, sp, diff, lo, hi, pt, pw, win))
 
+    # ─────────── da phep kiem: Holm-Bonferroni tren 4 phep so ──────────────
+    if rows:
+        thr, ok = holm([r[7] for r in rows])          # r[7] = p(t)
+        thrw, okw = holm([r[8] for r in rows])        # r[8] = p(Wilcoxon)
+        print("\n  ── DA PHEP KIEM: Holm-Bonferroni tren %d phep so ──" % len(rows))
+        print("  %-46s %8s %10s %6s %8s %10s %6s"
+              % ("", "p(t)", "nguong", "qua?", "p(W)", "nguong", "qua?"))
+        for i, r in enumerate(rows):
+            print("  %-46s %8.3f %10.4f %6s %8.3f %10.4f %6s"
+                  % (r[2][:46], r[7], thr[i], "co" if ok[i] else "KHONG",
+                     r[8], thrw[i], "co" if okw[i] else "KHONG"))
+        n_ok = sum(ok) + sum(okw)
+        print("\n     => %d/%d phep qua nguong da phep kiem." % (n_ok, 2 * len(rows)))
+        if n_ok == 0:
+            print("        Phai phat bieu la KHONG PHAN BIET DUOC, khong duoc goi la")
+            print("        \"co y nghia\". Luan diem trung tam nam o BANG 1 (do truc tiep),")
+            print("        khong nam o cac phep kiem gia thuyet nay.")
+
     # ─────────── ghi macro: MOT CHO O duy nhat cho moi so headline ─────────
     OUT.mkdir(parents=True, exist_ok=True)
     L = ["% Auto-generated by scripts/analyse_seeds.py -- KHONG sua tay",
          "% Moi so headline cua bai sinh tu day. Go tay mot con so o cho khac la loi."]
     for v in ready:
         a = [100 * d[v][s][METRIC] for s in have[v]]
-        k = v.replace("_", "")
+        k = KEY[v]
         L += ["\\newcommand{\\acc%s}{%.2f}" % (k, st.mean(a)),
               "\\newcommand{\\sd%s}{%.2f}" % (k, st.stdev(a) if len(a) > 1 else 0.0),
               "\\newcommand{\\range%s}{%.2f}" % (k, max(a) - min(a)),
               "\\newcommand{\\n%s}{%d}" % (k, len(a))]
     for A, B, why, sp, diff, lo, hi, pt, pw, win in rows:
-        k = A.replace("_", "") + "V" + B.replace("_", "")
+        k = KEY[A] + "Vs" + KEY[B]
         L += ["\\newcommand{\\d%s}{%+.2f}" % (k, st.mean(diff)),
               "\\newcommand{\\ci%s}{[%+.2f,\\,%+.2f]}" % (k, lo, hi),
               "\\newcommand{\\pt%s}{%.3f}" % (k, pt),
               "\\newcommand{\\pw%s}{%.3f}" % (k, pw),
               "\\newcommand{\\win%s}{%d/%d}" % (k, win, len(sp))]
-    L += ["\\newcommand{\\paperMaxDelta}{%.2f}" % mx,
+    # ti le tham so cua khoi luong tu: KHONG duoc uoc luong bang mat. Ban dau toi
+    # viet "10^-5" trong §3; that ra la 3,4e-6, sai mot bac. Cho o cua no la day.
+    nq = d["qkan_resnet50"][have["qkan_resnet50"][0]]["n_params"]
+    nk = d["kan_resnet50"][have["kan_resnet50"][0]]["n_params"]
+    # bien do do RIENG viec chon thuoc do tom tat, tren MOT lan chay. Ban dau toi go
+    # tay "0,64" vao §5; nay tinh tu du lieu, lay lan chay co bien do LON NHAT.
+    # ⚠ Bao cao TRUNG VI truoc, max sau. Ban dau toi chi sinh max (4,11) va viet no
+    # vao §5 nhu the do la con so tieu bieu. Do la chon so dep, dung lop loi bai nay
+    # di bat. Trung vi 0,95 la con so trung thuc; max chi de cho thay duoi cua no.
+    sp = sorted(100 * (max(m[k] for k in ("acc_final", "acc_best", "acc_mean_last5"))
+                       - min(m[k] for k in ("acc_final", "acc_best", "acc_mean_last5")))
+                for v in ready for s in have[v] for m in [d[v][s]])
+    L += ["\\newcommand{\\metricSpreadMed}{%.2f}" % st.median(sp),
+          "\\newcommand{\\metricSpreadMax}{%.2f}" % max(sp),
+          "\\newcommand{\\metricSpreadOver}{%d}" % sum(1 for x in sp if x > typ),
+          "\\newcommand{\\metricSpreadN}{%d}" % len(sp),
+          "\\newcommand{\\holmThr}{%.4f}" % (0.05 / 4),
+          "\\newcommand{\\pqcParams}{%d}" % (nq - nk),
+          "\\newcommand{\\fullParams}{%s}" % "{:,}".format(nq).replace(",", "{,}"),
+          "\\newcommand{\\pqcFrac}{%.1f\\times 10^{-6}}" % (1e6 * (nq - nk) / nq),
+          "\\newcommand{\\pqcPct}{%.5f}" % (100.0 * (nq - nk) / nq),
+          "\\newcommand{\\paperMaxDelta}{%.2f}" % mx,
           "\\newcommand{\\paperMedDelta}{%.2f}" % typ,
           "\\newcommand{\\sdMedian}{%.2f}" % sd_med]
     (OUT / "macros.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
-    print("\n  ✅ ghi results/tables/macros.tex  (%d macro)" % len(L))
+    bad = [x for x in L if x.startswith("\\newcommand")
+           and any(c.isdigit() for c in x.split("}")[0])]
+    print("\n  ✅ ghi results/tables/macros.tex  (%d macro)" % (len(L) - 2))
+    if bad:
+        print("  ⛔ %d TEN MACRO CHUA CHU SO -> LaTeX se vo preamble:" % len(bad))
+        for b in bad[:6]:
+            print("     %s}" % b.split("}")[0])
+        return 1
+    print("     kiem ten: 0/%d macro chua chu so ✅" % (len(L) - 2))
+
+    # ─────────── bang LaTeX, sinh tu du lieu, KHONG go tay ─────────────────
+    T1 = ["% Auto-generated by scripts/analyse_seeds.py -- KHONG sua tay",
+          "\\begin{table}[t]", "\\centering",
+          ("\\caption{Seed-to-seed variability of five variants on RSSCN7, ten seeds each. "
+           "The seed governs the 80/20 split, the head initialisation and the batch order, "
+           "so each seed is an independent evaluation. Accuracy is the final-epoch test "
+           "accuracy in \\%%, the metric the target study reports. The column that matters "
+           "is $s$: its median across variants is %.2f\\,pp, while the median PQC effect "
+           "the target study interprets is %.2f\\,pp.}" % (sd_med, typ)),
+          "\\label{tab:seedvar}",
+          "\\begin{tabular}{@{}lrrrrrr@{}}", "\\toprule",
+          "Variant & Params & $n$ & Mean & $s$ & Min & Max \\\\", "\\midrule"]
+    for v in ready:
+        a = [100 * d[v][s][METRIC] for s in have[v]]
+        npar = d[v][have[v][0]]["n_params"]
+        T1.append("%s & %s & %d & %.2f & %.2f & %.2f & %.2f \\\\"
+                  % (NICE[v].replace("_", "\\_"), "{:,}".format(npar), len(a),
+                     st.mean(a), st.stdev(a), min(a), max(a)))
+    T1 += ["\\bottomrule", "\\end{tabular}", "\\end{table}"]
+    (OUT / "tab_seedvar.tex").write_text("\n".join(T1) + "\n", encoding="utf-8")
+
+    T2 = ["% Auto-generated by scripts/analyse_seeds.py -- KHONG sua tay",
+          "\\begin{table}[t]", "\\centering",
+          ("\\caption{Seed-paired comparisons, each isolating exactly one component. "
+           "$\\Delta$ is the mean paired difference in percentage points, CI its "
+           "percentile-bootstrap 95\\%% interval, $p_t$ the paired $t$-test and $p_W$ the "
+           "exact Wilcoxon signed-rank test. The last column reports the Holm-Bonferroni "
+           "threshold for %d comparisons; \\emph{no} comparison clears it, so every effect "
+           "below must be read as \\emph{not distinguishable from zero}.}" % len(rows)),
+          "\\label{tab:paired}",
+          "\\begin{tabular}{@{}lrrrrrr@{}}", "\\toprule",
+          ("Isolates & $n$ & $\\Delta$ (pp) & 95\\% CI & $p_t$ & $p_W$ & wins \\\\"),
+          "\\midrule"]
+    LAB = {0: "KAN layer", 1: "PQC module", 2: "Quantumness (params matched)",
+           3: "Training the circuit"}
+    for i, r in enumerate(rows):
+        A, B, why, sp, diff, lo, hi, pt, pw, win = r
+        T2.append("%s & %d & $%+.2f$ & $[%+.2f, %+.2f]$ & %.3f & %.3f & %d/%d \\\\"
+                  % (LAB[i], len(sp), st.mean(diff), lo, hi, pt, pw, win, len(sp)))
+    T2 += ["\\bottomrule", "\\end{tabular}", "\\end{table}"]
+    (OUT / "tab_paired.tex").write_text("\n".join(T2) + "\n", encoding="utf-8")
+
+    ROWNAME = {"resnet50": "ResNet50",
+               "kan_resnet50": "KAN-ResNet50",
+               "qkan_resnet50": "Quantum-KAN-ResNet50",
+               "qkan_frozen_resnet50": "\\quad + circuit frozen (null)",
+               "ckan_resnet50": "\\quad + classical block (null)"}
+    T3 = ["% Auto-generated by scripts/analyse_seeds.py -- KHONG sua tay",
+          "\\begin{table}[t]", "\\centering",
+          ("\\caption{Trainable parameters of the five variants. The two null conditions "
+           "are matched to the quantum variant exactly, not approximately: the classical "
+           "block has the same trainable count, and the frozen variant keeps the circuit "
+           "in the forward pass while training none of it. Without this equality, test T3 "
+           "is confounded by capacity.}"),
+          "\\label{tab:params}",
+          "\\begin{tabular}{@{}lrr@{}}", "\\toprule",
+          "Variant & Trainable & Total \\\\", "\\midrule"]
+    for v in VAR:
+        if v not in ready:
+            continue
+        m = d[v][have[v][0]]
+        T3.append("%s & %s & %s \\\\"
+                  % (ROWNAME[v],
+                     "{:,}".format(m["n_params"]).replace(",", "{,}"),
+                     "{:,}".format(m.get("n_params_total", m["n_params"])).replace(",", "{,}")))
+    T3 += ["\\bottomrule", "\\end{tabular}", "\\end{table}"]
+    (OUT / "tab_params.tex").write_text("\n".join(T3) + "\n", encoding="utf-8")
+    print("  ✅ ghi tab_seedvar.tex, tab_paired.tex, tab_params.tex")
 
     devs = {d[v][s]["device"] for v in ready for s in have[v]}
     print("  thiet bi: %s%s" % (sorted(devs), "  ⛔ NHIEU THIET BI" if len(devs) > 1 else ""))

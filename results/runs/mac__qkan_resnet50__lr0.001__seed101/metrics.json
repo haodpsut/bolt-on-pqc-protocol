@@ -1,0 +1,31 @@
+{
+  "variant": "qkan_resnet50",
+  "seed": 101,
+  "tag": "main",
+  "device": "mps",
+  "n_params": 23637136,
+  "n_params_total": 23637136,
+  "epochs": 50,
+  "batch": 32,
+  "lr": 0.001,
+  "pretrained": true,
+  "img_size": 224,
+  "cache_size": 256,
+  "n_train": 2240,
+  "n_test": 560,
+  "classes": [
+    "aGrass",
+    "bField",
+    "cIndustry",
+    "dRiverLake",
+    "eForest",
+    "fResident",
+    "gParking"
+  ],
+  "acc_final": 0.9232142857142858,
+  "acc_best": 0.9428571428571428,
+  "acc_mean_last5": 0.93,
+  "wall_sec": 3742.4,
+  "torch": "2.8.0",
+  "platform": "macOS-26.3-arm64-arm-64bit"
+}

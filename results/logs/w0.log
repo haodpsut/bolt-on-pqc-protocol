@@ -1,0 +1,118 @@
+[luong 0 gpu 0] resnet50 seed 101  21:42:38
+  resnet50 | seed 101 | cuda | 23522375 hoc / 23522375 tong | train 2240 / test 560
+     ep  1  loss 0.9896  acc 0.6464  (7s)
+     ep 10  loss 0.2990  acc 0.7839  (6s)
+     ep 20  loss 0.1243  acc 0.9018  (6s)
+     ep 30  loss 0.0433  acc 0.9375  (6s)
+     ep 40  loss 0.0273  acc 0.9429  (6s)
+     ep 50  loss 0.0150  acc 0.9446  (6s)
+     => cuoi 0.9446 | tot nhat 0.9482 | tb5cuoi 0.9418 | 316s
+[luong 0 gpu 0] ckan_resnet50 seed 101  21:47:58
+  ckan_resnet50 | seed 101 | cuda | 23637136 hoc / 23637136 tong | train 2240 / test 560
+     ep  1  loss 1.0573  acc 0.6214  (7s)
+     ep 10  loss 0.4644  acc 0.8393  (6s)
+     ep 20  loss 0.3291  acc 0.9036  (6s)
+     ep 30  loss 0.0547  acc 0.9321  (7s)
+     ep 40  loss 0.0543  acc 0.9321  (7s)
+     ep 50  loss 0.0252  acc 0.9286  (7s)
+     => cuoi 0.9286 | tot nhat 0.9393 | tb5cuoi 0.9300 | 337s
+[luong 0 gpu 0] qkan_frozen_resnet50 seed 102  21:53:40
+  qkan_frozen_resnet50 | seed 102 | cuda | 23637056 hoc / 23637136 tong | train 2240 / test 560
+     ep  1  loss 1.0025  acc 0.5536  (8s)
+     ep 10  loss 0.4118  acc 0.7750  (7s)
+     ep 20  loss 0.2660  acc 0.9143  (7s)
+     ep 30  loss 0.1034  acc 0.9393  (7s)
+     ep 40  loss 0.0310  acc 0.9411  (7s)
+     ep 50  loss 0.0217  acc 0.9429  (7s)
+     => cuoi 0.9429 | tot nhat 0.9536 | tb5cuoi 0.9457 | 358s
+[luong 0 gpu 0] qkan_resnet50 seed 103  21:59:43
+  qkan_resnet50 | seed 103 | cuda | 23637136 hoc / 23637136 tong | train 2240 / test 560
+     ep  1  loss 1.0950  acc 0.5857  (10s)
+     ep 10  loss 0.4117  acc 0.8036  (9s)
+     ep 20  loss 0.1181  acc 0.9232  (9s)
+     ep 30  loss 0.0515  acc 0.9357  (9s)
+     ep 40  loss 0.0485  acc 0.9304  (9s)
+     ep 50  loss 0.0256  acc 0.9357  (7s)
+     => cuoi 0.9357 | tot nhat 0.9464 | tb5cuoi 0.9382 | 463s
+[luong 0 gpu 0] kan_resnet50 seed 104  22:07:31
+  kan_resnet50 | seed 104 | cuda | 23637056 hoc / 23637056 tong | train 2240 / test 560
+     ep  1  loss 1.0304  acc 0.6196  (8s)
+     ep 10  loss 0.3682  acc 0.8696  (7s)
+     ep 20  loss 0.3147  acc 0.8679  (7s)
+     ep 30  loss 0.0674  acc 0.9304  (7s)
+     ep 40  loss 0.0454  acc 0.9411  (7s)
+     ep 50  loss 0.0333  acc 0.9446  (5s)
+     => cuoi 0.9446 | tot nhat 0.9464 | tb5cuoi 0.9439 | 356s
+[luong 0 gpu 0] resnet50 seed 105  22:13:31
+  resnet50 | seed 105 | cuda | 23522375 hoc / 23522375 tong | train 2240 / test 560
+     ep  1  loss 0.9549  acc 0.7304  (7s)
+     ep 10  loss 0.2960  acc 0.9054  (7s)
+     ep 20  loss 0.2045  acc 0.8179  (6s)
+     ep 30  loss 0.1055  acc 0.8982  (6s)
+     ep 40  loss 0.0339  acc 0.9464  (7s)
+     ep 50  loss 0.0166  acc 0.9482  (6s)
+     => cuoi 0.9482 | tot nhat 0.9554 | tb5cuoi 0.9507 | 323s
+[luong 0 gpu 0] ckan_resnet50 seed 105  22:18:58
+  ckan_resnet50 | seed 105 | cuda | 23637136 hoc / 23637136 tong | train 2240 / test 560
+     ep  1  loss 1.1101  acc 0.6339  (8s)
+     ep 10  loss 0.3510  acc 0.7982  (7s)
+     ep 20  loss 0.3036  acc 0.8982  (4s)
+     ep 30  loss 0.1049  acc 0.9482  (7s)
+     ep 40  loss 0.0403  acc 0.9589  (7s)
+     ep 50  loss 0.0231  acc 0.9500  (7s)
+     => cuoi 0.9500 | tot nhat 0.9589 | tb5cuoi 0.9468 | 342s
+[luong 0 gpu 0] qkan_frozen_resnet50 seed 106  22:24:45
+  qkan_frozen_resnet50 | seed 106 | cuda | 23637056 hoc / 23637136 tong | train 2240 / test 560
+     ep  1  loss 1.1093  acc 0.6250  (8s)
+     ep 10  loss 0.4059  acc 0.8464  (7s)
+     ep 20  loss 0.3609  acc 0.8143  (4s)
+     ep 30  loss 0.0813  acc 0.9429  (7s)
+     ep 40  loss 0.0442  acc 0.9482  (7s)
+     ep 50  loss 0.0298  acc 0.9536  (7s)
+     => cuoi 0.9536 | tot nhat 0.9571 | tb5cuoi 0.9457 | 358s
+[luong 0 gpu 0] qkan_resnet50 seed 107  22:30:47
+  qkan_resnet50 | seed 107 | cuda | 23637136 hoc / 23637136 tong | train 2240 / test 560
+     ep  1  loss 1.0337  acc 0.5214  (10s)
+     ep 10  loss 0.3569  acc 0.8446  (9s)
+     ep 20  loss 0.2948  acc 0.8661  (9s)
+     ep 30  loss 0.0641  acc 0.9357  (9s)
+     ep 40  loss 0.0491  acc 0.9429  (9s)
+     ep 50  loss 0.0298  acc 0.9339  (9s)
+     => cuoi 0.9339 | tot nhat 0.9446 | tb5cuoi 0.9357 | 454s
+[luong 0 gpu 0] kan_resnet50 seed 108  22:38:26
+  kan_resnet50 | seed 108 | cuda | 23637056 hoc / 23637056 tong | train 2240 / test 560
+     ep  1  loss 1.0254  acc 0.8089  (7s)
+     ep 10  loss 0.4816  acc 0.8500  (7s)
+     ep 20  loss 0.1056  acc 0.9393  (7s)
+     ep 30  loss 0.0802  acc 0.9429  (7s)
+     ep 40  loss 0.0540  acc 0.9446  (7s)
+     ep 50  loss 0.0380  acc 0.9500  (7s)
+     => cuoi 0.9500 | tot nhat 0.9518 | tb5cuoi 0.9471 | 356s
+[luong 0 gpu 0] resnet50 seed 109  22:44:26
+  resnet50 | seed 109 | cuda | 23522375 hoc / 23522375 tong | train 2240 / test 560
+     ep  1  loss 1.0144  acc 0.7446  (5s)
+     ep 10  loss 0.2724  acc 0.8429  (6s)
+     ep 20  loss 0.1611  acc 0.9089  (6s)
+     ep 30  loss 0.1557  acc 0.8821  (6s)
+     ep 40  loss 0.0787  acc 0.9393  (6s)
+     ep 50  loss 0.0257  acc 0.9482  (6s)
+     => cuoi 0.9482 | tot nhat 0.9554 | tb5cuoi 0.9446 | 316s
+[luong 0 gpu 0] ckan_resnet50 seed 109  22:49:47
+  ckan_resnet50 | seed 109 | cuda | 23637136 hoc / 23637136 tong | train 2240 / test 560
+     ep  1  loss 1.0389  acc 0.7161  (7s)
+     ep 10  loss 0.3332  acc 0.8571  (7s)
+     ep 20  loss 0.2975  acc 0.8625  (7s)
+     ep 30  loss 0.0435  acc 0.9518  (7s)
+     ep 40  loss 0.0346  acc 0.9500  (8s)
+     ep 50  loss 0.0262  acc 0.9429  (8s)
+     => cuoi 0.9429 | tot nhat 0.9589 | tb5cuoi 0.9486 | 348s
+[luong 0 gpu 0] qkan_frozen_resnet50 seed 110  22:55:39
+  qkan_frozen_resnet50 | seed 110 | cuda | 23637056 hoc / 23637136 tong | train 2240 / test 560
+     ep  1  loss 1.0996  acc 0.5857  (9s)
+     ep 10  loss 0.4480  acc 0.8696  (8s)
+     ep 20  loss 0.2505  acc 0.8286  (7s)
+     ep 30  loss 0.0722  acc 0.9250  (4s)
+     ep 40  loss 0.0443  acc 0.9357  (4s)
+     ep 50  loss 0.0318  acc 0.9446  (5s)
+     => cuoi 0.9446 | tot nhat 0.9446 | tb5cuoi 0.9371 | 287s
+[luong 0] xong 13 viec 23:00:31
