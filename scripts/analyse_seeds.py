@@ -285,7 +285,9 @@ def main():
     sp = sorted(100 * (max(m[k] for k in ("acc_final", "acc_best", "acc_mean_last5"))
                        - min(m[k] for k in ("acc_final", "acc_best", "acc_mean_last5")))
                 for v in ready for s in have[v] for m in [d[v][s]])
-    L += ["\\newcommand{\\metricSpreadMed}{%.2f}" % st.median(sp),
+    L += ["\\newcommand{\\totalRuns}{%d}" % sum(len(have[v]) for v in ready),
+          "\\newcommand{\\totalEpochs}{%d}" % (50 * sum(len(have[v]) for v in ready)),
+          "\\newcommand{\\metricSpreadMed}{%.2f}" % st.median(sp),
           "\\newcommand{\\metricSpreadMax}{%.2f}" % max(sp),
           "\\newcommand{\\metricSpreadOver}{%d}" % sum(1 for x in sp if x > typ),
           "\\newcommand{\\metricSpreadN}{%d}" % len(sp),
