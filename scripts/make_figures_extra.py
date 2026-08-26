@@ -215,8 +215,17 @@ def fig_metric(meta, med_effect):
             "median effect the study interprets (%.2f pp)" % med_effect,
             fontsize=FST.FS['note'], color=C, ha="right", va="bottom")
     ax.axhline(st.median(sp), color=GRAY, lw=FST.LW['rule'], ls=":")
-    ax.text(-0.42, st.median(sp) + 0.10, "median spread (%.2f pp)" % st.median(sp),
-            fontsize=FST.FS['note'], color=GRAY, va="bottom")
+    # ⛔ HAI DUONG KE CACH NHAU 0,13 pp, va ban truoc dat CA HAI nhan o phia TREN
+    # duong cua no. Nhan xam bi chinh duong dut mau cam gach ngang qua, va hai nhan
+    # de len nhau. Bat duoc khi doi font than bai (chu rong them mot chut), nhung no
+    # da chat cho tu truoc: khoang cach hai duong nho hon chieu cao mot dong chu.
+    # Nhan xam xuong DUOI duong cua no; nhan cam giu o tren. Khong bao gio dat hai
+    # nhan cung phia khi hai duong gan hon mot dong chu.
+    # Va can PHAI cung phia voi cot du lieu: dat o -0,42 thi chu de len chinh cac
+    # vong tron cua ResNet50 va KAN. Canh phai, cung mep voi nhan cam.
+    ax.text(len(VAR) - 0.55, st.median(sp) - 0.06,
+            "median spread (%.2f pp)" % st.median(sp),
+            fontsize=FST.FS['note'], color=GRAY, ha="right", va="top")
     ax.set_xticks(range(len(VAR)))
     ax.set_xticklabels([SHORT[v] for v in VAR], fontsize=FST.FS['panel'])
     ax.set_ylabel("spread across the three\nsummary metrics (pp)")

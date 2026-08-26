@@ -139,7 +139,10 @@ def rcparams(macro_files):
 def pgf_preamble(root):
     """root = goc kho artifact (chua results/tables/)."""
     import re
-    out = ["\\providecommand{\\mathdefault}[1]{#1}"]
+    # ⛔ Phai khai CUNG font voi than bai. Neu khong, matplotlib do be rong chu bang
+    # Computer Modern roi LaTeX in ra bang Times: chu dung font nhung SAI CHO.
+    out = ["\\usepackage{newtxtext,newtxmath}",
+           "\\providecommand{\\mathdefault}[1]{#1}"]
     for f in ("macros.tex", "target_macros.tex", "verify_macros.tex", "machine_macros.tex"):
         p = Path(root) / "results" / "tables" / f
         if not p.exists():
