@@ -19,7 +19,12 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-_HERE = Path(__file__).resolve().parents[1].parent / "paper" / "figures"
+# Uu tien thu muc paper (khi chay trong cay lam viec co ban thao), neu khong co thi
+# dung ban VENDOR trong chinh kho: figures/dph-figstyle.tex. Hai ban la MOT tep, va
+# scripts/check_vendored.py bat neu chung lech nhau.
+_PAPER = Path(__file__).resolve().parents[1].parent / "paper" / "figures"
+_VENDOR = Path(__file__).resolve().parents[1] / "figures"
+_HERE = _PAPER if (_PAPER / "dph-figstyle.tex").exists() else _VENDOR
 STYLE_TEX = _HERE / "dph-figstyle.tex"
 
 

@@ -34,7 +34,9 @@ import matplotlib.pyplot as plt          # noqa: E402
 # Ve dung kho do va KHONG dung \resizebox: phong hinh lam co chu trong
 # hinh khac than bai, tuc pha dung thu vua bo cong suc di sua.
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT.parent / "paper" / "figures"
+# nt: ghi vao paper/figures khi co ban thao, khong thi vao results/figures cua kho.
+_P = ROOT.parent / "paper" / "figures"
+OUT = _P if _P.exists() else (ROOT / "results" / "figures")
 STYLE = OUT / "dph-figstyle.tex"
 
 P = FST.palette()
