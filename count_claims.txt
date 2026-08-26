@@ -1,0 +1,24 @@
+# Moi ti le / dem duoc IN RA trong ban thao, khai la PHAT HIEN hay MO TA.
+#   finding = dua ra nhu bang chung  -> BAT BUOC in duong co so ngau nhien
+#   desc    = mo ta, quy doi don vi, dem seed  -> khong doi hoi, nhung phai khai
+#
+# ⛔ Vi sao co tep nay: doc ngoai vong 1 chi ra "7 am / 1 khong / 2 duong" duoc dung
+# lam tieu de muc T1 va mot cau abstract, ma p nhi thuc hai phia = 0,344, tuc KHONG
+# khac ngau nhien. 18 cong deu xanh luc do.
+
+7/10    finding  ti le dau qua 10 o cua bai dich; nay in kem p nhi thuc hai phia
+7/1     desc     manh vo cua chuoi "7 / 1 / 2" trong bang, cung tuyen bo voi 7/10
+1/2     desc     xac suat 1/2 trong phat bieu Menh de 1, khong phai mot phep dem
+6/560   desc     quy doi don vi: hieu ung pp -> so anh trong tap kiem tra
+14/50   desc     dem so lan chay co bien do vuot nguong, mo ta phan bo
+80/20   desc     ti le chia du lieu cua bai dich, mot tham so giao thuc
+80/23   desc     manh vo cua "80 of 23,637,136", so tham so chu khong phai ti le
+5/10    desc     so seed thuan loi trong Bang 4; da kem KTC va p, khong doc rieng
+3/10    desc     nt
+1/10    desc     nt
+4/10    desc     nt
+3/5     desc     manh vo cot "+/-/=" cua Bang 4
+1/8     desc     nt
+4/6     desc     nt
+5/5     desc     nt
+2/9     desc     nt
