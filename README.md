@@ -18,6 +18,16 @@ it, when a small parameterised quantum circuit is bolted onto a large classical 
 ## What is here
 
 ```
+paper/                       LaTeX source of the submitted manuscript (sn-jnl, QMI)
+submission/                  the package uploaded to the journal, plus the cover letter
+THIET-KE-TRUOC.md            analysis decisions registered BEFORE any result was seen
+DOC-BAI-DE-KE-THUA.md        how the study was selected, and the occupied-check record
+```
+
+⛔ The target study's own PDF is **not** redistributed here: it is someone else's
+copyrighted work. `scripts/extract_target_tables.py` needs it, so supply your own copy.
+
+```
 scripts/                     each file's docstring says why it exists
   models.py                  backbone + KAN head + PQC + the two null modules
   train.py                   one run = one (variant, seed)
