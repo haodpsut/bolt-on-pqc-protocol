@@ -1,0 +1,63 @@
+% dph-figstyle.tex -- kieu ve dung chung cho moi hinh TikZ cua DPH.
+% \input{dph-figstyle} ngay sau \usepackage{tikz}.
+%
+% BA NGUYEN TAC, deu co ly do tu ca that:
+%
+% 1. MOT BANG MAU DUY NHAT, khai o day, khong bao gio go mau truc tiep trong hinh.
+%    Ca COMST 11/08/2026: 9 tac gia dung 4 cong cu ve khac nhau -> kieu chu va mau lech giua cac
+%    hinh, nhin ra ngay. Mot file style dung chung la cach re nhat de khong bi vay.
+%
+% 2. VAI TRO PHAI MA HOA BANG **NET**, KHONG CHI BANG MAU.
+%    Nhieu tap chi van in den trang. Hinh cua bai COMST kia phu thuoc mau hoan toan (dai tieu de,
+%    non chum tia) -> in xam la bet. Moi style duoi day deu co net rieng (lien/dut/cham) NGOAI mau.
+%    Tu kiem: in thu 1 trang sang grayscale, con phan biet duoc khong?
+%
+% 3. CHU TRONG HINH THUA TU THAN BAI.
+%    Khong \sffamily bang tay, khong nhung font ngoai. TikZ tu ke thua font -> luon nhung du va
+%    luon khop than bai. Do la loi the ma cong `check_figure_quality.py` bao ve.
+
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric,patterns}
+
+% ---------------------------------------------------------------- bang mau nha
+% Chon de phan biet duoc ca khi chuyen sang xam (do sang lech nhau du xa).
+\definecolor{dphA}{HTML}{1F4E79}   % xanh duong dam   -- khoi/nen tang
+\definecolor{dphB}{HTML}{2E7D32}   % xanh la dam      -- phan CHAY DUOC / dat
+\definecolor{dphC}{HTML}{C75000}   % cam dam          -- phan HONG / canh bao
+\definecolor{dphD}{HTML}{6A1B9A}   % tim              -- phan hoc may / du lieu
+\definecolor{dphE}{HTML}{00695C}   % xanh muc         -- phan cung / vat ly
+\definecolor{dphGray}{HTML}{5A5A5A}
+
+% ---------------------------------------------------------------- style co ban
+\tikzset{
+  % --- hop noi dung, mau + NET rieng cho tung vai tro ---
+  dphbox/.style={draw=dphGray,line width=.5pt,rounded corners=1.5pt,
+                 align=center,inner sep=3pt,font=\scriptsize},
+  dphok/.style   ={dphbox,draw=dphB,line width=.9pt},                    % net DAY  = dat
+  dphbad/.style  ={dphbox,draw=dphC,line width=.9pt,dashed},             % net DUT  = hong
+  dphinfo/.style ={dphbox,draw=dphA,line width=.5pt,densely dotted},     % net CHAM = phu tro
+  % --- dai tieu de cua mot nhom (kieu "taxonomy" cua survey) ---
+  dphhead/.style 2 args={draw=#1,fill=#1,text=white,font=\scriptsize\bfseries,
+                 align=center,inner sep=2pt,minimum height=3.4mm,text width=#2},
+  dphpanel/.style={draw=dphGray!60,line width=.4pt,rounded corners=1pt,
+                 inner sep=2.5pt,font=\tiny,align=left},
+  % --- mui ten: HAI kieu, phan biet duoc khi in xam ---
+  dpharrow/.style={-{Stealth[length=2mm]},line width=.6pt,draw=dphGray},
+  dphfeed/.style ={-{Stealth[length=1.6mm]},line width=.6pt,draw=dphB,dashed}, % phan hoi
+  % --- nhan so thu tu tren duong di ---
+  dphstep/.style={circle,fill=dphB,text=white,font=\tiny\bfseries,inner sep=1pt,minimum size=3.2mm},
+}
+
+% ---------------------------------------------------------------- macro tien ich
+% \dphicon{duong-dan}{be-rong} -- chen icon PDF/PNG vao mot node TikZ.
+% Icon PHAI la giay phep MIT/Apache (Tabler, Bootstrap Icons, Material Symbols) de KHONG phai
+% ghi cong trong bai. Tranh Font Awesome Free (CC BY) va Flaticon free (deu bat ghi cong, rat de
+% quen -> rui ro ban quyen trong bai da dang). Quy trinh: tai SVG -> `rsvg-convert -f pdf` -> chen.
+\newcommand{\dphicon}[2]{\includegraphics[width=#2]{#1}}
+
+% \dphcat{mau}{be-rong}{TIEU DE}{noi dung} -- mot cot phan loai kieu survey:
+% dai tieu de mau dac o tren, khung noi dung o duoi. Dung de dung Fig.1 = bang phan loai.
+\newcommand{\dphcat}[4]{%
+  \begin{tikzpicture}[baseline=(h.north)]
+    \node[dphhead={#1}{#2}] (h) {#3};
+    \node[dphpanel,text width=#2,below=0pt of h.south,anchor=north] {#4};
+  \end{tikzpicture}}

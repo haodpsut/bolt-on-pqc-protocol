@@ -7,3 +7,15 @@ results/rsscn7_256.pt
 results/rsscn7_index.json
 data/
 results/sweep.log
+
+# ⛔ KHONG BAO GIO day len: PDF bai dich la ban quyen cua nguoi khac.
+# scripts/extract_target_tables.py can no, nhung nguoi doc phai tu co ban cua ho.
+target-paper-*.pdf
+# san pham dung LaTeX
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/main-elsarticle.tex.bak

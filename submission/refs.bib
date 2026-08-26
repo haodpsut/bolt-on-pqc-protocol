@@ -1,0 +1,399 @@
+% Thu muc tham khao cua ban thao.
+%
+% HAI NGUON, tach ro:
+%   TU DONG  scripts/fetch_refs.py tra Crossref (hoac arXiv khi Crossref khong co ban
+%            ghi) va lay NGUYEN VAN sieu du lieu. Tieu de la thu duy nhat go tay.
+%   SOAN TAY chin muc dau, deu DA qua verify_refs_layer2 doi chieu sau truong.
+%
+% ⛔ VI SAO KHONG CON SOAN TAY NUA. Layer-2 bat ba muc BIA trong bay muc toi soan tay:
+%     florez2025    tieu de hoan toan khac, va toi viet "Miguel" thay vi "Roberto"
+%     slattery2023  toi bia tac gia thu sau la "Sadiq, M."; that ra "Wild, Stefan M."
+%     kancritique   toi de trong truong tac gia; that ra co bon nguoi
+%   Ti le 3/7 khong chua duoc bang "can than hon".
+%
+% ⛔ VA BO TRA CUU TU DONG CUNG PHAI VA BA LAN. Tuong dong tieu de KHONG PHAI dinh danh:
+%     nguong 0,55  -> hai khoa nhan CUNG mot DOI (script DOAN thay vi bao khong thay)
+%     nguong 0,75  -> "Quantum machine learning" nhan ve Usman 2025 thay vi Biamonte 2017
+%                     va mot chuong sach KHONG CO TAC GIA
+%   Nay: nguong 0,75 + phai co tac gia + nam phai khop, ap cho CA duong Crossref lan
+%   duong arXiv. Vá mot duong ma de duong kia ho thi chua phai vá.
+
+%% ═══ TU DONG (Crossref / arXiv) ═══
+
+@inproceedings{resnet,
+  author     = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title      = {{Deep Residual Learning for Image Recognition}},
+  booktitle  = {2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages      = {770-778},
+  year       = {2016},
+  doi        = {10.1109/cvpr.2016.90}
+}
+
+@inproceedings{swin,
+  author     = {Liu, Ze and Lin, Yutong and Cao, Yue and Hu, Han and Wei, Yixuan and Zhang, Zheng and Lin, Stephen and Guo, Baining},
+  title      = {{Swin Transformer: Hierarchical Vision Transformer using Shifted Windows}},
+  booktitle  = {2021 IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages      = {9992-10002},
+  year       = {2021},
+  doi        = {10.1109/iccv48922.2021.00986}
+}
+
+@article{imagenet,
+  author     = {Russakovsky, Olga and Deng, Jia and Su, Hao and Krause, Jonathan and Satheesh, Sanjeev and Ma, Sean and Huang, Zhiheng and Karpathy, Andrej and Khosla, Aditya and Bernstein, Michael and Berg, Alexander C. and Fei-Fei, Li},
+  title      = {{ImageNet Large Scale Visual Recognition Challenge}},
+  journal    = {International Journal of Computer Vision},
+  volume     = {115},
+  number     = {3},
+  pages      = {211-252},
+  year       = {2015},
+  doi        = {10.1007/s11263-015-0816-y}
+}
+
+@article{adam,
+  author     = {Kingma, Diederik P. and Ba, Jimmy},
+  title      = {{Adam: A Method for Stochastic Optimization}},
+  journal    = {arXiv:1412.6980},
+  year       = {2014}
+}
+
+@article{schuld2019,
+  author     = {Schuld, Maria and Killoran, Nathan},
+  title      = {{Quantum Machine Learning in Feature Hilbert Spaces}},
+  journal    = {Physical Review Letters},
+  volume     = {122},
+  number     = {4},
+  year       = {2019},
+  doi        = {10.1103/physrevlett.122.040504}
+}
+
+@article{havlicek,
+  author     = {Havlíček, Vojtěch and Córcoles, Antonio D. and Temme, Kristan and Harrow, Aram W. and Kandala, Abhinav and Chow, Jerry M. and Gambetta, Jay M.},
+  title      = {{Supervised learning with quantum-enhanced feature spaces}},
+  journal    = {Nature},
+  volume     = {567},
+  number     = {7747},
+  pages      = {209-212},
+  year       = {2019},
+  doi        = {10.1038/s41586-019-0980-2}
+}
+
+@article{benedetti,
+  author     = {Benedetti, Marcello and Lloyd, Erika and Sack, Stefan and Fiorentini, Mattia},
+  title      = {{Parameterized quantum circuits as machine learning models}},
+  journal    = {Quantum Science and Technology},
+  volume     = {4},
+  number     = {4},
+  pages      = {043001},
+  year       = {2019},
+  doi        = {10.1088/2058-9565/ab4eb5}
+}
+
+@article{preskill,
+  author     = {Preskill, John},
+  title      = {{Quantum Computing in the NISQ era and beyond}},
+  journal    = {Quantum},
+  volume     = {2},
+  pages      = {79},
+  year       = {2018},
+  doi        = {10.22331/q-2018-08-06-79}
+}
+
+@article{mcclean,
+  author     = {McClean, Jarrod R. and Boixo, Sergio and Smelyanskiy, Vadim N. and Babbush, Ryan and Neven, Hartmut},
+  title      = {{Barren plateaus in quantum neural network training landscapes}},
+  journal    = {Nature Communications},
+  volume     = {9},
+  number     = {1},
+  year       = {2018},
+  doi        = {10.1038/s41467-018-07090-4}
+}
+
+@article{cerezocost,
+  author     = {Cerezo, M. and Sone, Akira and Volkoff, Tyler and Cincio, Lukasz and Coles, Patrick J.},
+  title      = {{Cost function dependent barren plateaus in shallow parametrized quantum circuits}},
+  journal    = {Nature Communications},
+  volume     = {12},
+  number     = {1},
+  year       = {2021},
+  doi        = {10.1038/s41467-021-21728-w}
+}
+
+@article{holmes,
+  author     = {Holmes, Zoë and Sharma, Kunal and Cerezo, M. and Coles, Patrick J.},
+  title      = {{Connecting Ansatz Expressibility to Gradient Magnitudes and Barren Plateaus}},
+  journal    = {PRX Quantum},
+  volume     = {3},
+  number     = {1},
+  year       = {2022},
+  doi        = {10.1103/prxquantum.3.010313}
+}
+
+@article{schuldkill,
+  author     = {Schuld, Maria and Killoran, Nathan},
+  title      = {{Is Quantum Advantage the Right Goal for Quantum Machine Learning?}},
+  journal    = {PRX Quantum},
+  volume     = {3},
+  number     = {3},
+  year       = {2022},
+  doi        = {10.1103/prxquantum.3.030101}
+}
+
+@article{bowles,
+  author     = {Bowles, Joseph and Ahmed, Shahnawaz and Schuld, Maria},
+  title      = {{Better than classical? The subtle art of benchmarking quantum machine learning models}},
+  journal    = {arXiv:2403.07059},
+  year       = {2024}
+}
+
+@article{huang,
+  author     = {Huang, Hsin-Yuan and Broughton, Michael and Mohseni, Masoud and Babbush, Ryan and Boixo, Sergio and Neven, Hartmut and McClean, Jarrod R.},
+  title      = {{Power of data in quantum machine learning}},
+  journal    = {arXiv:2011.01938},
+  year       = {2020}
+}
+
+@article{schreiber,
+  author     = {Schreiber, Franz J. and Eisert, Jens and Meyer, Johannes Jakob},
+  title      = {{Classical Surrogates for Quantum Learning Models}},
+  journal    = {Physical Review Letters},
+  volume     = {131},
+  number     = {10},
+  year       = {2023},
+  doi        = {10.1103/physrevlett.131.100803}
+}
+
+@article{kubler,
+  author     = {Kübler, Jonas M. and Buchholz, Simon and Schölkopf, Bernhard},
+  title      = {{The Inductive Bias of Quantum Kernels}},
+  journal    = {arXiv:2106.03747},
+  year       = {2021}
+}
+
+@article{kanpointnet,
+  author     = {Kashefi, Ali},
+  title      = {{Kolmogorov–Arnold PointNet: Deep learning for prediction of fluid fields on irregular geometries}},
+  journal    = {Computer Methods in Applied Mechanics and Engineering},
+  volume     = {439},
+  pages      = {117888},
+  year       = {2025},
+  doi        = {10.1016/j.cma.2025.117888}
+}
+
+@article{kanconv,
+  author     = {Bodner, Alexander Dylan and Tepsich, Antonio Santiago and Spolski, Jack Natan and Pourteau, Santiago},
+  title      = {{Convolutional Kolmogorov-Arnold Networks}},
+  journal    = {arXiv:2406.13155},
+  year       = {2024}
+}
+
+@article{bouthillier,
+  author     = {Bouthillier, Xavier and Delaunay, Pierre and Bronzi, Mirko and Trofimov, Assya and Nichyporuk, Brennan and Szeto, Justin and Sepah, Naz and Raff, Edward and others},
+  title      = {{Accounting for Variance in Machine Learning Benchmarks}},
+  journal    = {arXiv:2103.03098},
+  year       = {2021}
+}
+
+@article{melis,
+  author     = {Melis, Gábor and Dyer, Chris and Blunsom, Phil},
+  title      = {{On the State of the Art of Evaluation in Neural Language Models}},
+  journal    = {arXiv:1707.05589},
+  year       = {2017}
+}
+
+@article{lucic,
+  author     = {Lucic, Mario and Kurach, Karol and Michalski, Marcin and Gelly, Sylvain and Bousquet, Olivier},
+  title      = {{Are GANs Created Equal? A Large-Scale Study}},
+  journal    = {arXiv:1711.10337},
+  year       = {2017}
+}
+
+@inproceedings{dodge,
+  author     = {Dodge, Jesse and Gururangan, Suchin and Card, Dallas and Schwartz, Roy and Smith, Noah A.},
+  title      = {{Show Your Work: Improved Reporting of Experimental Results}},
+  booktitle  = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  pages      = {2185-2194},
+  year       = {2019},
+  doi        = {10.18653/v1/d19-1224}
+}
+
+@article{gundersen,
+  author     = {Gundersen, Odd Erik and Kjensmo, Sigbjørn},
+  title      = {{State of the Art: Reproducibility in Artificial Intelligence}},
+  journal    = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume     = {32},
+  number     = {1},
+  year       = {2018},
+  doi        = {10.1609/aaai.v32i1.11503}
+}
+
+@article{efron,
+  author     = {Efron, B.},
+  title      = {{Bootstrap Methods: Another Look at the Jackknife}},
+  journal    = {The Annals of Statistics},
+  volume     = {7},
+  number     = {1},
+  year       = {1979},
+  doi        = {10.1214/aos/1176344552}
+}
+
+@article{benavoli,
+  author     = {Benavoli, Alessio and Corani, Giorgio and Demsar, Janez and Zaffalon, Marco},
+  title      = {{Time for a change: a tutorial for comparing multiple classifiers through Bayesian analysis}},
+  journal    = {arXiv:1606.04316},
+  year       = {2016}
+}
+
+@article{deepsense,
+  author     = {Alkhateeb, Ahmed and Charan, Gouranga and Osman, Tawfik and Hredzak, Andrew and Morais, Joao and Demirhan, Umut and Srinivas, Nikhil},
+  title      = {{DeepSense 6G: A Large-Scale Real-World Multi-Modal Sensing and Communication Dataset}},
+  journal    = {IEEE Communications Magazine},
+  volume     = {61},
+  number     = {9},
+  pages      = {122-128},
+  year       = {2023},
+  doi        = {10.1109/mcom.006.2200730}
+}
+
+%% ═══ SOAN TAY, da qua Layer-2 ═══
+
+@article{target2026,
+  author  = {Paracha, Usama Inam and Khalid, Uman and Rizvi, Syed Muhammad Abuzar
+             and Duong, Trung Q. and Win, Moe Z. and Shin, Hyundong},
+  title   = {Quantum Fusion Learning for {6G} Networks with
+             {Kolmogorov-Arnold} Networks},
+  journal = {IEEE Transactions on Network Science and Engineering},
+  year    = {2026},
+  doi     = {10.1109/TNSE.2026.3725065},
+  note    = {Early access}
+}
+
+@article{rsscn7,
+  author  = {Zou, Qin and Ni, Lihao and Zhang, Tong and Wang, Qian},
+  title   = {Deep Learning Based Feature Selection for Remote Sensing
+             Scene Classification},
+  journal = {IEEE Geoscience and Remote Sensing Letters},
+  volume  = {12},
+  number  = {11},
+  pages   = {2321--2325},
+  year    = {2015},
+  doi     = {10.1109/LGRS.2015.2475299}
+}
+
+@article{schnabel2025,
+  author  = {Schnabel, Jan and Roth, Marco},
+  title   = {Quantum Kernel Methods under Scrutiny: A Benchmarking Study},
+  journal = {Quantum Machine Intelligence},
+  year    = {2025},
+  doi     = {10.1007/s42484-025-00273-5}
+}
+
+@article{florez2025,
+  author  = {Fl{\'o}rez-Ablan, Roberto and Roth, Marco and Schnabel, Jan},
+  title   = {On the similarity of bandwidth-tuned quantum kernels and
+             classical kernels},
+  journal = {Quantum Science and Technology},
+  volume  = {10},
+  number  = {3},
+  pages   = {035051},
+  year    = {2025},
+  doi     = {10.1088/2058-9565/ade7ad}
+}
+
+@article{slattery2023,
+  author  = {Slattery, Lucas and Shaydulin, Ruslan and Chakrabarti, Shouvanik
+             and Pistoia, Marco and Khairy, Sami and Wild, Stefan M.},
+  title   = {Numerical evidence against advantage with quantum fidelity kernels
+             on classical data},
+  journal = {Physical Review A},
+  volume  = {107},
+  number  = {6},
+  pages   = {062417},
+  year    = {2023},
+  doi     = {10.1103/PhysRevA.107.062417}
+}
+
+@inproceedings{spadari2025,
+  author    = {Spadari, Vincenzo and Guarino, Idio and Ciuonzo, Domenico
+               and Pescap{\`e}, Antonio},
+  title     = {Towards Network Intrusion Detection via Quantum Machine Learning:
+               A Reality Check},
+  booktitle = {IEEE INFOCOM 2025 -- IEEE Conference on Computer Communications
+               Workshops (INFOCOM WKSHPS)},
+  year      = {2025},
+  pages     = {1--6},
+  doi       = {10.1109/INFOCOMWKSHPS65812.2025.11152772}
+}
+
+@article{pennylane,
+  author  = {Bergholm, Ville and Izaac, Josh and Schuld, Maria and Gogolin, Christian
+             and Ahmed, Shahnawaz and others},
+  title   = {{PennyLane}: Automatic differentiation of hybrid quantum-classical
+             computations},
+  journal = {arXiv:1811.04968},
+  year    = {2018},
+  note    = {68 authors; verified via arXiv API 2026-08-25}
+}
+
+@article{kan2024,
+  author  = {Liu, Ziming and Wang, Yixuan and Vaidya, Sachin and Ruehle, Fabian
+             and Halverson, James and Solja{\v c}i{\'c}, Marin and Hou, Thomas Y.
+             and Tegmark, Max},
+  title   = {{KAN}: {Kolmogorov-Arnold} Networks},
+  journal = {arXiv:2404.19756},
+  year    = {2024}
+}
+
+@article{kancritique2024,
+  author  = {Hou, Yuntian and Ji, Tianrui and Zhang, Di and Stefanidis, Angelos},
+  title   = {{Kolmogorov-Arnold} Networks: A Critical Assessment of Claims,
+             Performance, and Practical Viability},
+  journal = {arXiv:2407.11075},
+  year    = {2024}
+}
+
+%% ═══ ✅ DA MO NGUON GOC 25/08/2026 — khong con muc nao treo ═══
+%% Hai muc kinh dien nay KHONG co ban ghi Crossref tra duoc tu may nay:
+%%   Holm 1979   dang o Scand. J. Statist., JSTOR danh muc chu khong phai Crossref
+%%   Demsar 2006 dang o JMLR, tap chi khong cap DOI
+%% ✅ DA XAC MINH 25/08/2026 tai nguon goc. Ca hai deu co truoc thoi DOI nen Crossref
+%% tra 0 ket qua — mot ket qua rong o Crossref KHONG co nghia la muc bia, va toi da
+%% suyt ket luan nhu vay mot lan roi (xem ca CGA-quantum).
+%% holm  : OpenAlex W..., "A Simple Sequentially Rejective Multiple Test Procedure",
+%%         Sture Holm, Scandinavian Journal of Statistics, vol 6, tr 65-70, 1979,
+%%         21.873 trich dan. ⚠ OpenAlex KHONG ghi so ky; ban truoc toi de number={2}
+%%         theo tri nho. Da BO truong do: mot truong chua kiem thi bo, khong giu.
+%% demsar: doc thang trang JMLR chinh thuc jmlr.org/papers/v7/demsar06a.html —
+%%         "Statistical Comparisons of Classifiers over Multiple Data Sets",
+%%         Janez Demsar, JMLR 7(1), tr 1-30, 2006.
+@article{holm,
+  author  = {Holm, Sture},
+  title   = {{A Simple Sequentially Rejective Multiple Test Procedure}},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  pages   = {65--70},
+  year    = {1979}
+}
+
+@article{demsar,
+  author  = {Dem{\v s}ar, Janez},
+  title   = {{Statistical Comparisons of Classifiers over Multiple Data Sets}},
+  journal = {Journal of Machine Learning Research},
+  volume  = {7},
+  pages   = {1--30},
+  year    = {2006}
+}
+
+% Kiem 25/08/2026 truc tiep tren arXiv API + doc PDF day du. Tien an: chua dang tap chi.
+% ⚠ Bai NAY sat bai ta nhat trong ca thu muc. Ranh gioi da doc tan noi dung, khong doan:
+%   don vi phan tich cua ho = 5 fold CV, tu "seed" xuat hien 0 lan trong toan bai;
+%   ho khop tham so giua HAI MACH LUONG TU (muc 2, dong "equal to the Ang-RY
+%   architecture"), khong khop luong tu voi mot khoi CO DIEN;
+%   tu "ablation" xuat hien 0 lan; khong co ResNet, khong co KAN;
+%   ho dung Bonferroni, khong dung Holm.
+@article{freinberger2026,
+  author  = {Freinberger, Dominik and Moser, Philipp},
+  title   = {The Role of Quantum in Hybrid Quantum-Classical Neural Networks:
+             A Realistic Assessment},
+  journal = {arXiv:2601.04732},
+  year    = {2026}
+}

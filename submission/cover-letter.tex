@@ -1,0 +1,98 @@
+%% THU NGO gui Quantum Machine Intelligence, MOT TRANG.
+%%
+%% ⛔ MUC "Declaration of related submissions" DA BO khoi thu theo yeu cau cua Hao,
+%% NHUNG KHONG BI BO LUON: nguyen van nam o submission/declaration-for-portal.md de
+%% dan vao o khai bai lien quan cua he thong nop. Khac biet do la quan trong. O bai
+%% QKD-LEO, doan khai ROI MAT khoi ban gui di (ngan hon ban sao luu dung 12 dong) va
+%% khong ai nhan ra; do la mat mot la chan chu khong phai tiet kiem cho.
+%% Thu van giu MOT CAU tro toi bieu mau, de nguoi doc biet noi do ton tai.
+%%
+%% ⛔ Moi con so duoi day sinh tu results/tables/macros.tex, cung nguon voi ban thao.
+%% Hai la thu truoc day tung in ra macro RONG nhieu ngay ma khong ai doc.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{parskip}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\pagestyle{empty}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+\small
+
+\noindent
+Phuc Hao Do \quad\textbar\quad
+\href{mailto:haodp@dau.edu.vn}{haodp@dau.edu.vn} \quad
+\href{mailto:do.hf@sut.ru}{do.hf@sut.ru}\\
+Danang Architecture University, Viet Nam \quad\textbar\quad
+The Bonch-Bruevich Saint Petersburg State University of Telecommunications, Russia
+
+\medskip
+\noindent
+To the Editors, \emph{Quantum Machine Intelligence}
+
+\medskip
+\noindent
+Dear Editors,
+
+We submit for your consideration \textbf{``What Does the Quantum Module Actually Buy?
+An Evaluation Protocol for Bolt-On Parameterised Quantum Circuits''} as a Regular Paper.
+
+Hybrid models are increasingly built by attaching a small parameterised quantum circuit
+to a large pretrained classical backbone. In the case we study the circuit holds
+80 of 23{,}637{,}136 trainable parameters, or 0.00034\,\% of the model. A
+performance comparison in that regime is informative about the backbone, and any
+attribution of the difference to the quantum module needs a separate argument. We
+propose three inexpensive tests that make that attribution checkable, and apply them to
+a study published in \emph{IEEE Transactions on Network Science and Engineering} in
+2026.
+
+\textbf{T1, ablation-chain integrity}, costs nothing: it is arithmetic on already
+published tables. Restoring the chain reverses the reported direction of the quantum
+effect in 7 of 10 cells, and exposes a confound the study never
+names, whose median absolute size (1.72\,pp) is \emph{larger} than the
+quantum effect itself (1.08\,pp). \textbf{T2, effect size against seed
+variance}: we measure a median dispersion of 1.12\,pp against a median absolute
+interpreted effect of 1.06\,pp, so a single-seed protocol of that design
+names the wrong direction about 26\,\% of the time. \textbf{T3, a
+parameter-matched classical null}: neither a classical block of identical trainable
+size nor a frozen circuit is separable from the quantum variant.
+
+We do not conclude that the quantum module is harmful. None of our own comparisons
+clears correction for multiplicity, the sign split in the published tables does not
+itself differ from chance, and we report the uncertainty in our own dispersion estimate
+rather than treating it as known. The claim is about what the reported evidence
+licenses, and we hold our own evidence to the same standard.
+
+The manuscript is an evaluation-methodology contribution for quantum machine learning,
+which is the scope of this journal, and the journal has published work of this genre,
+in particular the benchmarking study of quantum kernel methods by Schnabel and Roth
+(2025), which we cite and position against. All code, all 50 run records,
+the tables and every figure are public at
+\url{https://github.com/haodpsut/bolt-on-pqc-protocol} under the MIT licence; we
+consider it inappropriate for a paper making this argument to withhold its own
+artifact. The Acknowledgment states that an AI assistant was used and in which three
+areas; all results come from executing the released code and every number was checked
+against the run records by the authors.
+
+One point for reviewer selection: the manuscript re-analyses the published tables of
+Paracha, Khalid, Rizvi, Duong, Win and Shin (IEEE TNSE, 2026). We chose that study
+because it is careful by the standards of its field, and our subject is its evaluation
+protocol rather than its authors' care. Manuscripts of ours currently under review that
+touch quantum machine learning or Kolmogorov--Arnold networks are declared in full in
+the submission form. This manuscript is not under consideration elsewhere and all
+authors have approved it.
+
+\medskip
+\noindent
+Thank you for your consideration.
+
+\medskip
+\noindent
+Yours sincerely,\\[1mm]
+Phuc Hao Do, on behalf of all authors
+
+\end{document}

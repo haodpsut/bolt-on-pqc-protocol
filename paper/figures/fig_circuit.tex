@@ -1,0 +1,117 @@
+% Hinh MACH LUONG TU. Ve tay bang quantikz, KHONG sinh tu du lieu.
+%
+% ⛔ VI SAO CO TEP NAY. Hao hoi: "bai ve quantum ma khong co 1 hinh nao ve mach
+% Quantum?". Dung. Bai nop mot tap chi HOC MAY LUONG TU, doi tuong dem ra kiem la
+% ANSATZ, va §4 noi thang rang bai dich KHONG xac dinh ansatz nen ta phai dung lai.
+% Cai dung lai do ma khong ve ra thi nguoi doc khong co cach nao kiem.
+% Lop loi 13 lan nua: cong dem SO hinh (>= 4, dat 7) chu khong hoi hinh NAO phai co.
+%
+% ⛔ MOI CHI TIET DUOI DAY DOC TU scripts/models.py, KHONG VE THEO TRI NHO:
+%   PQCHead.__init__ : theta = (n_rot=10, n_qubits=8)          -> 80 tham so
+%                      phi   = (n_rot-1=9, n_qubits=8) neu CRZ ->  72 tham so
+%   PQCHead.forward  : lap L = 0..9: lop RY tren ca 8 qubit,
+%                      NEU L < 9 thi moi cai rang buoc  -> 10 lop quay, 9 lop rang buoc
+%   vong CNOT        : CNOT(q -> (q+1) mod 8), ap TUAN TU q = 0..7 (nen la 8 COT,
+%                      khong phai mot cot: chung khong giao hoan)
+%   FullModel.forward: gop trung binh 2048 -> 256, chuan hoa L2 = ma hoa bien do,
+%                      0 tham so; doc <Z> tren 8 qubit, cong thang vao logit
+%
+% ⛔ BO CUC PHAI LA TUONG DOI, KHONG DUOC LA TOA DO TUYET DOI. Ca that 26/08/2026:
+% ban truoc dat tung khoi chu o toa do co dinh (0.15,-7.90) v.v. No dep trong lop
+% `standalone` va CHONG CHU BET NHET khi chuyen sang sn-jnl, vi \scriptsize cua hai
+% lop khac nhau nen chu xuong dong nhieu hon va khoi cao len, trong khi khoang cach
+% thi da bi dong cung. Nay moi khoi deu `below=... of <khoi truoc>`, va ba ghi chu
+% duoi (a) gom trong MOT bang de chung khong the dam vao nhau.
+%
+% ⚠ Bay style: KHONG dat ten style trung khoa dung san cua TikZ/quantikz. Toi da dinh
+% loi `cap` HAI LAN o fig_flow. Moi style duoi day deu mang tien to `qc`.
+
+\begin{tikzpicture}[
+  qchead/.style = {font=\scriptsize\bfseries, anchor=north west, inner sep=0pt},
+  qcbox/.style  = {draw=dphA, line width=.5pt, rounded corners=1.5pt,
+                   fill=dphA!6, inner sep=3pt, font=\scriptsize, align=left},
+  qcnote/.style = {font=\scriptsize, text=dphGray, inner sep=0pt,
+                 execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}},
+  qccirc/.style = {anchor=north west, inner sep=0pt},
+]
+
+% ══════════════════════════════════════════════════ (a) toan mach
+\node[qchead] (ha) at (0,0)
+     {(a)\, the circuit we reconstruct: \(\pqcParams\) trainable angles, no others};
+
+\node[qccirc, below=1.5mm of ha.south west, anchor=north west] (ca) {%
+\begin{quantikz}[row sep={4.6mm,between origins}, column sep=3.2mm]
+  \lstick{\(q_1\)} & \gate[8][12mm]{\textsf{amplitude}\ \textsf{encoding}}
+    & \gate{R_y(\theta_{1,1})} & \gate[8][9mm]{\textsf{CNOT ring}}
+    & \qw
+    & \gate{R_y(\theta_{10,1})} & \meter{} \\
+  \lstick{\(q_2\)} & & \gate{R_y(\theta_{1,2})} & & \qw & \gate{R_y(\theta_{10,2})} & \meter{} \\
+  \lstick{\(q_3\)} & & \gate{R_y(\theta_{1,3})} & & \qw & \gate{R_y(\theta_{10,3})} & \meter{} \\
+  \lstick{\(q_4\)} & & \gate{R_y(\theta_{1,4})} & & \gate[style={draw=none, fill=none}]{\cdots} & \gate{R_y(\theta_{10,4})} & \meter{} \\
+  \lstick{\(q_5\)} & & \gate{R_y(\theta_{1,5})} & & \qw & \gate{R_y(\theta_{10,5})} & \meter{} \\
+  \lstick{\(q_6\)} & & \gate{R_y(\theta_{1,6})} & & \qw & \gate{R_y(\theta_{10,6})} & \meter{} \\
+  \lstick{\(q_7\)} & & \gate{R_y(\theta_{1,7})} & & \qw & \gate{R_y(\theta_{10,7})} & \meter{} \\
+  \lstick{\(q_8\)} & & \gate{R_y(\theta_{1,8})} & & \qw & \gate{R_y(\theta_{10,8})} & \meter{}
+\end{quantikz}};
+
+% ⛔ KHONG dat `tabular` trong \node TikZ. Node khong bi rang buoc be rong, nhung TeX
+% van dung \hsize cua COT hien tai de dung hop, nen bao Overfull 27,92pt khi chuyen
+% sang hai cot. Bao do vo hai (khong co gi tran that) NHUNG no lam cong [5] keu, va
+% mot cong keu nham thi lan sau khong ai doc no nua.
+% Ba ghi chu nay dung ba node noi tiep nhau + `fit` de lay bao ngoai, nen (i) khong
+% the dam vao nhau, (ii) dinh chung thang hang, (iii) khoi (b) o duoi luon tranh duoc
+% khoi CAO NHAT trong ba, khong phai doan xem khoi nao cao nhat.
+\node[qcnote, below=1.5mm of ca.south west, anchor=north west,
+      text width=33mm, align=center] (n1)
+     {\(256\)-vector pooled from the backbone, then normalised.
+      \textbf{0 parameters}};
+\node[qcnote, right=7mm of n1.north east, anchor=north west,
+      text width=40mm, align=center] (n2)
+     {\(10\) rotation layers with \(9\) rings between them; the last layer has no
+      ring. \(10\times 8 = \pqcParams\) \textbf{angles}};
+\node[qcnote, right=7mm of n2.north east, anchor=north west,
+      text width=33mm, align=center] (n3)
+     {\(\langle Z\rangle\) per wire, added to the logits.
+      \textbf{0 parameters}};
+\node[fit=(n1)(n2)(n3), inner sep=0pt] (na) {};
+
+% ══════════════════════════════════════════════════ (b) hai lop rang buoc
+\node[qchead, below=4mm of na.south west, anchor=north west] (hb)
+     {(b)\, the ring, expanded: two versions, and the study's own tables imply both};
+
+% ⛔ KHONG dat `tabular` trong mot \node TikZ: node khong bi rang buoc be rong nhung
+% TeX van dung \hsize cua COT hien tai de dung hop, nen bao Overfull 27,92pt o cot
+% hai-cot. Bao do vo hai (node khong that su tran) nhung no lam cong [5] keu, va mot
+% cong keu nham thi lan sau khong ai doc no nua. Dung hai node canh nhau, dung luat
+% bo cuc TUONG DOI da ghi o dau tep.
+\node[qccirc, below=1.5mm of hb.south west, anchor=north west] (cb1) {%
+  \begin{quantikz}[row sep={4.2mm,between origins}, column sep=3mm]
+    \lstick{\(q_1\)} & \ctrl{1} & \qw      & \qw      & \qw \\
+    \lstick{\(q_2\)} & \targ{}  & \ctrl{1} & \qw      & \qw \\
+    \lstick{\(q_3\)} & \qw      & \targ{}  & \ctrl{1} & \qw \\
+    \lstick{\(q_4\)} & \qw      & \qw      & \targ{}  & \qw
+  \end{quantikz}};
+
+\node[qccirc, right=12mm of cb1, anchor=west] (cb2) {%
+  \begin{quantikz}[row sep={4.2mm,between origins}, column sep=3mm]
+    \lstick{\(q_1\)} & \ctrl{1}               & \qw                    & \qw      & \qw \\
+    \lstick{\(q_2\)} & \gate{R_z(\phi_{L,1})} & \ctrl{1}               & \qw      & \qw \\
+    \lstick{\(q_3\)} & \qw                    & \gate{R_z(\phi_{L,2})} & \ctrl{1} & \qw \\
+    \lstick{\(q_4\)} & \qw & \qw & \gate{R_z(\phi_{L,3})}                          & \qw
+  \end{quantikz}};
+
+\node[qcbox, below=2mm of cb1.south west, anchor=north west, text width=46mm] (bx1)
+     {\textbf{CNOT ring}\; \(\Rightarrow\; \pqcParams\) parameters\\
+      the ring itself carries none\\
+      consistent with Tables III and V};
+\node[qcbox, right=6mm of bx1, anchor=west, text width=46mm]
+     {\textbf{CRZ ring}\; \(\Rightarrow\; \tgtPqcParamsLarge\) parameters\\
+      adds \(9\times 8 = \tgtEntParams\) angles\\
+      consistent with Table IV};
+
+% ⛔ KHOI CHU XAM O DAY DA BI BO. No la VAN GIAI THICH, tuc viec cua CHU THICH, ma
+% lai nhet vao trong hinh duoi dang mot node `text width` hep, nen no ngat dong gay
+% giua tu ("a sin-gle module") va nhin nhu bi cat cut. Hao goi dung ten: "cut hoi".
+% Luat: trong hinh chi de NHAN va CHU GIAI KY HIEU; cau van hoan chinh thi xuong
+% chu thich, noi LaTeX co ca be rong cot va co che ngat dong tu te.
+\end{tikzpicture}

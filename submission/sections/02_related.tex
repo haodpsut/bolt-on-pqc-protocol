@@ -1,0 +1,102 @@
+% Related Work
+%
+% ⛔ MUC QUYET DINH BAI SONG HAY CHET. Occupied-check 24/08: ket luan "luong tu khong
+% hon co dien" DA BI CHIEM tu nhieu phia, va mot trong nhung bai chiem no dang o CHINH
+% QMI (Schnabel & Roth 2025, 29 trich dan). Phan bien QMI gan nhu chac chan biet no va
+% se hoi thang "khac gi bai do?".
+%
+% Nen muc nay phai lam DUNG MOT viec: khai TO rang ket luan kia da co nguoi noi, ta
+% KHONG noi lai, va noi ro cai khac nam o dau. Giau di la cach chac chan nhat de chet.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Critical evaluations of quantum machine learning}
+
+The claim that quantum models outperform classical ones on classical data has been
+examined repeatedly and has not survived. Systematic benchmarking across many models
+and datasets finds that out-of-the-box classical baselines match or exceed quantum
+classifiers \citep{schnabel2025, bowles}, and the framing of advantage as the field's
+organising goal has itself been questioned \citep{schuldkill}. Quantum kernels
+\citep{schuld2019, havlicek} were an early candidate for separation, but their
+inductive bias has since been characterised as unfavourable on classical data
+\citep{kubler, huang}, and two mechanisms have been identified rather than
+merely observed: hyperparameter tuning drives quantum kernels toward classical ones,
+so that a well-tuned quantum kernel approaches an RBF kernel and the room for
+advantage closes \citep{slattery2023, florez2025}; and classical surrogates exist for a broad class of re-uploading models
+\citep{schreiber}. Independently of accuracy, trainability at depth is limited by
+vanishing gradients whose severity depends on the ansatz and the cost function
+\citep{mcclean, cerezocost, holmes}. In applied settings the pattern repeats, for
+instance in intrusion detection, where a careful re-evaluation reports quantum models
+losing on the primary task \citep{spadari2025}.
+
+A parallel literature has done the same for Kolmogorov--Arnold networks. A critical
+assessment controlling for parameters and compute finds that KANs outperform MLPs on
+symbolic regression while underperforming on vision and language benchmarks, and
+attributes the reported advantages largely to the spline activations rather than to
+the architecture \citep{kancritique2024, kan2024}. The construction has nonetheless
+been carried into convolutional and geometric settings \citep{kanconv, kanpointnet},
+which is how it reaches the study we examine.
+
+% ⛔ Bai gan bai nay nhat. Phai dat ranh gioi bang thu HO KHONG LAM, va bang thu do
+% duoc chu khong bang tinh tu. Da doc toan van PDF de viet doan nay.
+Closest to the present work, \citet{freinberger2026} assess hybrid
+quantum--classical networks across medical signal and image datasets and report that
+quantum components leave performance comparable at best and degrade it in most
+configurations. Their design and ours are complementary rather than overlapping, and
+the differences are the ones this paper is about. Their unit of analysis is the
+cross-validation fold rather than the random seed, so what they characterise is the
+dispersion induced by re-partitioning the data, not the dispersion induced by the
+training pipeline at a fixed protocol. Their parameter matching is between quantum
+architectures, holding the variational layer count equal across circuits, rather than
+between a quantum module and a classical block of the same trainable size. And their
+models are small enough that the quantum component is a substantial fraction of the
+network, which is the regime in which a performance comparison is informative about
+the quantum component. The bolt-on regime of Section~\ref{sec:protocol} is the
+opposite case, and it is where the attribution problem arises.
+
+\textbf{We do not re-argue any of this.} Our results are consistent with that
+literature, but consistency is not a contribution, and a paper whose conclusion is
+``quantum did not help here'' would be restating a settled position. We say so
+explicitly because the distinction determines what the reader should take from
+Section~\ref{sec:results}. What we add is not another negative finding but a statement
+of what the reported evidence licenses, and Section~\ref{sec:protocol} is written so
+that it would refute an unsupported negative claim, including one of ours, on the same
+terms.
+
+\subsection{What is different in the bolt-on regime}
+
+The studies above evaluate models in which the quantum component does the
+computational work: quantum kernels, variational classifiers, quantum neural networks.
+There, a performance comparison is a comparison of the quantum method, and the
+question ``is it better'' is the right question.
+
+The regime we address is different in a way that changes which question is answerable.
+When a PQC of a few dozen parameters is attached to a pretrained backbone of tens of
+millions, the model's accuracy is determined by the backbone, and a performance
+comparison is uninformative about the module in either direction. The failure mode is
+therefore not that the quantum module underperforms; it is that the reported
+comparison does not isolate it at all. A study in this regime can report an accurate
+number, honestly obtained, and still license no conclusion about the component its
+text is about.
+
+To our knowledge, the three checks of Section~\ref{sec:protocol} have not been applied
+together to this regime. Individually, seed-variance reporting is established practice in mainstream machine
+learning, where the variance induced by seeds has been measured directly
+\citep{bouthillier} and shown to overturn published orderings in language modelling
+\citep{melis}, generative modelling \citep{lucic} and reported state of the art more
+broadly \citep{dodge, gundersen}, yet it is absent from most of the quantum literature.
+Ablation-chain integrity is assumed rather than verified. And parameter-matched
+classical nulls, which are the only test that separates quantumness from mere presence,
+are rare. The gap we
+address is thus not an unexamined \emph{conclusion} but an unexamined \emph{inferential
+step}.
+
+\subsection{Relation to reproducibility work}
+
+Our T2 and T3 are close in spirit to reproducibility checklists, but they differ in
+what they demand. A checklist asks whether enough was reported to repeat the
+experiment. T2 and T3 ask whether the experiment, repeated exactly as described,
+would support the sentence written about it. A study can satisfy every item of a
+reporting checklist, be fully reproducible, and still attribute an effect to the wrong
+component; that is the case we examine in Section~\ref{sec:results}.

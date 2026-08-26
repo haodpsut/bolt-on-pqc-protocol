@@ -1,0 +1,623 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{38}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Preskill}{2018}]{preskill}
+\begin{barticle}
+\bauthor{\bsnm{Preskill}, \binits{J.}}:
+\batitle{{Quantum Computing in the NISQ era and beyond}}.
+\bjtitle{Quantum}
+\bvolume{2},
+\bfpage{79}
+(\byear{2018})
+\doiurl{10.22331/q-2018-08-06-79}
+\end{barticle}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Benedetti et~al.}{2019}]{benedetti}
+\begin{barticle}
+\bauthor{\bsnm{Benedetti}, \binits{M.}},
+\bauthor{\bsnm{Lloyd}, \binits{E.}},
+\bauthor{\bsnm{Sack}, \binits{S.}},
+\bauthor{\bsnm{Fiorentini}, \binits{M.}}:
+\batitle{{Parameterized quantum circuits as machine learning models}}.
+\bjtitle{Quantum Science and Technology}
+\bvolume{4}(\bissue{4}),
+\bfpage{043001}
+(\byear{2019})
+\doiurl{10.1088/2058-9565/ab4eb5}
+\end{barticle}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Schnabel and Roth}{2025}]{schnabel2025}
+\begin{barticle}
+\bauthor{\bsnm{Schnabel}, \binits{J.}},
+\bauthor{\bsnm{Roth}, \binits{M.}}:
+\batitle{Quantum kernel methods under scrutiny: A benchmarking study}.
+\bjtitle{Quantum Machine Intelligence}
+(\byear{2025})
+\doiurl{10.1007/s42484-025-00273-5}
+\end{barticle}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Slattery et~al.}{2023}]{slattery2023}
+\begin{barticle}
+\bauthor{\bsnm{Slattery}, \binits{L.}},
+\bauthor{\bsnm{Shaydulin}, \binits{R.}},
+\bauthor{\bsnm{Chakrabarti}, \binits{S.}},
+\bauthor{\bsnm{Pistoia}, \binits{M.}},
+\bauthor{\bsnm{Khairy}, \binits{S.}},
+\bauthor{\bsnm{Wild}, \binits{S.M.}}:
+\batitle{Numerical evidence against advantage with quantum fidelity kernels on
+  classical data}.
+\bjtitle{Physical Review A}
+\bvolume{107}(\bissue{6}),
+\bfpage{062417}
+(\byear{2023})
+\doiurl{10.1103/PhysRevA.107.062417}
+\end{barticle}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Fl{\'o}rez-Ablan et~al.}{2025}]{florez2025}
+\begin{barticle}
+\bauthor{\bsnm{Fl{\'o}rez-Ablan}, \binits{R.}},
+\bauthor{\bsnm{Roth}, \binits{M.}},
+\bauthor{\bsnm{Schnabel}, \binits{J.}}:
+\batitle{On the similarity of bandwidth-tuned quantum kernels and classical
+  kernels}.
+\bjtitle{Quantum Science and Technology}
+\bvolume{10}(\bissue{3}),
+\bfpage{035051}
+(\byear{2025})
+\doiurl{10.1088/2058-9565/ade7ad}
+\end{barticle}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Bowles et~al.}{2024}]{bowles}
+\begin{botherref}
+\oauthor{\bsnm{Bowles}, \binits{J.}},
+\oauthor{\bsnm{Ahmed}, \binits{S.}},
+\oauthor{\bsnm{Schuld}, \binits{M.}}:
+{Better than classical? The subtle art of benchmarking quantum machine learning
+  models}.
+arXiv:2403.07059
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Schreiber et~al.}{2023}]{schreiber}
+\begin{botherref}
+\oauthor{\bsnm{Schreiber}, \binits{F.J.}},
+\oauthor{\bsnm{Eisert}, \binits{J.}},
+\oauthor{\bsnm{Meyer}, \binits{J.J.}}:
+{Classical Surrogates for Quantum Learning Models}.
+Physical Review Letters
+\textbf{131}(10)
+(2023)
+\doiurl{10.1103/physrevlett.131.100803}
+\end{botherref}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Paracha et~al.}{2026}]{target2026}
+\begin{barticle}
+\bauthor{\bsnm{Paracha}, \binits{U.I.}},
+\bauthor{\bsnm{Khalid}, \binits{U.}},
+\bauthor{\bsnm{Rizvi}, \binits{S.M.A.}},
+\bauthor{\bsnm{Duong}, \binits{T.Q.}},
+\bauthor{\bsnm{Win}, \binits{M.Z.}},
+\bauthor{\bsnm{Shin}, \binits{H.}}:
+\batitle{Quantum fusion learning for {6G} networks with {Kolmogorov-Arnold}
+  networks}.
+\bjtitle{IEEE Transactions on Network Science and Engineering}
+(\byear{2026})
+\doiurl{10.1109/TNSE.2026.3725065} .
+\bcomment{Early access}
+\end{barticle}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Schuld and Killoran}{2022}]{schuldkill}
+\begin{botherref}
+\oauthor{\bsnm{Schuld}, \binits{M.}},
+\oauthor{\bsnm{Killoran}, \binits{N.}}:
+{Is Quantum Advantage the Right Goal for Quantum Machine Learning?}
+PRX Quantum
+\textbf{3}(3)
+(2022)
+\doiurl{10.1103/prxquantum.3.030101}
+\end{botherref}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Schuld and Killoran}{2019}]{schuld2019}
+\begin{botherref}
+\oauthor{\bsnm{Schuld}, \binits{M.}},
+\oauthor{\bsnm{Killoran}, \binits{N.}}:
+{Quantum Machine Learning in Feature Hilbert Spaces}.
+Physical Review Letters
+\textbf{122}(4)
+(2019)
+\doiurl{10.1103/physrevlett.122.040504}
+\end{botherref}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Havlíček et~al.}{2019}]{havlicek}
+\begin{barticle}
+\bauthor{\bsnm{Havlíček}, \binits{V.}},
+\bauthor{\bsnm{Córcoles}, \binits{A.D.}},
+\bauthor{\bsnm{Temme}, \binits{K.}},
+\bauthor{\bsnm{Harrow}, \binits{A.W.}},
+\bauthor{\bsnm{Kandala}, \binits{A.}},
+\bauthor{\bsnm{Chow}, \binits{J.M.}},
+\bauthor{\bsnm{Gambetta}, \binits{J.M.}}:
+\batitle{{Supervised learning with quantum-enhanced feature spaces}}.
+\bjtitle{Nature}
+\bvolume{567}(\bissue{7747}),
+\bfpage{209}--\blpage{212}
+(\byear{2019})
+\doiurl{10.1038/s41586-019-0980-2}
+\end{barticle}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Kübler et~al.}{2021}]{kubler}
+\begin{botherref}
+\oauthor{\bsnm{Kübler}, \binits{J.M.}},
+\oauthor{\bsnm{Buchholz}, \binits{S.}},
+\oauthor{\bsnm{Schölkopf}, \binits{B.}}:
+{The Inductive Bias of Quantum Kernels}.
+arXiv:2106.03747
+(2021)
+\end{botherref}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Huang et~al.}{2020}]{huang}
+\begin{botherref}
+\oauthor{\bsnm{Huang}, \binits{H.-Y.}},
+\oauthor{\bsnm{Broughton}, \binits{M.}},
+\oauthor{\bsnm{Mohseni}, \binits{M.}},
+\oauthor{\bsnm{Babbush}, \binits{R.}},
+\oauthor{\bsnm{Boixo}, \binits{S.}},
+\oauthor{\bsnm{Neven}, \binits{H.}},
+\oauthor{\bsnm{McClean}, \binits{J.R.}}:
+{Power of data in quantum machine learning}.
+arXiv:2011.01938
+(2020)
+\end{botherref}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{McClean et~al.}{2018}]{mcclean}
+\begin{botherref}
+\oauthor{\bsnm{McClean}, \binits{J.R.}},
+\oauthor{\bsnm{Boixo}, \binits{S.}},
+\oauthor{\bsnm{Smelyanskiy}, \binits{V.N.}},
+\oauthor{\bsnm{Babbush}, \binits{R.}},
+\oauthor{\bsnm{Neven}, \binits{H.}}:
+{Barren plateaus in quantum neural network training landscapes}.
+Nature Communications
+\textbf{9}(1)
+(2018)
+\doiurl{10.1038/s41467-018-07090-4}
+\end{botherref}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Cerezo et~al.}{2021}]{cerezocost}
+\begin{botherref}
+\oauthor{\bsnm{Cerezo}, \binits{M.}},
+\oauthor{\bsnm{Sone}, \binits{A.}},
+\oauthor{\bsnm{Volkoff}, \binits{T.}},
+\oauthor{\bsnm{Cincio}, \binits{L.}},
+\oauthor{\bsnm{Coles}, \binits{P.J.}}:
+{Cost function dependent barren plateaus in shallow parametrized quantum
+  circuits}.
+Nature Communications
+\textbf{12}(1)
+(2021)
+\doiurl{10.1038/s41467-021-21728-w}
+\end{botherref}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Holmes et~al.}{2022}]{holmes}
+\begin{botherref}
+\oauthor{\bsnm{Holmes}, \binits{Z.}},
+\oauthor{\bsnm{Sharma}, \binits{K.}},
+\oauthor{\bsnm{Cerezo}, \binits{M.}},
+\oauthor{\bsnm{Coles}, \binits{P.J.}}:
+{Connecting Ansatz Expressibility to Gradient Magnitudes and Barren Plateaus}.
+PRX Quantum
+\textbf{3}(1)
+(2022)
+\doiurl{10.1103/prxquantum.3.010313}
+\end{botherref}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Spadari et~al.}{2025}]{spadari2025}
+\begin{bchapter}
+\bauthor{\bsnm{Spadari}, \binits{V.}},
+\bauthor{\bsnm{Guarino}, \binits{I.}},
+\bauthor{\bsnm{Ciuonzo}, \binits{D.}},
+\bauthor{\bsnm{Pescap{\`e}}, \binits{A.}}:
+\bctitle{Towards network intrusion detection via quantum machine learning: A
+  reality check}.
+In: \bbtitle{IEEE INFOCOM 2025 -- IEEE Conference on Computer Communications
+  Workshops (INFOCOM WKSHPS)},
+pp. \bfpage{1}--\blpage{6}
+(\byear{2025}).
+\doiurl{10.1109/INFOCOMWKSHPS65812.2025.11152772}
+\end{bchapter}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Hou et~al.}{2024}]{kancritique2024}
+\begin{botherref}
+\oauthor{\bsnm{Hou}, \binits{Y.}},
+\oauthor{\bsnm{Ji}, \binits{T.}},
+\oauthor{\bsnm{Zhang}, \binits{D.}},
+\oauthor{\bsnm{Stefanidis}, \binits{A.}}:
+{Kolmogorov-Arnold} networks: A critical assessment of claims, performance, and
+  practical viability.
+arXiv:2407.11075
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Liu et~al.}{2024}]{kan2024}
+\begin{botherref}
+\oauthor{\bsnm{Liu}, \binits{Z.}},
+\oauthor{\bsnm{Wang}, \binits{Y.}},
+\oauthor{\bsnm{Vaidya}, \binits{S.}},
+\oauthor{\bsnm{Ruehle}, \binits{F.}},
+\oauthor{\bsnm{Halverson}, \binits{J.}},
+\oauthor{\bsnm{Solja{\v c}i{\'c}}, \binits{M.}},
+\oauthor{\bsnm{Hou}, \binits{T.Y.}},
+\oauthor{\bsnm{Tegmark}, \binits{M.}}:
+{KAN}: {Kolmogorov-Arnold} networks.
+arXiv:2404.19756
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Bodner et~al.}{2024}]{kanconv}
+\begin{botherref}
+\oauthor{\bsnm{Bodner}, \binits{A.D.}},
+\oauthor{\bsnm{Tepsich}, \binits{A.S.}},
+\oauthor{\bsnm{Spolski}, \binits{J.N.}},
+\oauthor{\bsnm{Pourteau}, \binits{S.}}:
+{Convolutional Kolmogorov-Arnold Networks}.
+arXiv:2406.13155
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Kashefi}{2025}]{kanpointnet}
+\begin{barticle}
+\bauthor{\bsnm{Kashefi}, \binits{A.}}:
+\batitle{{Kolmogorov–Arnold PointNet: Deep learning for prediction of fluid
+  fields on irregular geometries}}.
+\bjtitle{Computer Methods in Applied Mechanics and Engineering}
+\bvolume{439},
+\bfpage{117888}
+(\byear{2025})
+\doiurl{10.1016/j.cma.2025.117888}
+\end{barticle}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Freinberger and Moser}{2026}]{freinberger2026}
+\begin{botherref}
+\oauthor{\bsnm{Freinberger}, \binits{D.}},
+\oauthor{\bsnm{Moser}, \binits{P.}}:
+The role of quantum in hybrid quantum-classical neural networks: A realistic
+  assessment.
+arXiv:2601.04732
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Bouthillier et~al.}{2021}]{bouthillier}
+\begin{botherref}
+\oauthor{\bsnm{Bouthillier}, \binits{X.}},
+\oauthor{\bsnm{Delaunay}, \binits{P.}},
+\oauthor{\bsnm{Bronzi}, \binits{M.}},
+\oauthor{\bsnm{Trofimov}, \binits{A.}},
+\oauthor{\bsnm{Nichyporuk}, \binits{B.}},
+\oauthor{\bsnm{Szeto}, \binits{J.}},
+\oauthor{\bsnm{Sepah}, \binits{N.}},
+\oauthor{\bsnm{Raff}, \binits{E.}}, et al.:
+{Accounting for Variance in Machine Learning Benchmarks}.
+arXiv:2103.03098
+(2021)
+\end{botherref}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Melis et~al.}{2017}]{melis}
+\begin{botherref}
+\oauthor{\bsnm{Melis}, \binits{G.}},
+\oauthor{\bsnm{Dyer}, \binits{C.}},
+\oauthor{\bsnm{Blunsom}, \binits{P.}}:
+{On the State of the Art of Evaluation in Neural Language Models}.
+arXiv:1707.05589
+(2017)
+\end{botherref}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Lucic et~al.}{2017}]{lucic}
+\begin{botherref}
+\oauthor{\bsnm{Lucic}, \binits{M.}},
+\oauthor{\bsnm{Kurach}, \binits{K.}},
+\oauthor{\bsnm{Michalski}, \binits{M.}},
+\oauthor{\bsnm{Gelly}, \binits{S.}},
+\oauthor{\bsnm{Bousquet}, \binits{O.}}:
+{Are GANs Created Equal? A Large-Scale Study}.
+arXiv:1711.10337
+(2017)
+\end{botherref}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Dodge et~al.}{2019}]{dodge}
+\begin{bchapter}
+\bauthor{\bsnm{Dodge}, \binits{J.}},
+\bauthor{\bsnm{Gururangan}, \binits{S.}},
+\bauthor{\bsnm{Card}, \binits{D.}},
+\bauthor{\bsnm{Schwartz}, \binits{R.}},
+\bauthor{\bsnm{Smith}, \binits{N.A.}}:
+\bctitle{{Show Your Work: Improved Reporting of Experimental Results}}.
+In: \bbtitle{Proceedings of the 2019 Conference on Empirical Methods in Natural
+  Language Processing and the 9th International Joint Conference on Natural
+  Language Processing (EMNLP-IJCNLP)},
+pp. \bfpage{2185}--\blpage{2194}
+(\byear{2019}).
+\doiurl{10.18653/v1/d19-1224}
+\end{bchapter}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{Gundersen and Kjensmo}{2018}]{gundersen}
+\begin{botherref}
+\oauthor{\bsnm{Gundersen}, \binits{O.E.}},
+\oauthor{\bsnm{Kjensmo}, \binits{S.}}:
+{State of the Art: Reproducibility in Artificial Intelligence}.
+Proceedings of the AAAI Conference on Artificial Intelligence
+\textbf{32}(1)
+(2018)
+\doiurl{10.1609/aaai.v32i1.11503}
+\end{botherref}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Efron}{1979}]{efron}
+\begin{botherref}
+\oauthor{\bsnm{Efron}, \binits{B.}}:
+{Bootstrap Methods: Another Look at the Jackknife}.
+The Annals of Statistics
+\textbf{7}(1)
+(1979)
+\doiurl{10.1214/aos/1176344552}
+\end{botherref}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{Holm}{1979}]{holm}
+\begin{barticle}
+\bauthor{\bsnm{Holm}, \binits{S.}}:
+\batitle{{A Simple Sequentially Rejective Multiple Test Procedure}}.
+\bjtitle{Scandinavian Journal of Statistics}
+\bvolume{6},
+\bfpage{65}--\blpage{70}
+(\byear{1979})
+\end{barticle}
+\endbibitem
+
+%%% 30
+\bibitem[\protect\citeauthoryear{Dem{\v s}ar}{2006}]{demsar}
+\begin{barticle}
+\bauthor{\bsnm{Dem{\v s}ar}, \binits{J.}}:
+\batitle{{Statistical Comparisons of Classifiers over Multiple Data Sets}}.
+\bjtitle{Journal of Machine Learning Research}
+\bvolume{7},
+\bfpage{1}--\blpage{30}
+(\byear{2006})
+\end{barticle}
+\endbibitem
+
+%%% 31
+\bibitem[\protect\citeauthoryear{Benavoli et~al.}{2016}]{benavoli}
+\begin{botherref}
+\oauthor{\bsnm{Benavoli}, \binits{A.}},
+\oauthor{\bsnm{Corani}, \binits{G.}},
+\oauthor{\bsnm{Demsar}, \binits{J.}},
+\oauthor{\bsnm{Zaffalon}, \binits{M.}}:
+{Time for a change: a tutorial for comparing multiple classifiers through
+  Bayesian analysis}.
+arXiv:1606.04316
+(2016)
+\end{botherref}
+\endbibitem
+
+%%% 32
+\bibitem[\protect\citeauthoryear{He et~al.}{2016}]{resnet}
+\begin{bchapter}
+\bauthor{\bsnm{He}, \binits{K.}},
+\bauthor{\bsnm{Zhang}, \binits{X.}},
+\bauthor{\bsnm{Ren}, \binits{S.}},
+\bauthor{\bsnm{Sun}, \binits{J.}}:
+\bctitle{{Deep Residual Learning for Image Recognition}}.
+In: \bbtitle{2016 IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)},
+pp. \bfpage{770}--\blpage{778}
+(\byear{2016}).
+\doiurl{10.1109/cvpr.2016.90}
+\end{bchapter}
+\endbibitem
+
+%%% 33
+\bibitem[\protect\citeauthoryear{Liu et~al.}{2021}]{swin}
+\begin{bchapter}
+\bauthor{\bsnm{Liu}, \binits{Z.}},
+\bauthor{\bsnm{Lin}, \binits{Y.}},
+\bauthor{\bsnm{Cao}, \binits{Y.}},
+\bauthor{\bsnm{Hu}, \binits{H.}},
+\bauthor{\bsnm{Wei}, \binits{Y.}},
+\bauthor{\bsnm{Zhang}, \binits{Z.}},
+\bauthor{\bsnm{Lin}, \binits{S.}},
+\bauthor{\bsnm{Guo}, \binits{B.}}:
+\bctitle{{Swin Transformer: Hierarchical Vision Transformer using Shifted
+  Windows}}.
+In: \bbtitle{2021 IEEE/CVF International Conference on Computer Vision (ICCV)},
+pp. \bfpage{9992}--\blpage{10002}
+(\byear{2021}).
+\doiurl{10.1109/iccv48922.2021.00986}
+\end{bchapter}
+\endbibitem
+
+%%% 34
+\bibitem[\protect\citeauthoryear{Russakovsky et~al.}{2015}]{imagenet}
+\begin{barticle}
+\bauthor{\bsnm{Russakovsky}, \binits{O.}},
+\bauthor{\bsnm{Deng}, \binits{J.}},
+\bauthor{\bsnm{Su}, \binits{H.}},
+\bauthor{\bsnm{Krause}, \binits{J.}},
+\bauthor{\bsnm{Satheesh}, \binits{S.}},
+\bauthor{\bsnm{Ma}, \binits{S.}},
+\bauthor{\bsnm{Huang}, \binits{Z.}},
+\bauthor{\bsnm{Karpathy}, \binits{A.}},
+\bauthor{\bsnm{Khosla}, \binits{A.}},
+\bauthor{\bsnm{Bernstein}, \binits{M.}},
+\bauthor{\bsnm{Berg}, \binits{A.C.}},
+\bauthor{\bsnm{Fei-Fei}, \binits{L.}}:
+\batitle{{ImageNet Large Scale Visual Recognition Challenge}}.
+\bjtitle{International Journal of Computer Vision}
+\bvolume{115}(\bissue{3}),
+\bfpage{211}--\blpage{252}
+(\byear{2015})
+\doiurl{10.1007/s11263-015-0816-y}
+\end{barticle}
+\endbibitem
+
+%%% 35
+\bibitem[\protect\citeauthoryear{Zou et~al.}{2015}]{rsscn7}
+\begin{barticle}
+\bauthor{\bsnm{Zou}, \binits{Q.}},
+\bauthor{\bsnm{Ni}, \binits{L.}},
+\bauthor{\bsnm{Zhang}, \binits{T.}},
+\bauthor{\bsnm{Wang}, \binits{Q.}}:
+\batitle{Deep learning based feature selection for remote sensing scene
+  classification}.
+\bjtitle{IEEE Geoscience and Remote Sensing Letters}
+\bvolume{12}(\bissue{11}),
+\bfpage{2321}--\blpage{2325}
+(\byear{2015})
+\doiurl{10.1109/LGRS.2015.2475299}
+\end{barticle}
+\endbibitem
+
+%%% 36
+\bibitem[\protect\citeauthoryear{Bergholm et~al.}{2018}]{pennylane}
+\begin{botherref}
+\oauthor{\bsnm{Bergholm}, \binits{V.}},
+\oauthor{\bsnm{Izaac}, \binits{J.}},
+\oauthor{\bsnm{Schuld}, \binits{M.}},
+\oauthor{\bsnm{Gogolin}, \binits{C.}},
+\oauthor{\bsnm{Ahmed}, \binits{S.}}, et al.:
+{PennyLane}: Automatic differentiation of hybrid quantum-classical
+  computations.
+arXiv:1811.04968
+(2018).
+68 authors; verified via arXiv API 2026-08-25
+\end{botherref}
+\endbibitem
+
+%%% 37
+\bibitem[\protect\citeauthoryear{Kingma and Ba}{2014}]{adam}
+\begin{botherref}
+\oauthor{\bsnm{Kingma}, \binits{D.P.}},
+\oauthor{\bsnm{Ba}, \binits{J.}}:
+{Adam: A Method for Stochastic Optimization}.
+arXiv:1412.6980
+(2014)
+\end{botherref}
+\endbibitem
+
+%%% 38
+\bibitem[\protect\citeauthoryear{Alkhateeb et~al.}{2023}]{deepsense}
+\begin{barticle}
+\bauthor{\bsnm{Alkhateeb}, \binits{A.}},
+\bauthor{\bsnm{Charan}, \binits{G.}},
+\bauthor{\bsnm{Osman}, \binits{T.}},
+\bauthor{\bsnm{Hredzak}, \binits{A.}},
+\bauthor{\bsnm{Morais}, \binits{J.}},
+\bauthor{\bsnm{Demirhan}, \binits{U.}},
+\bauthor{\bsnm{Srinivas}, \binits{N.}}:
+\batitle{{DeepSense 6G: A Large-Scale Real-World Multi-Modal Sensing and
+  Communication Dataset}}.
+\bjtitle{IEEE Communications Magazine}
+\bvolume{61}(\bissue{9}),
+\bfpage{122}--\blpage{128}
+(\byear{2023})
+\doiurl{10.1109/mcom.006.2200730}
+\end{barticle}
+\endbibitem
+
+\end{thebibliography}

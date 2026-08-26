@@ -1,0 +1,215 @@
+% Discussion
+%
+% Day la noi DUOC PHEP suy dien. Muc Results chi duoc quan sat.
+%
+% ⛔ GIOI HAN TU KHAI, da chot o THIET-KE-TRUOC Cau 1 TRUOC khi chay: chua do lr rieng
+% tung nhanh (phep do C chua chay), nen KHONG duoc viet "chenh lech bien mat khi do lr".
+% Ghi o day de khong tu cho phep minh noi qua o vong sua sau.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the measurements license, and what they do not}
+
+The seed standard deviation we measure, $\sdMedian$\,pp, is the same size as the
+median absolute effect the target study interprets, $\tgtMedAbsInt$\,pp, and as the
+median absolute effect that survives restoring the chain, $\paperMedAbsDelta$\,pp. This does not show
+that the study's numbers are wrong. Each of its numbers is presumably exactly what its
+run produced. It shows that a single run cannot separate the quantity of interest from
+the run-to-run variability of the pipeline that produced it, and therefore that the
+sentence built on the difference is not supported by the difference.
+
+The same reasoning constrains us. Our own point estimates for the PQC are negative,
+and none survives correction for multiplicity. We therefore do not claim that the
+quantum module hurts, and a reader who took that from Section~\ref{sec:results} would
+be repeating the error this paper is about, with the sign reversed. The defensible
+statement is narrower: at this parameter budget, on this task, under this protocol,
+the module is not distinguishable from its parameter-matched classical counterpart,
+and nothing in the reported comparison would have revealed that.
+
+\subsection{Why the attribution error is easy to make}
+
+The chain \textsc{Backbone} $\to$ \textsc{+KAN} $\to$ \textsc{+KAN+PQC} invites reading
+the last row against the first, because the first row is the one labelled
+``baseline''. The correct comparison for the PQC is against the middle row, which is
+not labelled anything in particular. Nothing about the table's layout signals which
+difference is the licensed one, and the text that follows a table typically names a
+component rather than a pair of rows. We suggest that stating the pair explicitly, as
+in test T1, costs one clause and removes the ambiguity entirely.
+
+Table~\ref{tab:target} now makes the size of the confound visible. Across the same
+cells, the median absolute contribution of the KAN layer is $\tgtMedAbsConf$\,pp,
+larger than the median absolute PQC effect of $\paperMedAbsDelta$\,pp. The component
+the study does not name is the larger of the two, and it is carried along in every
+comparison the study does name.
+
+The magnitudes make this harder to notice, not easier. On RSSCN7 the PQC effect the
+study reports amounts to $\tgtImgResNet$ test image on one backbone and
+$\tgtImgSwinT$ on the other, out of $\tgtNtest$. Differences of that size are visible
+in a table to four decimal places and invisible to any intuition about whether they
+are real.
+
+\subsection{Why the bolt-on regime is not covered by general practice}
+
+The requirements behind T1 to T3 are not new in themselves. Ablation discipline,
+variance reporting and matched controls are standard advice in empirical machine
+learning \citep{dodge, gundersen, bouthillier, lucic, melis}, and the failure modes we
+describe have been documented repeatedly outside the quantum setting. It is reasonable
+to ask what the bolt-on regime adds.
+
+It adds an asymmetry between the size of the module and the size of the claim. In the
+studies that motivated the general advice, the component under test is a substantial
+fraction of the model: a different optimiser, a different attention mechanism, a
+different regularisation scheme. There, a difference of a percentage point is of the
+same order as the intervention. In the bolt-on regime the intervention is
+$\pqcPct\%$ of the parameters, and the difference under discussion is still a
+percentage point. The ratio between what changed and what is being explained by the
+change has grown by orders of magnitude, and with it the burden on the attribution.
+
+There is a second asymmetry, this one social rather than numerical. A negative result
+about an optimiser is unremarkable and gets reported. A negative result about a quantum
+module is a claim about a research programme, and the incentives around reporting it
+are different. This is precisely the situation in which a protocol fixed in advance is
+worth more than a judgement made after seeing the numbers, and it is why we state the
+protocol in Section~\ref{sec:protocol} independently of any result and register the
+metric choice before looking.
+
+\subsection{What a reader can check without re-running anything}
+
+T1 requires no computation beyond subtraction, and it is available to a reviewer with
+the submitted PDF alone. We suggest three questions in order of cost:
+
+\begin{enumerate}
+\item \emph{Which two rows?} For each claimed component effect, locate the two rows
+      whose difference is being named. If they differ in more than the named component,
+      \eqref{eq:t1bad} applies and the claim is about a sum.
+\item \emph{What is the scale?} Look for a dispersion next to the difference. If the
+      paper reports a single run, \eqref{eq:sign} bounds what its sign is worth, and
+      the bound depends on a quantity the paper has not measured.
+\item \emph{Same size?} Compare the trainable parameter count of the quantum module
+      with that of whatever it is being contrasted against. If the counts differ, the
+      contrast includes capacity.
+\end{enumerate}
+
+None of the three requires access to code, data or hardware, and in the study we
+examine the first alone reverses the reported direction in $\tgtNeg$ of $\tgtCells$
+cells.
+
+\subsection{Three cheap tests against one expensive one}
+
+None of T1, T2 or T3 requires quantum hardware, a larger model, or a new dataset. T1
+is arithmetic on numbers already printed and costs nothing. T2 costs $n-1$ additional
+training runs. T3 costs two more sets of runs and no new implementation beyond a
+parameter-matched block. In our case the entire protocol was $50$ runs, which
+completed in a little over an hour on two consumer GPUs.
+
+Against that, the cost of not running them is a published attribution that the data
+does not support, and which subsequent work may build on. The asymmetry seems large
+enough to make the tests worth adopting as routine rather than as a response to
+criticism.
+
+\subsection{Limitations}
+
+\paragraph{Learning rate is not swept per branch} We follow the target study's shared
+learning rate of $10^{-3}$ for every variant, because our object is its protocol.
+Consequently we cannot claim that the differences we measure would vanish under
+per-branch tuning, and we do not claim it. This is a real limitation: the KAN and
+quantum variants may be disadvantaged by a step size chosen for the convolutional
+backbone, and a per-branch sweep is the natural next measurement.
+
+\paragraph{One dataset, one backbone} We evaluate RSSCN7 with a ResNet50 backbone.
+The T1 analysis covers all $\tgtCells$ cells of the target study because it needs no
+re-execution, and those cells span remote sensing, vehicular sensing and communication
+\citep{deepsense}, and generative semantic communication. T2 and T3, by contrast, are
+measured on one cell. The seed variance we report may
+differ on the study's other tasks.
+
+\paragraph{The reconstruction is not the original} The ansatz and the pretrained
+weights are undetermined by the paper, so our stack is not theirs, and our absolute
+accuracies are roughly ten points higher. Nothing in our argument depends on matching
+their numbers: T1 is computed from their table, and T2 and T3 are statements about
+what a protocol of this shape can and cannot detect.
+
+% ⛔ Doc ngoai vong hai: uoc luong DO LECH tu n=10 tu no mang sai so ~24%, va bai dung
+% no lam MAU SO cho rho ma khong bao gio truyen sai so do ra ket qua. Mot bai di doi
+% nguoi khac bao cao do phan tan canh hieu ung thi phai bao cao do phan tan cua CHINH
+% do phan tan cua no.
+\paragraph{The dispersion estimate has its own uncertainty}
+With $n = \nResNet$ the relative standard error of a standard-deviation estimate is
+about $\sdRelSE\%$, and we should not treat $\sigma_d$ as a known constant merely
+because it appears in a denominator. Bootstrapping the paired differences gives a
+$95\%$ interval of $[\sdDiffLo, \sdDiffHi]$\,pp for $\sigma_d$, hence $\rho$ between
+$\rhoLo$ and $\rhoHi$ and a sign-error probability anywhere from $\signWrongLo\%$ to
+$\signWrongHi\%$. That interval is wide, and we report it rather than the point value
+alone. It does not rescue the single-seed protocol: even at the favourable end the
+error rate is far from negligible, and at the unfavourable end the reported direction
+is close to a coin toss. It does mean that the specific figure of $\signWrong\%$
+should be read as an order of magnitude, which is how we use it.
+
+\paragraph{Ten seeds} Ten seeds fix an order of magnitude for the standard deviation
+but give wide confidence intervals for the paired differences, as
+Table~\ref{tab:paired} shows. A larger budget would tighten them. It would not change
+the T2 conclusion, which depends on the standard deviation rather than on the
+significance of any difference.
+
+\paragraph{The seed is not a single factor} One seed governs the train/test partition,
+the head initialisation, the batch order and the augmentation together, so
+$\sigma_M$ in \eqref{eq:t2s} is their joint contribution and we cannot say which
+dominates. This is deliberate: it is the quantity a reader of a single-run paper needs,
+because a single-run paper fixed all four at once. It is nonetheless a limitation for
+anyone wanting to reduce that variance rather than merely measure it, and separating
+the four would require a factorial design we did not run.
+
+\paragraph{Proposition~\ref{prop:sign} assumes approximate normality} Equation
+\eqref{eq:sign} uses a normal approximation for the paired difference. With $n = 10$ we
+cannot test that assumption with any power, which is exactly why the tables report the
+exact Wilcoxon test alongside the $t$-test. The proposition should therefore be read as
+an order-of-magnitude statement about what a single run can decide, not as a calibrated
+error rate. The qualitative conclusion, that a difference of order $\sigma_d$ carries
+little information about direction, does not depend on the approximation.
+
+\paragraph{Simulation, not hardware} Our circuit is a state-vector simulation, verified
+against an independent implementation below $\pennylaneDev$. Hardware noise would add a
+further variance component and could only widen the dispersion we report, so it does
+not threaten the T2 conclusion. It does mean that $\Delta_{\mathrm{quant}}$ in
+\eqref{eq:t3} is estimated in the noiseless limit, which is the favourable case for the
+quantum module.
+
+\paragraph{The two pipelines are not the same pipeline}
+Proposition~\ref{prop:sign} is evaluated by putting the target study's effect size into
+\emph{our} $\sigma_d$. These come from different stacks, and the transfer is an
+assumption, not a measurement: we cannot observe their dispersion because they ran one
+seed. % ⛔ Cau nay TRUOC DAY SAI SO HOC. No viet "halving our sigma_d still leaves rho near
+% unity and the sign wrong in roughly one run in SIX". Giam mot nua cho rho = 1,31 chu
+% khong phai "gan mot", va sai dau MOT TREN MUOI. Toi lay con so cua truong hop rho = 1
+% roi gan nham sang truong hop rho = 1,31. Nay ca hai deu sinh tu ma.
+The conclusion is not delicate with respect to it. Halving our $\sigma_d$ raises $\rho$
+to $\rhoHalf$ and still leaves the sign wrong about $\signWrongHalf\%$ of the time,
+roughly one run in $\oneInHalf$; doubling it lowers $\rho$ to $\rhoDouble$ and drives
+the error toward $\signWrongDouble\%$, that is toward a coin toss. What would overturn the argument
+is a dispersion an order of magnitude below ours, which would be remarkable for a
+fine-tuning pipeline on $2800$ images and, more to the point, is exactly the quantity a
+single-seed protocol declines to report.
+
+\paragraph{T1 assumes the two rows differ by one component}
+The arithmetic of \eqref{eq:t1} isolates $Q$ only if \textsc{Quantum-KAN-}$X$ and
+\textsc{KAN-}$X$ differ by the quantum module alone. We take that from the study's own
+table headings and its description of the stack; we cannot verify it, because the code
+is not available. If the two rows differ by more than the module, then our recomputed
+$\Delta$ is itself a sum of effects, and the attribution in the original is looser
+still rather than tighter. The assumption is therefore favourable to the paper we
+examine, not to us.
+
+\paragraph{We do not survey how common this is}
+We analyse one study in depth and do not claim to have measured how many bolt-on papers
+report the full chain. That survey is worth doing and we have not done it; until it
+exists, the protocol should be read as a proposal supported by one worked case, not as
+a diagnosis of a literature.
+
+\paragraph{Our own comparisons are also underpowered} We apply \eqref{eq:holm} to our
+four comparisons and none survives, and we report them accordingly. We note that this
+cuts against a reading of our results as a demonstration that the module is useless: at
+$n = 10$ and $\sigma_d \approx \sdDiffMedian$\,pp we could not have detected an effect
+of the size the target study interprets even if it were present. Our claim is about
+what the reported evidence licenses, and it would be inconsistent to exempt our own
+evidence from the same standard.

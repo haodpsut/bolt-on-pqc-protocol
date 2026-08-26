@@ -1,0 +1,214 @@
+% Experimental Setup
+%
+% Nhiem vu cua muc nay: lam cho phan Results doc duoc MA KHONG tuyen bo tai lap bai
+% goc. Bai goc khong tai lap chinh xac duoc (sau cho de trong), nen neu ta ngam ngam
+% ngu y "chay lai va ra khac" thi ca bai bien thanh cuoc cai nhau ve chi tiet cai dat,
+% va do la cuoc cai nhau ta chac chan thua vi ta khong co ma cua ho.
+% Nen phai khai SOM va KHAI TO: day la tai dung co kiem soat.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Object of study}
+
+We examine a recent study of hybrid quantum--classical models for 6G tasks
+\citep{target2026}, in which a PQC of $8$ qubits and $10$ layers is attached to a
+ResNet50 \citep{resnet} or Swin Transformer \citep{swin} backbone augmented with Kolmogorov--Arnold (KAN)
+activations. We chose it because it is careful by the standards of its field: it
+reports its optimiser, schedule, batch size and split; it states plainly where the
+quantum variant loses; and it prints enough per-model detail that the arithmetic of
+Section~\ref{sec:t1} can be done from the paper alone. Our subject is its evaluation
+protocol, not its authors' care, and the same protocol would reach the same verdict
+on many contemporaneous studies.
+
+\subsection{What the study specifies, and what it does not}
+
+The study specifies $8$ qubits, $10$ PQC layers, amplitude encoding, Pauli-$Z$
+expectation readout, $50$ epochs, Adam at $10^{-3}$, batch size $32$,
+\textsc{ReduceLROnPlateau} with factor $0.1$ and patience $5$, and an $80/20$ split
+under a fixed random seed. This is more than many comparable papers report.
+
+Six decisions that change the numbers are not specified: the pretrained weights (if
+any), the gate sequence within a PQC layer, the quantum simulator, the deep-learning
+framework and version, the input image size, and the source code. Two of these are
+blocking. Without the ansatz we do not know what circuit was run; without the
+pretrained weights we do not know the starting point of every number in the paper.
+
+\paragraph{An internal inconsistency in the reported parameter counts}
+The parameter columns constrain the ansatz, and they do not agree with each other.
+Taking the difference between \textsc{Quantum-KAN-$X$} and \textsc{KAN-$X$} for both
+backbones in each table gives $\tgtPqcParamsSmall$ additional parameters in Tables~III
+and~V, but $\tgtPqcParamsLarge$ in Table~IV, while the text describes a single quantum
+module used throughout. A count of $\tgtPqcParamsSmall$ is consistent with $10$ layers
+of $8$ single-qubit rotations and parameter-free entanglers; a count of
+$\tgtPqcParamsLarge$ additionally requires $9$ layers of $8$ parameterised entanglers.
+The two counts therefore imply two different circuits. The difference is not declared
+anywhere in the paper. We report this as an observation about reproducibility, not as
+an error in the results: either count is internally coherent, but they cannot both
+describe one module.
+
+\subsection{Controlled reconstruction, not replication}
+
+Because the ansatz and the initialisation are undetermined, we do not attempt to
+reproduce the study's numbers, and we do not claim that any difference between their
+numbers and ours is attributable to them. We build a \emph{controlled reconstruction}:
+a stack in the same regime, with every under-specified choice made explicitly by us
+and recorded here.
+
+Written out, the bolt-on path is parameter-free up to the circuit itself. With
+$f \in \mathbb{R}^{2048}$ the backbone features and $z \in \mathbb{R}^{256}$ their
+mean-pooling, the prepared state, the circuit and the readout are
+\begin{align}
+  \lvert\psi_0\rangle &= \sum_{j=0}^{255} \frac{z_j}{\lVert z\rVert_2}\,\lvert j\rangle,
+    \label{eq:enc}\\[2pt]
+  % ⚠ Cot hai-cot chi rong 216,24 pt: viet hai dinh nghia CANH NHAU thi tran 27,92 pt.
+  % Day la lan THU HAI cung mot lop loi trong cung mot bai (xem ghi chu o eq:t2d).
+  U(\theta) &= \Bigl(\prod_{\ell=L-1}^{1} C\,R_\ell(\theta_\ell)\Bigr) R_L(\theta_L),
+    \label{eq:ansatz}\\[2pt]
+  R_\ell &= \bigotimes_{k=1}^{8} R_y(\theta_{\ell k}),
+    \label{eq:rotlayer}\\[2pt]
+  \langle Z_k\rangle &= \langle\psi\rvert Z_k \lvert\psi\rangle,
+    \qquad \lvert\psi\rangle = U(\theta)\lvert\psi_0\rangle,
+    \label{eq:readout}
+\end{align}
+with $C$ the parameter-free ring of \textsc{cnot} gates and $L = 10$. The eight
+expectation values are added to the logits without further parameters, so the whole
+branch contributes exactly $\lvert\theta\rvert = \pqcParams$ trainable values, which is
+the equality \eqref{eq:t3match} then has to match.
+
+Our choices are: ResNet50 pretrained on ImageNet \citep{imagenet}; input resized to $256$ and cropped to
+$224$; the KAN layer replacing the final classifier rather than internal activations,
+because ResNet50 contains no GELU activations for the study's description to apply to;
+the $\tgtPqcParamsSmall$-parameter ansatz matching Table~III, since we evaluate on
+RSSCN7; a parameter-free encoding path (mean-pooling $2048 \to 256$ followed by
+$L_2$ normalisation) into amplitude encoding, which is the only construction we found
+that preserves both ``amplitude encoding'' and the reported parameter delta; and a
+parameter-free residual readout of the $8$ Pauli-$Z$ expectations onto the logits.
+
+We evaluate on RSSCN7 \citep{rsscn7}: $2800$ images, $7$ classes, $400$ per class. It
+carries the study's headline number and is the single cell in which the PQC helps.
+
+\subsection{Variants and parameter budget}
+
+Five variants are trained, listed in Table~\ref{tab:params}. The first three follow
+the study's stack; the last two are the null conditions of Section~\ref{sec:t3}.
+
+% ⛔ Hinh nay la thu bai THIEU cho toi khi Hao hoi: bai luong tu ma khong ve mach.
+% No khong phai trang tri. §4.2 noi ansatz cua bai dich KHONG xac dinh duoc, nen mach
+% duoi day la CAI TA DUNG LAI, va no la doi tuong duy nhat ma nguoi doc co the doi
+% chieu voi ma nguon. Ve xong moi thay panel (b) chinh la phat hien phu cua bai:
+% hai bang cua ho doi hoi hai vong rang buoc khac nhau.
+\begin{figure*}[t]
+\centering
+\fitfig{\input{figures/fig_circuit}}
+\caption{The reconstructed circuit. \textbf{(a)} Amplitude encoding of a $256$-vector on eight qubits, then ten layers of single-qubit $R_y$ rotations separated by nine entangling rings, then eight $\langle Z \rangle$ readouts added to the logits. Only the angles are trainable, giving $\pqcParams$ parameters; layers $2$ to $9$ are elided. \textbf{(b)} The ring in the two forms the study's own parameter counts require, drawn on four of the eight wires; both close on all eight with the last controlling the first, and their gates act in sequence.}
+\label{fig:circuit}
+\end{figure*}
+
+Figure~\ref{fig:circuit} shows the circuit. We draw it in full because the study does
+not, and because our reconstruction is the one part of this work that a reader cannot
+check against the published paper: the ansatz is fixed here, in the figure and in the
+released code, so that any disagreement about it is locatable.
+
+\input{tables/tab_params}
+
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_budget.pgf}
+\caption{Trainable parameter budget of the reconstructed stack on a logarithmic axis, each component's share of the total printed at the right. The three components lie roughly five orders of magnitude apart.}
+\label{fig:budget}
+\end{figure*}
+
+The quantum module contributes $\pqcParams$ of $\fullParams$ trainable parameters,
+or $\pqcPct\,\%$ (Figure~\ref{fig:budget}). The classical null matches it exactly, not approximately: an
+$8 \times 10$ weight matrix acting on ten fixed random projections of the same
+normalised $256$-vector, followed by $\tanh$. The frozen variant keeps the circuit and
+its influence on the logits, and updates none of its parameters.
+
+\subsection{Verifying the simulator}
+
+An audit of someone else's rigour has no licence to be unverified itself. Our
+state-vector simulator is checked against four independent conditions: unitarity of
+the assembled circuit, norm preservation, a closed-form single-qubit case, and
+agreement with PennyLane \citep{pennylane} evaluated on the same parameters. The
+last is the decisive one, since the first three share our own conventions while
+PennyLane does not; the largest disagreement over the eight expectation values is
+below $\pennylaneDev$. We report a rounded bound rather than the raw figure because
+its trailing digits are a floating-point comparison at that scale and are not stable
+between runs. Parameter-count relations among the five variants are checked
+by a separate gate, including the equality that makes T3 valid.
+
+\subsection{Training protocol}
+
+We follow the study's stated protocol exactly: $50$ epochs, Adam \citep{adam} at $10^{-3}$, batch
+size $32$, \textsc{ReduceLROnPlateau} with factor $0.1$ and patience $5$, stratified
+$80/20$ split. We depart from it in one respect, which is the point of the exercise:
+we run $\nResNet$ seeds instead of one, and the seed governs the split, the head
+initialisation, the batch order and the crop and flip augmentation, so each seed is an
+independent evaluation rather than a re-initialisation.
+
+The summary metric is final-epoch test accuracy, because that is what the study
+reports. We registered this choice before examining any result, and we log
+best-epoch accuracy and the mean over the final five epochs alongside it so that
+robustness to the choice can be checked rather than assumed.
+
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_curves.pgf}
+\caption{Test accuracy per epoch under the study's own schedule. Each curve is the mean over $\nResNet$ seeds for one variant; the band is the minimum-to-maximum envelope over all $\totalRuns$ runs taken together. \textbf{(a)} the full run. \textbf{(b)} the last fifteen epochs enlarged.}
+\label{fig:curves}
+\end{figure*}
+
+All $50$ runs were executed on one machine, two NVIDIA RTX 4090 GPUs, in a single
+batch. This matters: in preliminary runs on a different machine, identical code and
+seeds gave final accuracies differing by up to $\machMaxDiff$\,pp for the KAN variants, so
+mixing hardware would have introduced a nuisance factor of the same order as the
+effects under study.
+
+% ⛔ Muc nay phai co MAT trong bai. Ban truoc dung Holm va bootstrap trong bang ma
+% khong phat bieu chung o dau ca; nguoi doc chi thay ten thu tuc trong chu thich.
+% Lop loi: dung mot thu tuc thong ke ma khong khai dinh nghia = khong kiem duoc.
+\subsection{Statistical procedure}
+\label{sec:stats}
+
+Every comparison is seed-paired: the same $\nResNet$ seeds are used for both variants,
+so the split, the initialisation and the batch order are held fixed across the
+difference and only the component under test varies. This is what makes $\sigma_d$ in
+\eqref{eq:ratio} smaller than the dispersion of either variant alone, and it is the
+reason ten seeds suffice.
+
+Interval estimates are percentile bootstrap. Resampling the $n$ paired differences with
+replacement $B = 20{,}000$ times gives replicates $\bar{d}^{*(1)},\dots,\bar{d}^{*(B)}$,
+and the reported interval is
+\begin{equation}
+  \mathrm{CI}_{95} \;=\;
+  \bigl[\, \bar{d}^{*}_{(\lfloor 0.025B \rfloor)}, \;
+           \bar{d}^{*}_{(\lceil 0.975B \rceil)} \,\bigr],
+  \label{eq:boot}
+\end{equation}
+the empirical quantiles of the replicate distribution \citep{efron}. We prefer this to
+a normal interval because $n$ is small and we do not wish the interval's width to
+depend on an assumption we have not checked.
+
+Four comparisons are made on the same data, so nominal $p$-values are corrected for
+multiplicity by the Holm step-down procedure \citep{holm}. With ordered $p$-values
+$p_{(1)} \le \cdots \le p_{(m)}$ and $m = 4$, the $i$-th hypothesis is rejected only if
+\begin{equation}
+  p_{(j)} \;\le\; \frac{\alpha}{m - j + 1}
+  \quad \text{for every } j \le i,
+  \label{eq:holm}
+\end{equation}
+at $\alpha = 0.05$; the tightest threshold is therefore $\holmThr$. We fixed $m = 4$ and
+the family of comparisons before running any of them, so \eqref{eq:holm} is not applied
+to a set chosen after the fact. We report both the paired $t$-test and the exact
+Wilcoxon signed-rank test, and require a comparison to clear \eqref{eq:holm} under
+\emph{both}, since with $n = 10$ neither test's assumptions can be verified from the
+data itself.
+
+We note the direction in which these choices cut. Correction for multiplicity and a
+conservative interval make it \emph{harder} to declare an effect, and our estimates for
+the quantum module are negative. A reader who suspects the procedure was chosen to
+produce a negative conclusion should observe that the opposite is true: the same
+procedure is what prevents us from claiming the negative effect we measure.

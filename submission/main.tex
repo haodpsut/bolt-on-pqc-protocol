@@ -1,0 +1,246 @@
+%% Quantum Machine Intelligence (Springer). Lop sn-jnl, MOT COT.
+%%
+%% ⚠ NGUON CUA LOP: sn-jnl.cls lay tu mot BAN SAO TREN GITHUB
+%% (godkingjay/springer-nature-latex-template), KHONG phai tai thang tu Springer:
+%% trang huong dan cua Springer doi dang nhap nen toi khong tai duoc.
+%% ⛔ HAO PHAI THAY BANG BO CHINH THUC truoc khi nop. Bo chinh thuc o Overleaf gallery
+%% "Springer Nature LaTeX Template", hoac trang ho tro tac gia cua Springer.
+%% Neu ban lop lech phien ban, thu bi anh huong la KHUNG TRANG chu khong phai noi dung.
+%%
+%% ⚠ TUY CHON LOP LA MOT QUYET DINH, KHONG PHAI MAC DINH. Lich su cua chinh bai nay:
+%%   elsarticle [preprint,review,12pt] -> 29 trang MOT cot; Hao goi dung ten "nhin te qua"
+%%   elsarticle [final,5p,twocolumn]   -> 15 trang HAI cot
+%%   sn-jnl [sn-mathphys,NameDate]     -> khuon Springer, MOT cot (mac dinh cua ho)
+%% Format xau tung suyt lam doi VENUE trong khi nguyen nhan nam o mot dong tuy chon.
+%% Ban elsarticle giu o main-elsarticle.tex.bak, phong khi phai quay lai Neurocomputing.
+%%
+%% VI SAO `NameDate` chu khong phai `Numbered`: tra Crossref tren mot bai QMI THAT
+%% (10.1007/s42484-025-00273-5) cho thay muc tham khao dang "Akiba T, Sano S, Yanase T
+%% et al (2019) Optuna: ..." va xep theo BANG CHU CAI => tap chi dung TAC GIA-NAM.
+%% Nho vay moi \citep/\citet trong than bai giu nguyen, khong phai viet lai cau nao.
+%% Day la mot phep KIEM chu khong phai phong doan: trang huong dan cua Springer doi
+%% dang nhap, nen toi lay kieu tu DU LIEU cua mot bai da dang o dung tap chi do.
+%%
+%% ⛔ KHONG GO TAY MOT CON SO KET QUA NAO VAO CAC TEP sections/.
+%% Moi so sinh tu results/tables/macros.tex (scripts/analyse_seeds.py) va
+%% results/tables/target_macros.tex (scripts/extract_target_tables.py).
+%% Lop loi nay da cat mot lan 24/08 (chep tay "+152" thay vi "+80") va khong cong nao
+%% keu, vi cong chi so bai voi DAC TA chu khong so voi NGUON.
+\documentclass[sn-mathphys,NameDate,iicol]{sn-jnl}
+
+%% ⛔ Ban sao sn-jnl.cls nay GOI \SetFootnoteHook va \DeclareNewFootnote (cua goi
+%% manyfoot) ma KHONG \RequirePackage{manyfoot}. Chung duoc hoan den \begin{document}
+%% nen nap o preamble la kip. Day la mot dau hieu nua rang ban lop khong phai ban goc:
+%% Hao thay bang bo chinh thuc thi bo dong nay di.
+%% ⚠ sn-jnl dung Computer Modern, ma CM chi co mot SO HUU HAN co chu roi rac. Cac hinh
+%% .pgf xin 6,2 / 6,5 / 6,6 / 6,8 / 7,5 pt va LaTeX am tham thay bang co gan nhat (24
+%% canh bao "size <7.5> not available ... size <7> substituted"). Tuc co chu THAT trong
+%% hinh khac co chu ta KHAI trong ma nguon. fix-cm mo khoa co tuy y cho CM.
+%% ── KHOP KHUON VOI BAI QMI DA IN ─────────────────────────────────────────
+%% Do truc tiep tren mot bai QMI that (doi:10.1007/s42484-026-00419-z, 41 trang):
+%%   kho giay   595,276 x 790,866 pt   (khong phai A4: Springer xen ngan hon 51 pt)
+%%   khoi chu   51,0 -> 544,3          = 493,3 pt   (sn-jnl mac dinh chi 455,2)
+%%   moi cot    238,2 pt               (sn-jnl mac dinh chi 216,2)
+%%   khe giua   16,8 pt | le tren 32,3 | le duoi 33,8
+%% Ban in cua Springer do ho dan lai bang InDesign, tac gia khong dieu khien duoc.
+%% Chinh o day chi de ban NOP nhin gan giong ban IN. Neu Springer doi dung nguyen
+%% khuon mau thi xoa ca khoi nay, KHONG sua gi khac: moi hinh deu sinh theo
+%% figstyle.W1/W2, doi lai hai so do la du.
+%% ⚠ Phai khai THANG textwidth, khong khai left/right. Dat left=51pt,right=51pt tren
+%% kho 595,276 le ra cho 493,28 pt, nhung thuc te chi cho 476,20: sn-jnl an mat 17,07 pt
+%% o cho khac. Do lai bang \the\textwidth chu dung tinh nham.
+\usepackage{geometry}
+\geometry{papersize={595.276pt,790.866pt},
+          textwidth=493.276pt, textheight=670.4pt, centering, top=32.3pt}
+\setlength{\columnsep}{16.8pt}
+%% Kiem lai: \textwidth = 493,276 pt, \columnwidth = 238,238 pt -- khop ban in cua
+%% Springer (493,3 / 238,2) trong pham vi 0,04 pt.
+
+\usepackage{fix-cm}
+\usepackage{manyfoot}
+%% ── FONT: khop BAN IN cua QMI ────────────────────────────────────────────
+%% Do bang pdffonts tren bai QMI da dang (10.1007/s42484-026-00419-z):
+%%   than bai   TimesNewRomanPSMT
+%%   tieu de    MyriadPro-*  (font nha cua Springer, khong phat hanh cho TeX)
+%%   cong thuc  LMMath* + LMRoman*  (giu tu ban LaTeX cua tac gia)
+%% Ban truoc cua ta dung Computer Modern cho TAT CA, va do la thu lam trang bai trong
+%% cu so voi cai QMI thuc su in ra. newtxtext/newtxmath cho Times kem BO TOAN KHOP,
+%% khac mathptmx cu (toan Times nhung khong day du).
+%% Tieu de dat sang chu khong chan de goi lai Myriad; TeX khong co Myriad nen dung
+%% TeX Gyre Heros, la ban Helvetica tu do, gan nhat ve dang chu.
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+%% sn-jnl DA nap tgheros san; nap lai kem tuy chon `scaled` cho loi
+%% "\\qhv@scale already defined". Chi dat ho chu khong mac dinh la du.
+\renewcommand{\sfdefault}{qhv}
+
+%% Tieu de muc sang CHU KHONG CHAN, goi lai Myriad cua ban in. sn-jnl khai cac font
+%% nay bang \fontfamily{\rmdefault}; chi doi ho chu, giu nguyen co va khoang cach cua
+%% khuon mau. Neu Springer doi dung nguyen khuon thi xoa khoi nay, khong sua cho khac.
+\makeatletter
+\def\sectionfont{\reset@font\fontfamily{\sfdefault}\fontsize{12bp}{14bp}%
+  \bfseries\selectfont\raggedright\boldmath}%
+\def\subsectionfont{\reset@font\fontfamily{\sfdefault}\fontsize{10.5bp}{12.5bp}%
+  \bfseries\selectfont\raggedright\boldmath}%
+\def\subsubsectionfont{\reset@font\fontfamily{\sfdefault}\fontsize{10bp}{12bp}%
+  \bfseries\selectfont\raggedright\boldmath}%
+\def\bmheadfont{\reset@font\fontfamily{\sfdefault}\fontsize{9.5bp}{11.5bp}%
+  \bfseries\selectfont\raggedright\boldmath}%
+\makeatother
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{quantikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning}
+\input{figures/dph-figstyle}     % bang mau + style dung chung cua pipeline
+%% matplotlib xuat .pgf co dung \mathdefault{} cho nhan truc o che do toan. Lenh do
+%% KHONG co san trong LaTeX; thieu no thi moi nhan truc dang toan nem "Undefined
+%% control sequence". Dinh nghia dong nhat la cach chinh thuc matplotlib khuyen dung.
+\providecommand{\mathdefault}[1]{#1}
+
+%% ⛔ \resizebox{\textwidth}{!} PHONG hinh len cho VUA khung. Hinh mach ve o kho tu
+%% nhien nho hon khung hai-cot (493 pt) nen bi phong 1,4 lan, va CHU TRONG HINH to hon
+%% chu than bai 1,4 lan -- Hao goi dung ten: "tu dung to dot ngot". TikZ ke thua font
+%% tu than bai nen ve o kho tu nhien la da KHOP; chi duoc thu nho khi that su tran.
+\newcommand{\fitfig}[1]{%
+  \resizebox{\ifdim\width>\linewidth \linewidth\else \width\fi}{!}{#1}}
+\usepackage{siunitx}
+\usepackage[table]{xcolor}
+
+%% sn-jnl cung cap KIEU dinh ly (thmstyleone..four) nhung KHONG dinh nghia moi truong
+%% nao. Ban mau cua Springer khai chung o preamble, nen ta lam dung nhu vay.
+\theoremstyle{thmstyleone}
+\newtheorem{proposition}{Proposition}
+
+%% ── moi con so cua bai deu di qua bon tep nay ─────────────────────────────
+\IfFileExists{tables/macros.tex}{%
+  \input{tables/macros.tex}}{%
+  \GenericWarning{}{macros.tex CHUA CO -- chay scripts/analyse_seeds.py}}
+\IfFileExists{tables/target_macros.tex}{%
+  \input{tables/target_macros.tex}}{%
+  \GenericWarning{}{target_macros.tex CHUA CO -- chay scripts/extract_target_tables.py}}
+\IfFileExists{tables/machine_macros.tex}{%
+  \input{tables/machine_macros.tex}}{%
+  \GenericWarning{}{machine_macros.tex CHUA CO -- chay scripts/compare_machines.py}}
+\IfFileExists{tables/verify_macros.tex}{%
+  \input{tables/verify_macros.tex}}{%
+  \GenericWarning{}{verify_macros.tex CHUA CO}}
+
+\begin{document}
+
+%% TIEU DE: dong khung theo GIAO THUC DANH GIA mot mo-dun GAN THEM.
+%% QMI co pham vi dung la hoc may luong tu. Nhung phai tranh mot thu: bai KHONG duoc
+%% doc nhu "lai mot lan nua chung minh luong tu thua". Ket luan do da bi chiem, va
+%% chiem NGAY TAI TAP CHI NAY (Schnabel & Roth 2025, >20.000 mo hinh). Bai nay noi cai
+%% khac: o lop kien truc GAN THEM, giao thuc hien hanh khong cho phep noi cau nao CA
+%% HAI CHIEU. Va chinh tien le do dong §8b: dung DANG bai nay da tung dang o day.
+\title[An Evaluation Protocol for Bolt-On Quantum Modules]{%
+  What Does the Quantum Module Actually Buy?
+  An Evaluation Protocol for Bolt-On Parameterised Quantum Circuits}
+
+%% Dau * = tac gia lien he. Khong co no, trang bia chi in "Contributing authors"
+%% ma khong co dong tac gia lien he.
+%% BON TAC GIA. Hao dua danh sach o dang IEEEtran; day la ban chuyen sang sn-jnl.
+%%
+%% ⚠ TACH HO/TEN: sn-jnl doi \fnm{} va \sur{} rieng, va dat sai thi trich dan se sai
+%% ten suot doi bai bao. Toi doi chieu voi DIA CHI THU tung nguoi chu khong doan theo
+%% thu tu chu:
+%%     do.hf@sut.ru    -> Do        | let@uwstout.edu -> Le
+%%     duydt@ptit...   -> Dinh      | daipv11@fe...   -> Pham
+%% Ca bon deu la ten Viet viet theo thu tu Tay, tuc HO dung CUOI.
+%%
+%% ⚠ HAI DIA CHI DAU CUA HAO KHONG KHOP NHAU giua hai lan Hao dua:
+%%     25/08: "CAIRA-DAU, Center for Advanced Innovation, Research & Application"
+%%     26/08: "Department of Software Engineering"   <- dung ban NAY, la ban moi hon
+%% Neu ban dung la CAIRA-DAU thi doi lai o day, khong sua cho nao khac.
+%%
+%% Hao dung CA HAI dia chi thu, theo yeu cau cua chinh Hao 26/08.
+\author*[1,2]{\fnm{Phuc Hao} \sur{Do}}\email{haodp@dau.edu.vn; do.hf@sut.ru}
+\author[3]{\fnm{Tran Duc} \sur{Le}}\email{let@uwstout.edu}
+\author[4]{\fnm{Truong Duy} \sur{Dinh}}\email{duydt@ptit.edu.vn}
+\author[5]{\fnm{Van Dai} \sur{Pham}}\email{daipv11@fe.edu.vn}
+
+\affil[1]{\orgdiv{Department of Software Engineering and Computer Science},
+  \orgname{The Bonch-Bruevich Saint Petersburg State University of
+  Telecommunications}, \orgaddress{\postcode{193232}, \country{Russia}}}
+
+\affil[2]{\orgdiv{Department of Software Engineering},
+  \orgname{Danang Architecture University},
+  \orgaddress{\city{Da Nang}, \postcode{550000}, \country{Viet Nam}}}
+
+\affil[3]{\orgdiv{Department of Mathematics, Statistics \& Computer Science},
+  \orgname{University of Wisconsin-Stout},
+  \orgaddress{\city{Menomonie}, \state{WI}, \postcode{54751}, \country{USA}}}
+
+\affil[4]{\orgdiv{Faculty of Information Security},
+  \orgname{Posts and Telecommunications Institute of Technology},
+  \orgaddress{\city{Ha Noi}, \postcode{10000}, \country{Viet Nam}}}
+
+\affil[5]{\orgname{Swinburne Vietnam, FPT University},
+  \orgaddress{\city{Ha Noi}, \postcode{10000}, \country{Viet Nam}}}
+
+%% BAY NUOC, danh dau de kiem duoc bang mat:
+%%   (1) Importance (2) Gap (3) Objective (4) Method
+%%   (5) Main finding (6) Secondary finding (7) Implication
+%% ⛔ \unboldmath BAT BUOC. \Authorfont cua sn-jnl bat \boldmath, va \abstractfont
+%% KHONG dat lai, nen MOI cong thuc toan trong tom tat bi IN DAM. Trang bia in ra
+%% "negative in **7** of the **10** cells ... **1.12** pp ... **26%**" nhu the do la
+%% nhan manh co y. Khong cong nao bat: no khong phai loi LaTeX, khong phai sai so,
+%% khong phai sai chu thich. Bat duoc bang cach KET XUAT TRANG BIA RA ANH VA NHIN.
+\abstract{\unboldmath%
+%% (1) Importance
+Hybrid quantum--classical models are increasingly built by attaching a small
+parameterised quantum circuit (PQC) to a large pretrained classical backbone, and the
+resulting accuracy is compared against classical references.
+%% (2) Gap
+When the circuit holds a few dozen of the model's tens of millions of parameters, such
+a comparison is determined by the backbone, and any attribution of the difference to the
+quantum module requires an argument that is rarely made and, we find, often not
+available from the reported numbers.
+%% (3) Objective
+%% (4) Method
+We propose three inexpensive tests that make the attribution checkable: comparing a
+component only against the model that differs by that component alone; reporting the
+interpreted difference alongside the seed-to-seed standard deviation of the same
+pipeline; and comparing the quantum module against a classical block of identical
+trainable parameter count. We apply them to a recently published study of
+quantum-enhanced Kolmogorov--Arnold networks for 6G tasks, using its own training
+protocol on the RSSCN7 benchmark with $\nResNet$ random seeds.
+%% (5) Main finding
+Recomputing the quantum module's effect against the correct baseline reverses its
+reported direction: it is negative in $\tgtNeg$ of the $\tgtCells$ published cells,
+while the study reports that the module ``further boosts accuracy''. That split alone
+does not differ from chance ($p = \tgtSignP$), and we say so rather than let it read as
+a result. The seed-to-seed
+standard deviation we measure, $\sdMedian$\,pp, matches both the median absolute
+effect the study interprets, $\tgtMedAbsInt$\,pp, and the median absolute effect that
+survives restoring the chain, $\paperMedAbsDelta$\,pp; in the units of the task, its headline quantum effect
+is $\tgtImgSwinT$ of $\tgtNtest$ test images. A single-seed protocol of this design
+reports the wrong sign about $\signWrong\%$ of the time at that effect size.
+%% (6) Secondary finding
+Two null conditions that the study does not run, a frozen circuit and a classical
+block matched to the circuit's $\pqcParams$ parameters, leave accuracy
+indistinguishable from the quantum variant. We also find that the study's own
+parameter tables imply two different circuits for a module described as one.
+%% (7) Implication
+We do not conclude that the quantum module is harmful: none of our comparisons
+survives correction for multiplicity, and we report them as such. We conclude that the
+evidence offered does not settle the question in either direction, and that three
+tests costing a few dozen training runs would have revealed this before publication.}
+
+\keywords{Hybrid quantum-classical networks, Evaluation protocol, Ablation,
+Parameterised quantum circuits, Kolmogorov-Arnold networks, Reproducibility}
+
+\maketitle
+
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_protocol}
+\input{sections/04_setup}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_conclusion}
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,246 @@
+% An Evaluation Protocol for Bolt-On Quantum Modules
+%
+% ⭐ DAY LA DONG GOP CHINH. Ba phep thu. Phan nay KHONG phu thuoc ket qua nen no la
+% cot song cua bai, con muc Results chi la mot lan AP DUNG no.
+%
+% Rang buoc khi viet: KHONG duoc doc nhu "lai mot lan nua chung minh luong tu thua".
+% Ket luan do da bi chiem, va chiem ngay tai QMI (Schnabel & Roth 2025). Cai moi o day
+% la LOP LOI QUY CONG, va no doi xung: cung giao thuc nay se bac mot tuyen bo AM sai
+% y het nhu no bac mot tuyen bo DUONG sai.
+
+\section{An Evaluation Protocol for Bolt-On Quantum Modules}
+\label{sec:protocol}
+
+% ⛔ VA CHAM KY HIEU o ban truoc: doan nay viet "PQC cua $q$ tham so gan vao xuong song
+% $Q \gg q$ tham so", trong khi doan Notation ngay duoi dung $Q$ de chi CHINH MO-DUN
+% (M_2 = B + A + Q) va $|Q| = 80$. Tuc $Q$ mang hai nghia nguoc nhau cach nhau ba doan.
+% Nay doan mo dau khong dung ky hieu nao; moi ky hieu do Notation gioi thieu MOT lan.
+We consider the \emph{bolt-on} regime: a small parameterised quantum circuit (PQC) is
+attached to a much larger classical backbone, and the resulting model is compared
+against classical references. This regime is now common,
+and it differs from the pure-quantum setting in a way that matters for evaluation.
+When the quantum model does all the work, a performance comparison is informative
+about the quantum model. When the quantum module is $\pqcFrac$ of the parameter count,
+a performance comparison is informative about the \emph{backbone}, and any attribution
+to the module has to be argued separately.
+
+Figure~\ref{fig:flow} shows the arrangement and marks where each of the three tests
+cuts into it.
+
+\begin{figure*}[t]
+\centering
+\fitfig{\input{figures/fig_flow}}
+\caption{The bolt-on regime, and where each test cuts into it. Solid outlines are classical blocks, the dashed outline is the quantum circuit, and the two dotted blocks are the null conditions of T3: alternatives for the same position, not successive stages.}
+\label{fig:flow}
+\end{figure*}
+
+One convention holds across every figure in this paper. Variants are distinguished by
+line style, hatching or outline rather than by colour, so that each figure survives
+greyscale printing, and no colour anywhere encodes quality. The variants are a
+categorical set, and giving one of them the ``good'' colour would smuggle in the verdict
+this paper declines to reach.
+
+\paragraph{Notation} Write a stack as a chain of models that differ by one component
+at a time. For a backbone $B$, an intervening component $A$ and the bolt-on module $Q$,
+\begin{equation}
+  M_0 = B, \qquad M_1 = B \!\oplus\! A, \qquad M_2 = B \!\oplus\! A \!\oplus\! Q ,
+  \label{eq:chain}
+\end{equation}
+where $\oplus$ denotes composition at a fixed position in the network. Let $a(M,s)$ be
+the test accuracy of model $M$ trained under random seed $s$, and let $|Q|$ denote the
+number of trainable parameters $Q$ contributes. The bolt-on regime is the case
+$|Q| \ll |B|$; here $|Q| = \pqcParams$ and $|B| = \backboneParams$.
+
+The three tests below are what that separate argument requires. Each is cheap, each
+is independent of the others, and each can fail in a way the usual comparison cannot
+detect. They are deliberately symmetric: the same protocol refutes an unsupported
+negative claim exactly as it refutes an unsupported positive one.
+
+\subsection{T1: Ablation-chain integrity}
+\label{sec:t1}
+
+\textbf{Requirement.} A component is credited only against the model that differs
+from it by \emph{that component alone}.
+
+On the chain of \eqref{eq:chain} the effect of $Q$ is the difference across the single
+edge that introduces it,
+\begin{equation}
+  \Delta_Q \;=\; a(M_2) - a(M_1),
+  \label{eq:t1}
+\end{equation}
+whereas the comparison against the bare backbone is
+% ⚠ Cot HAI-COT chi rong 216,24 pt. Viet mot dong thi tran 17,82 pt. Tach dong.
+\begin{equation}
+  \begin{split}
+    a(M_2) - a(M_0) \;&=\; \underbrace{a(M_2) - a(M_1)}_{\Delta_Q} \\[2pt]
+                     &\quad +\; \underbrace{a(M_1) - a(M_0)}_{\Delta_A} ,
+  \end{split}
+  \label{eq:t1bad}
+\end{equation}
+which is the sum of two component effects. Reporting \eqref{eq:t1bad} and naming $Q$
+in the surrounding text credits $Q$ with $\Delta_A$ as well.
+
+This failure is not hypothetical and it is not subtle. It is visible in the published
+tables of the study we examine in Section~\ref{sec:results}, where the effect
+attributed to the PQC is negative in $\tgtNeg$ of $\tgtCells$ cells once the chain is
+restored, while the text reports that the PQC ``further boosts accuracy''. No
+re-execution is needed to check T1: it is arithmetic on the numbers already printed.
+
+\textbf{How to report it.} State, for every claimed component effect, which two rows
+of which table the difference is taken between. If the two rows differ by more than
+the component in question, the claim is about something else.
+
+\subsection{T2: Effect size against seed variance}
+\label{sec:t2}
+
+\textbf{Requirement.} Any interpreted difference is reported next to the run-to-run
+variability of the same pipeline, measured on the same task.
+
+A single training run yields a single number, and a difference between two single
+numbers has no scale attached to it. The scale is the dispersion of $a(M,\cdot)$ over
+seeds. For $n$ seeds $s_1,\dots,s_n$, write the seed-paired difference and the
+single-variant dispersion as
+% ⚠ Cot chi rong 3,49 inch: hai dinh nghia dat CANH NHAU tran 48,85pt. Xep DOC.
+\begin{align}
+  \bar{d}   &= \frac{1}{n}\sum_{i=1}^{n}\bigl[a(M_2,s_i) - a(M_1,s_i)\bigr],
+              \label{eq:t2d} \\[2pt]
+  \sigma_M  &= \Bigl(\tfrac{1}{n-1}\textstyle\sum_{i=1}^{n}
+              \bigl[a(M,s_i)-\bar{a}_M\bigr]^{2}\Bigr)^{1/2}.
+              \label{eq:t2s}
+\end{align}
+The seed governs everything a seed normally governs: the train/test partition, the
+initialisation of trained layers, and the batch order. Fixing it does not remove this
+variance; it hides it behind one draw. T2 asks that $\bar{d}$ never be reported without
+$\sigma_M$, because $|\bar{d}| \lesssim \sigma_M$ and
+$|\bar{d}| \gg \sigma_M$ support entirely different sentences. Equation~\eqref{eq:t2s}
+is the dispersion of one variant, not of the difference; it is the quantity a
+single-seed protocol never produces.
+
+% ⭐ Menh de nay bien T2 tu mot YEU CAU thanh mot con so do duoc. Xac suat dung dau
+% tinh tu sigma_d DO DUOC o §5, khong phai mot gia dinh.
+The cost of omitting it can be stated exactly. Write $\sigma_d$ for the standard
+deviation of the paired difference $d_i = a(M_2,s_i) - a(M_1,s_i)$, and let
+\begin{equation}
+  \rho \;=\; \frac{|\mu|}{\sigma_d}, \qquad \mu = \mathbb{E}[d_i],
+  \label{eq:ratio}
+\end{equation}
+be the effect expressed in units of that dispersion. A study that trains once and
+interprets the sign of the single observed difference is making a claim whose
+reliability is governed by $\rho$ alone.
+
+\begin{proposition}[what one seed decides]
+\label{prop:sign}
+Let $d_1,\dots,d_n$ be independent with mean $\mu$ and standard deviation $\sigma_d$,
+and approximately normal. A protocol that reports a single run and interprets the sign
+of $d_1$ names the sign of $\mu$ with probability
+\begin{equation}
+  \Pr\bigl[\operatorname{sign} d_1 = \operatorname{sign} \mu\bigr]
+  \;=\; \Phi(\rho),
+  \label{eq:sign}
+\end{equation}
+where $\Phi$ is the standard normal distribution function. The probability is
+$\tfrac{1}{2}$ at $\rho = 0$ and $\signRightOne\%$ at $\rho = 1$.
+\end{proposition}
+
+\begin{proof}
+Write $d_1 = \mu + \varepsilon$ with $\varepsilon \sim \mathcal{N}(0,\sigma_d^2)$. For
+$\mu > 0$, $\Pr[d_1 > 0] = \Pr[\varepsilon > -\mu] = \Phi(\mu/\sigma_d)$; the case
+$\mu < 0$ is symmetric.
+\end{proof}
+
+Equation~\eqref{eq:sign} is elementary, and that is the point: nothing more than this
+is needed to see that a single-run difference of order $\sigma_d$ carries almost no
+information about direction, and that no amount of decimal places in the reported
+accuracy changes it. Section~\ref{sec:results} measures $\sigma_d$ for the study we
+examine and evaluates \eqref{eq:sign} at the effect size that study interprets.
+
+We stress what T2 does \emph{not} require. It does not require that differences be
+statistically significant, and it does not require large seed budgets: ten seeds are
+enough to establish an order of magnitude, which is all that is needed to know
+whether an interpreted difference is inside or outside the noise. What it forbids is
+reporting the difference without the scale.
+
+Reporting a dispersion rather than a significance verdict is deliberate: with the
+sample sizes available here, interval estimates and multiplicity-corrected tests
+\citep{efron, holm, demsar, benavoli} are informative about what cannot be concluded
+rather than about what can.
+
+\textbf{How to report it.} One column, $s$, next to the accuracy column, computed over
+$n \geq 10$ seeds for at least the variants whose difference carries the claim.
+
+\subsection{T3: A parameter-matched classical null}
+\label{sec:t3}
+
+\textbf{Requirement.} The quantum module is compared against a classical module of
+\emph{identical trainable parameter count}, occupying the same position in the
+network, receiving the same input and producing the same output shape.
+
+T1 and T2 can both be satisfied by a module that helps for reasons that have nothing
+to do with its being quantum. A bolt-on block adds capacity, adds a nonlinearity, and
+perturbs the optimisation; any of the three can move accuracy. Let $N$ be a classical
+block placed at the same position, fed by the same parameter-free encoding, and
+constrained by
+\begin{equation}
+  |N| \;=\; |Q|,
+  \label{eq:t3match}
+\end{equation}
+so that the two differ in kind but not in capacity. The quantity T3 estimates is then
+\begin{equation}
+  \Delta_{\mathrm{quant}} \;=\; a(B \!\oplus\! A \!\oplus\! Q)
+                              - a(B \!\oplus\! A \!\oplus\! N),
+  \label{eq:t3}
+\end{equation}
+which is what ``the module is quantum'' can be credited with. Without
+\eqref{eq:t3match} the comparison is confounded by capacity and \eqref{eq:t3} estimates
+something else. T3 separates \emph{quantumness} from \emph{presence}, and it is the only
+one of the three tests that does so.
+
+% Dong nhat thuc nay doi xung voi \eqref{eq:t1bad}: T1 tach mot phep so GOP thanh hai
+% thanh phan, T3 tach cai con lai them mot lan nua. Viet canh nhau cho thay ba phep thu
+% khong phai ba loi khuyen roi rac ma la mot phep phan ra duy nhat.
+Writing $M_2^{N} = B \!\oplus\! A \!\oplus\! N$ for the matched classical variant, the
+effect that survives T1 decomposes once more,
+% ⚠ Cung ly do: mot dong tran 10,96 pt.
+\begin{equation}
+  \begin{split}
+    \Delta_Q \;&=\; \underbrace{a(M_2) - a(M_2^{N})}_{\Delta_{\mathrm{quant}}} \\[2pt]
+              &\quad +\; \underbrace{a(M_2^{N}) - a(M_1)}_{\text{presence, matched capacity}},
+  \end{split}
+  \label{eq:t3split}
+\end{equation}
+so that T1 and T3 are two applications of the same operation. Equation~\eqref{eq:t1bad}
+splits the comparison a study usually reports into a component effect and a confound;
+\eqref{eq:t3split} splits the component effect itself into the part attributable to the
+module being quantum and the part attributable to a block of that size being present at
+all. A study that reports only $a(M_2) - a(M_0)$ has conflated all three terms and
+named the smallest of them.
+
+Two null conditions are useful and they answer different questions:
+
+\begin{itemize}
+\item \textbf{Frozen circuit.} The circuit stays in the network and keeps influencing
+      the output, but its parameters are never updated. This isolates the
+      contribution of \emph{training} the circuit from the contribution of
+      \emph{having} it.
+\item \textbf{Classical replacement.} The circuit is replaced by a classical block
+      satisfying \eqref{eq:t3match}, fed by the same parameter-free encoding.
+      This isolates \emph{quantumness} at matched capacity.
+\end{itemize}
+
+Neither null requires quantum hardware, a different dataset, or a new
+implementation of the classical baseline. In our case each cost ten training runs.
+
+\textbf{How to report it.} Print the trainable parameter count of the quantum module,
+of the null module, and of the full model, and show that the first two are equal. If
+they are not equal, the comparison is confounded by capacity and T3 has not been run.
+
+\subsection{What the protocol does not do}
+
+The protocol does not decide whether quantum machine learning is promising, and a
+study that passes all three tests may still report a small or a negative effect. Its
+scope is narrower and, we think, more useful: it determines whether a reported
+comparison \emph{licenses} the attribution built on top of it. A study that fails T1
+has measured something other than what it claims; one that fails T2 has reported a
+number without a scale; one that fails T3 has measured presence rather than
+quantumness. In all three cases the correct reading is that the question remains
+open, not that it has been answered in the other direction.

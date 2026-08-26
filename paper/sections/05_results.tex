@@ -1,0 +1,182 @@
+% Results
+%
+% LUAT CUA MUC NAY: chi noi QUAN SAT DUOC GI. Suy ra duoc gi thi de sang Discussion.
+% Do la mot trong hai phep kiem khong tu dong hoa duoc cua check_logic_chain, phai
+% doc mat. Cu the: khong duoc viet "dieu nay cho thay", "ngu y rang", "chung to".
+%
+% ⛔ KHONG GO TAY SO NAO. Moi con so o day den tu macros.tex (ket qua cua ta),
+% target_macros.tex (bang cua bai dich, trich tu PDF), machine_macros.tex.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{T1: the ablation chain, from the published tables}
+
+Restoring the chain requires no new experiments. Taking, for every cell of the target
+study, the difference between \textsc{Quantum-KAN-$X$} and \textsc{KAN-$X$} on the same
+backbone gives $\tgtCells$ comparisons that isolate the PQC (Table~\ref{tab:target},
+Figure~\ref{fig:t1}).
+Of these, $\tgtNeg$ are negative, $\tgtZero$ is exactly zero and $\tgtPos$ are
+positive, spanning $\tgtMinDelta$ to $\tgtMaxDelta$\,pp.
+
+% ⛔ Doan nay PHAI o day. Bai di bat nguoi khac vi dien giai chenh lech khong phan
+% biet duoc voi nhieu, nen no khong duoc de mot ti le KHONG phan biet duoc voi tung
+% dong xu lam tieu de cua chinh muc T1.
+We state at once what that split does \emph{not} establish. Under a null in which each
+cell's sign is a fair coin, observing $\tgtNeg$ negatives out of $\tgtSignN$ has
+two-sided binomial $p = \tgtSignP$. The split is therefore not distinguishable from
+chance, and we do not offer it as evidence that the module is harmful. What T1
+establishes is narrower and does not depend on the split at all: the quantity the study
+interprets is not the quantity its comparison measures, and once the correct pair of
+rows is used the reported direction does not survive. A reader who took ``$\tgtNeg$ of
+$\tgtSignN$ negative'' as a result about quantum modules would be making, in the
+opposite direction, the inference this paper is about.
+
+\input{../repo/results/tables/tab_target}
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_t1.pgf}
+\caption{Test T1 applied to the target study, computed entirely from its published tables. Each row is one (task, backbone) cell and the value is \textsc{Quantum-KAN-}$X$ minus \textsc{KAN-}$X$. The two RSSCN7 rows are also annotated in test images, one image being $\tgtOneImage$\,pp. Bars left of zero are hatched, bars right of zero solid.}
+\label{fig:t1}
+\end{figure*}
+ The study's summary sentence states that the PQC
+modules ``further boost accuracy''; that sentence is supported by comparisons against
+the bare backbone, which move both the KAN layer and the PQC at once.
+
+The magnitudes are worth putting in the units of the task. RSSCN7 has $2800$ images
+and the study specifies an $80/20$ split, so its test set holds $\tgtNtest$ images and
+one relabelled image is $\tgtOneImage$\,pp. The PQC effect on the ResNet50 branch is
+then $\tgtImgResNet$ test image, and on the Swin branch, which carries the study's
+headline number, $\tgtImgSwinT$ images. The other two tasks do not report a test-set
+size, so the same conversion is not available for them and we do not attempt it.
+
+\subsection{T2: seed variance on the same stack}
+
+Table~\ref{tab:seedvar} and Figure~\ref{fig:t2} report $\nResNet$ seeds per variant
+under the study's own training protocol.
+
+\input{../repo/results/tables/tab_seedvar}
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_t2.pgf}
+\caption{Tests T2 and T3. \textbf{(a)} One circle per seed, the horizontal bar the mean and the band $\pm s$, with $s$ printed below each column; the rule at the far right is drawn to the same vertical scale and has the length of the median absolute PQC effect once the chain is restored, $\paperMedAbsDelta$\,pp. \textbf{(b)} The four seed-paired comparisons: diamonds are mean differences, bars percentile-bootstrap $95\%$ intervals, and the right-hand label counts seeds favouring the first term.}
+\label{fig:t2}
+\end{figure*}
+
+Architecture, data and training protocol are identical within each column of
+Figure~\ref{fig:t2}(a), so the spread there is the run-to-run variability of the
+pipeline alone. Figure~\ref{fig:curves} shows the same fact along the epoch axis: over
+the last fifteen epochs the variants' mean curves interleave, and which one is highest
+depends on the epoch at which one stops looking.
+
+The standard deviation across seeds ranges from $\sdCkanResNet$ to
+$\sdQkanResNet$\,pp, with median $\sdMedian$\,pp. The median \emph{absolute} PQC
+effect once the chain is restored is $\paperMedAbsDelta$\,pp, and the median absolute
+effect the study actually interprets, taken against the bare backbone, is
+$\tgtMedAbsInt$\,pp; both this and the signed median,
+$\tgtMedSigned$\,pp, are given in Table~\ref{tab:target} so that either can be checked
+against the cells. We use the absolute median throughout because T2 compares a
+\emph{magnitude} against a dispersion; the sign of each cell is T1's business, not T2's. Within a single variant, holding architecture,
+data and protocol fixed and changing only the random seed, final-epoch accuracy spans
+$\rangeResNet$\,pp for ResNet50 and $\rangeQkanResNet$\,pp for the quantum variant.
+
+% ⭐ Cho danh gia Menh de 1 bang so DO DUOC. sigma_d la do lech cua HIEU GHEP CAP,
+% khong phai s cua mot bien the; hai dai luong nay khac nhau va bi lan lon rat de.
+Proposition~\ref{prop:sign} can now be evaluated rather than asserted. The paired
+differences have standard deviation $\sddQkanResNetVsKanResNet$\,pp for the PQC
+comparison, with median $\sdDiffMedian$\,pp across the four comparisons of
+Table~\ref{tab:paired}. Substituting the median absolute PQC effect once the chain is
+restored, $\paperMedAbsDelta$\,pp, into \eqref{eq:ratio} gives $\rho = \rhoTarget$, and
+\eqref{eq:sign} then puts the probability that a single-seed
+protocol names the correct direction at $\signRight\%$. Put the other way, a study of
+this design reports the wrong sign roughly $\signWrong\%$ of the time at the effect
+sizes it is being used to interpret. That figure is not a criticism of any particular
+run; it is a property of the design, and it is the same whether the underlying effect
+is positive or negative.
+
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_metric.pgf}
+\caption{Sensitivity to the choice of summary metric. Each circle is one run and the value is the spread between its final-epoch, best-epoch and last-five-epoch accuracies. The dashed rule is the median absolute effect the target study interprets.}
+\label{fig:metric}
+\end{figure}
+
+Two further sources of variation are of the same order. First, the choice of summary
+metric: within a single run the final-epoch, best-epoch and last-five-epoch accuracies
+differ by a median of $\metricSpreadMed$\,pp and by up to $\metricSpreadMax$\,pp, and
+$\metricSpreadOver$ of $\metricSpreadN$ runs spread further than the median effect the
+study interprets. All three summaries are defensible, and none is more principled than
+the others. Second, the machine: in $\machPairs$
+paired runs of identical code and seeds on two machines, $\machExact$ landed on the
+same value and the others differed by up to $\machMaxDiff$\,pp, both of the latter
+being the KAN variant. With four pairs this is an observation rather than a
+measurement, and we report it as such.
+
+\subsection{T3: the two null conditions}
+
+Table~\ref{tab:paired} gives the four seed-paired comparisons, each isolating one
+component.
+
+\input{../repo/results/tables/tab_paired}
+
+The KAN layer contributes $\dKanResNetVsResNet$\,pp, favourable on
+$\winKanResNetVsResNet$ seeds. The PQC, in the only comparison that isolates it,
+contributes $\dQkanResNetVsKanResNet$\,pp, favourable on
+$\winQkanResNetVsKanResNet$. Confidence intervals for both are given in
+Table~\ref{tab:paired} and both contain zero.
+
+% ⛔ Doc ngoai 26/08 y kien 4: Hinh 8 hien 8-9 diem cho cac phep so ma Bang 4 ghi
+% n = 10. Do la cac cap HOA. Chung khong phai loi ve, chung la du lieu, va viec khong
+% khai chung lam nguoi doc khong tinh lai duoc p_W.
+Two comparisons contain exact ties, that is seeds on which the paired difference is
+zero to the precision recorded: $\tieQkanResNetVsKanResNet$ for the PQC module and
+$\tieQkanResNetVsCkanResNet$ for quantumness. The signed-rank test discards tied pairs,
+so its effective sample sizes there are $\neffQkanResNetVsKanResNet$ and
+$\neffQkanResNetVsCkanResNet$ rather than $\nResNet$. This matters for exactly the
+comparison a reader is most likely to seize on: the smallest nominal $p_W$ in
+Table~\ref{tab:paired} comes from a test run on
+$\neffQkanResNetVsCkanResNet$ pairs, and it does not clear the multiplicity threshold
+in any case. Figure~\ref{fig:paired} plots one circle per seed, so ties appear as
+missing circles rather than as points on the zero line, and the counts in the last
+column of Table~\ref{tab:paired} are the reconciliation.
+
+Resolved to individual seeds (Figure~\ref{fig:paired}), three of the four comparisons
+change sign from one seed to another. That is the same statement as
+Proposition~\ref{prop:sign} made concrete: when a comparison changes sign across seeds,
+a protocol that draws one seed is reporting the draw rather than the effect.
+
+Against the parameter-matched classical null, the quantum variant is lower by
+$|\dQkanResNetVsCkanResNet|$\,pp (CI $\ciQkanResNetVsCkanResNet$), and the quantum
+block is favourable on only $\winQkanResNetVsCkanResNet$ seeds. Against the frozen-circuit null, training
+the $\pqcParams$ circuit parameters changes accuracy by
+$\dQkanResNetVsQkanFrozenResNet$\,pp (CI $\ciQkanResNetVsQkanFrozenResNet$,
+$\winQkanResNetVsQkanFrozenResNet$).
+
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_paired.pgf}
+\caption{The four comparisons of Figure~\ref{fig:t2}(b) resolved to individual seeds. Each open circle is one seed's paired difference, filled by sign; the diamond is the mean.}
+\label{fig:paired}
+\end{figure}
+
+\paragraph{Multiplicity} Four comparisons are reported, so a single nominal
+$p < 0.05$ is not evidence. Under Holm--Bonferroni at $\alpha = 0.05$, none of the
+four clears its threshold on either test; the smallest nominal value,
+$p_W = \pwQkanResNetVsCkanResNet$ for the quantumness comparison, is above its
+threshold of $\holmThr$. We therefore state the outcome of T3 as: the quantum module is
+\emph{not distinguishable} from a classical block of identical parameter count, and
+the point estimate does not favour the quantum one. We do not claim the classical
+block is better.
+
+\subsection{Summary of the three tests}
+
+Applied to this study, T1 fails: the reported component effect is computed against a
+baseline that differs by two components, and restoring the chain reverses the sign in
+$\tgtNeg$ of $\tgtCells$ cells. T2 is not run in the original and, when we run it, the
+seed standard deviation on the same stack is $\sdMedian$\,pp against a median absolute
+interpreted effect of $\tgtMedAbsInt$\,pp. T3 is not run in the original and, when we run
+it, neither null is separable from the quantum module.

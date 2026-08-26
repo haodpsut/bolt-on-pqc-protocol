@@ -1,0 +1,65 @@
+% Conclusion
+%
+% ⛔ KHONG duoc co con so nao XUAT HIEN LAN DAU o day. Moi so phai da co o Results.
+
+\section{Conclusion}
+\label{sec:concl}
+
+Attaching a small parameterised quantum circuit to a large classical backbone produces
+a model whose accuracy is set by the backbone. Comparisons reported in that regime do
+not isolate the quantum module, and the sentences written about the module therefore
+rest on differences that the experiment was not designed to resolve.
+
+We proposed three tests that make the attribution checkable: compare a component only
+against the model differing by that component alone; report the interpreted difference
+next to the seed-to-seed standard deviation of the same pipeline; and compare the
+quantum module against a classical block of identical trainable parameter count.
+Applied to a recently published study, the first fails on arithmetic over its own
+tables, and the second and third, which the study does not run, find its interpreted
+effects to be the size of the noise and its quantum module to be indistinguishable
+from a parameter-matched classical one.
+
+We stress the direction of that conclusion. It is not that the quantum module hurts;
+our own estimates do not survive correction for multiplicity, and we report them
+accordingly. It is that the question was not answered, in either direction, by the
+evidence offered. The three tests cost a few dozen training runs and no new hardware,
+which seems a small price for knowing which of the two situations one is in.
+
+
+%% ⛔ MUC NAY LA BAT BUOC, VA VIEC NO TUNG VANG MAT LA MOT LOI NANG.
+%% Doc ngoai 26/08 y kien 1: bai hua "code and data" trong phan dong gop ma khong co
+%% URL, DOI hay dong khai bao nao. Mot bai CHE TRACH bai khac vi khong cong bo ma
+%% nguon thi khong the tu minh khong cong bo. Kho da day, va da kiem tu CLONE SACH:
+%% chay dung cac lenh trong README, sau hinh sinh ra giong het byte hinh in trong bai.
+\section*{Code and data availability}
+
+All code, all $\totalRuns$ run records, the generated tables and every figure in this
+paper are available at \url{https://github.com/haodpsut/bolt-on-pqc-protocol} under the
+MIT licence. The repository regenerates each table and figure from the run records with
+no GPU and no dataset download; the image cache and the target study's PDF are the only
+items not redistributed, the first because it is rebuilt by a script included there and
+the second for copyright. We note that a paper making the argument this one makes is
+not entitled to withhold its own artifact.
+
+
+%% ⛔ MUC NAY BAT BUOC, VA VIEC NO TUNG VANG MAT LA MOT BAT NHAT DO DUOC.
+%% Phep kiem 30 giay tren kho DUOC TRICH trong bai:
+%%     git log --format='%B' | grep -ci 'claude\|anthropic'   ->  1
+%%     grep -c 'section\*{Acknowledg' main.tex                ->  0
+%% Hai so nay phai cung khac 0 hoac cung bang 0. Lech nhau la bat nhat, va do dung la
+%% tinh huong da bi nghi ngo o ca TDSC (repo 15/49 commit ghi cong AI, bai khong khai).
+%%
+%% ⚠ Va doc lap voi dau vet git: tro ly AI da soan van, viet ma phan tich, VA de xuat
+%% cac phep do. Ba ve deu phai khai. Ve thu ba (thiet ke thi nghiem) la ve nhieu noi
+%% bat khai nhat va cung la ve de bi coi la giau nhat. Cau cuoi dat trach nhiem ve
+%% phia tac gia, dung cho no phai nam.
+\section*{Acknowledgment}
+
+The authors used Anthropic's Claude (Opus~5) as an assistant during the preparation of
+this manuscript. Its use covered three areas: drafting and editing prose throughout
+Sections~\ref{sec:protocol} to~\ref{sec:discussion}; writing the analysis, figure and
+verification scripts released with the artifact; and proposing the seed-variance and
+parameter-matched-null measurements reported in Section~\ref{sec:results}. All
+experimental results were produced by executing that released code, and every number
+reported here was checked against the run records by the authors, who take full
+responsibility for the content of this paper.

@@ -1,0 +1,83 @@
+% Introduction
+%
+% ⛔ RANG BUOC CUNG: MOI \item trong khoi Contributions phai tro toi mot \ref{tab:...}
+% hoac mot macro sinh tu du lieu. Cong check_logic_chain kiem hai chieu, va o ban IoT-J
+% no bat duoc 2/5 dong gop khong neo vao gi: bang chung TON TAI ma phan mo dau khong
+% tro toi lan nao. Do la ly do tab_target.tex duoc sinh ra: de dong gop T1 co cho neo.
+
+\section{Introduction}
+\label{sec:intro}
+
+Parameterised quantum circuits are the standard trainable primitive of the
+noisy intermediate-scale era \citep{preskill, benedetti}, and a common way to build a
+hybrid quantum--classical model is to attach one to a large pretrained classical
+backbone, train the two
+together, and report the resulting accuracy against classical references. The
+arrangement is attractive because it runs on simulators available today, scales to
+realistic inputs, and produces numbers directly comparable with classical baselines.
+
+It also makes a specific inferential mistake easy. When the quantum module holds
+$\pqcFrac$ of the trainable parameters, the accuracy of the model is determined almost
+entirely by the backbone. A comparison between the hybrid model and a classical
+reference is then informative about the backbone, and any sentence attributing the
+difference to the quantum module requires a separate argument. That argument is
+usually not made, and, as we show, is often not available from the reported numbers at
+all.
+
+This paper is about the argument, not about whether quantum machine learning works.
+The latter question has been examined at scale and the evidence is not encouraging
+\citep{schnabel2025, slattery2023, florez2025, bowles, schreiber}; we do not add to it. Our concern is
+narrower and, we think, prior to it: in the bolt-on regime, the comparisons currently
+reported do not determine the answer in \emph{either} direction, and a paper reporting
+a negative effect on this evidence would be as unsupported as one reporting a positive
+effect.
+
+We propose three tests, apply them to a recently published study, and release the
+code. The study we examine \citep{target2026} was chosen because it is careful: it
+specifies its optimiser, schedule and split, and it reports plainly the cells where
+its quantum variant loses. Nothing below is an accusation of carelessness. The point
+is the opposite one, that a careful study following current practice can still report
+an attribution its data does not support.
+
+\textbf{Contributions.}
+\begin{itemize}
+\item \textbf{A three-test protocol for bolt-on quantum modules}
+      (Section~\ref{sec:protocol}): ablation-chain integrity, effect size measured
+      against seed variance, and a classical null matched on parameter
+      count. Each detects a failure the
+      usual comparison cannot. Together they cost $\totalRuns$ training runs here, and
+      the first is free: it is arithmetic on numbers already in print.
+
+\item \textbf{The attribution error, measured on published numbers}
+      (Table~\ref{tab:target}). Recomputing the quantum module's effect against the
+      correct baseline in all $\tgtCells$ cells of the target study gives $\tgtNeg$
+      negative, $\tgtZero$ zero and $\tgtPos$ positive, spanning $\tgtMinDelta$ to
+      $\tgtMaxDelta$\,pp, while the study reports that the module ``further boosts
+      accuracy''. This requires no re-execution.
+
+\item \textbf{Seed variance of the same size as the interpreted effect}
+      (Table~\ref{tab:seedvar}). Over $\nResNet$ seeds under the study's own protocol,
+      the standard deviation is $\sdMedian$\,pp against a median absolute interpreted
+      effect of $\tgtMedAbsInt$\,pp. Expressed in the units of the task, the study's headline
+      quantum effect is $\tgtImgSwinT$ of $\tgtNtest$ test images.
+
+\item \textbf{Two null conditions that no prior work in this regime reports}
+      (Table~\ref{tab:paired}). Replacing the circuit with a classical block of
+      identical trainable parameter count, and separately freezing the circuit, leaves
+      accuracy statistically indistinguishable; the quantum variant is favourable on
+      $\winQkanResNetVsCkanResNet$ seeds against the classical null.
+
+\item \textbf{An artifact} containing the simulator, the five variants of
+      Table~\ref{tab:params}, and the scripts that regenerate every number in this
+      paper from the raw logs of all $\totalRuns$ runs. The simulator is checked
+      against an independent quantum library, agreeing to $\pennylaneDev$, and a
+      separate gate enforces the parameter equalities that make the null conditions
+      valid.
+\end{itemize}
+
+An observation about our own discipline follows from the third and fourth items. None
+of our paired comparisons survives correction for multiplicity
+(Section~\ref{sec:results}), so we report them as differences that are not
+distinguishable from zero rather than as evidence that the quantum module hurts. The
+protocol is symmetric by construction, and it constrains our claims exactly as it
+constrains those of the study we examine.

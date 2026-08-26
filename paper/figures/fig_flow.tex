@@ -1,0 +1,84 @@
+% Hinh 1: kien truc gan-them, va CHO MOI PHEP THU CAT VAO.
+%
+% Ve bang TikZ chu khong bang cong cu ngoai, vi chu trong hinh khi do KE THUA than bai:
+% luon nhung du font va luon khop co chu. File COMST 11/08 dung 4 cong cu ve khac nhau,
+% co Helvetica/Courier voi co 'emb: no', va IEEE PDF eXpress loai bai.
+%
+% ⛔ BAN TRUOC HONG BON CHO, Hao goi dung ten la "rat te":
+%   1. CAO LENH KHENH. Hai khoi null xep DOC duoi PQC nen hinh dai gap doi can thiet,
+%      va nua duoi khung hinh la khoang trong.
+%   2. NHAN T2/T3 LO LUNG ben trai, khong noi vao dau. Sau khi toi bo mui ten sai (no
+%      tro vao MOT khoi trong khi T2 ap cho CA COT), chung thanh chu troi giua hinh.
+%   3. HAI KHOI NULL XEP DOC doc nhu MOT CHUOI: PQC -> dong bang -> co dien. That ra
+%      chung la HAI LUA CHON THAY THE cho cung mot vi tri, khong phai ba buoc noi tiep.
+%   4. CHU CHU THICH MAU XANH LA. Trong dph-figstyle, dphB nghia la "phan CHAY DUOC".
+%      Dung no cho chu chu thich la muon mot mau da co nghia khac.
+%
+% BAN NAY:
+%   - MOT hang ngang cho luong chinh, nhanh gan-them ngay duoi, khong con tang thu ba
+%   - hai khoi null nam NGANG canh nhau, noi bang chu "or": doc ra ngay la ba lua chon
+%     cho CUNG mot vi tri
+%   - moi phu hieu T1/T2/T3 gan THANG vao thu no noi toi, co moc noi ngan
+%   - dung BA mau: xam (co dien), cam (luong tu), xanh dphA (chu thich phep thu).
+%     Bo han dphB/dphD vi chung mang nghia tot/xau ma o day khong co gi tot/xau.
+%   - moi con so deu la MACRO sinh tu du lieu, khong go tay
+% ⚠ KHONG dat style ten `cap`, `text`, `draw`, `fill`, `shift`: do la khoa DUNG SAN
+% cua TikZ. Toi da dinh loi `cap` HAI LAN (24/08 va 25/08); lan nao cung 37-46 loi
+% LaTeX va lan nao cung mat mot luot dung de tim ra. Dat tien to rieng: tlab, tst, bx.
+\begin{tikzpicture}[
+  font=\small, >=Latex,
+  bx/.style   = {draw, rounded corners=1.5pt, minimum height=7.5mm, align=center,
+                 inner xsep=4pt, font=\footnotesize},
+  cls/.style  = {bx, draw=dphGray, thick, fill=black!3},          % co dien: LIEN
+  qnt/.style  = {bx, draw=dphC, thick, dashed, fill=dphC!7},      % luong tu: DUT
+  nul/.style  = {bx, draw=dphGray, dotted, thick, fill=white},    % null: CHAM
+  fl/.style   = {->, draw=dphGray, semithick},
+  tst/.style  = {circle, draw=dphA, very thick, fill=white, inner sep=0.9pt,
+                 font=\scriptsize\bfseries, text=dphA},
+  tlab/.style = {font=\scriptsize, text=dphA, align=left},
+  sml/.style  = {font=\tiny, text=dphGray},
+]
+
+% ── luong chinh, MOT hang ────────────────────────────────────────────────
+\node[cls] (im)  at (0,0)     {image};
+\node[cls] (bb)  at (2.15,0)  {ResNet50\\[-2pt]\tiny \backboneParamsM\,M};
+\node[cls] (kan) at (5.0,0)   {KAN head\\[-2pt]\tiny \kanHeadParamsK\,k};
+\node[draw=dphGray, thick, circle, inner sep=1.2pt] (sum) at (7.1,0) {$+$};
+\node[cls] (lg)  at (8.9,0)   {logits};
+
+\draw[fl] (im) -- (bb);
+\draw[fl] (bb) -- node[sml, above=0pt]{2048-d} (kan);
+\draw[fl] (kan) -- (sum);
+\draw[fl] (sum) -- (lg);
+
+% ── nhanh gan them, ngay duoi ────────────────────────────────────────────
+\node[cls] (po)  at (5.0,-1.5) {pool $\to$ 256\\[-2pt]\tiny \textbf{0} params};
+\node[qnt] (pq)  at (7.1,-1.5) {PQC\\[-2pt]\tiny \textbf{\pqcParams} params};
+\draw[fl] (bb.south) |- (po.west);
+\draw[fl] (po) -- (pq);
+\draw[fl] (pq) -- node[sml, right=1pt]{$\langle Z\rangle^{\times 8}$} (sum);
+
+% ── hai dieu kien null: NGANG, hai LUA CHON THAY THE cho cung vi tri ─────
+\node[nul] (n1) at (9.5,-1.5)  {circuit\\[-2pt]\tiny frozen};
+\node[nul] (n2) at (11.5,-1.5) {classical\\[-2pt]\tiny \textbf{\pqcParams} params};
+\draw[draw=dphGray, dotted, thick] (pq.east) -- node[sml, above=0pt]{or} (n1.west);
+\draw[draw=dphGray, dotted, thick] (n1.east) -- node[sml, above=0pt]{or} (n2.west);
+
+% ── T1: cap so sanh DUNG ────────────────────────────────────────────────
+\draw[decorate, decoration={brace, amplitude=3.5pt, raise=1.5pt}, draw=dphA, semithick]
+      (kan.north west) -- (lg.north east);
+\node[tst] (t1) at (4.6,1.35) {1};
+\node[tlab, anchor=west] at (4.95,1.35)
+      {credit the PQC only against the variant that differs by the PQC alone};
+
+% ── T2: ap cho CA COT ───────────────────────────────────────────────────
+\node[tst] (t2) at (-1.35,0) {2};
+\node[tlab, anchor=east] at (-1.7,0) {run the whole stack,\\$\nResNet$ seeds, report $s$};
+\draw[draw=dphA, semithick, dotted] (t2) -- (im.west);
+
+% ── T3: gan THANG vao cho thay the ──────────────────────────────────────
+\node[tst] (t3) at (10.5,-2.6) {3};
+\node[tlab, anchor=west] at (10.85,-2.6) {swap for a block of\\\emph{identical} count};
+\draw[draw=dphA, semithick, dotted] (10.5,-2.35) -- (10.5,-1.95);
+
+\end{tikzpicture}
