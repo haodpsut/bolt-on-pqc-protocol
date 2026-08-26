@@ -183,6 +183,22 @@ def holm(ps):
     return thr, ok
 
 
+def boot_stat(d, fn, n=20000, seed=20260827):
+    """Bootstrap phan vi cho MOT THONG KE bat ky, khong chi trung binh.
+
+    ⛔ VI SAO. Doc ngoai vong hai: uoc luong DO LECH tu n=10 tu no mang sai so tuong
+    doi ~1/sqrt(2(n-1)) = 24%, va bai dung no lam mau so cho rho ma khong bao gio truyen
+    sai so do ra ket qua. Bootstrap thay cho cong thuc chi-binh-phuong vi bai da noi
+    khong kiem duoc gia dinh chuan voi n=10; dung mot phep dua tren gia dinh do de bao
+    sai so cua chinh no thi bat nhat.
+    """
+    import random
+    rnd = random.Random(seed)
+    k = len(d)
+    reps = sorted(fn([d[rnd.randrange(k)] for _ in range(k)]) for _ in range(n))
+    return reps[int(0.025 * (n - 1))], reps[int(0.975 * (n - 1))]
+
+
 def bf(x, fmt, lo, hi):
     """In dam neu x la cuc tri cua cot.
 
@@ -283,6 +299,11 @@ def main():
             sdd[(A, B)] = (sd_d, r, Phi(r))
             print("  %-46s %9.2f %9.2f %8.0f%%" % (why, sd_d, r, 100 * Phi(r)))
         sd_d_med = st.median([v[0] for v in sdd.values()])
+        # KTC cua chinh sigma_d, tren phep so co lap PQC
+        dpqc = [100 * (d["qkan_resnet50"][x][METRIC] - d["kan_resnet50"][x][METRIC])
+                for x in sorted(set(have["qkan_resnet50"]) & set(have["kan_resnet50"]))]
+        sd_lo, sd_hi = boot_stat(dpqc, lambda v: st.stdev(v))
+        rel_se = 1.0 / math.sqrt(2.0 * (len(dpqc) - 1))
         p_typ = Phi(typ / sd_d_med)
         print("\n     trung vi sigma_d = %.2f pp" % sd_d_med)
         print("     mot hieu co do lon = chenh lech TRUNG VI cua bai dich (%.2f pp)" % typ)
@@ -378,7 +399,25 @@ def main():
           "\\newcommand{\\signRight}{%.0f}" % (100 * p_typ),
           "\\newcommand{\\signWrong}{%.0f}" % (100 * (1 - p_typ)),
           "\\newcommand{\\signRightOne}{%.0f}" % (100 * Phi(1.0)),
-          "\\newcommand{\\signWrongOne}{%.0f}" % (100 * (1 - Phi(1.0)))]
+          "\\newcommand{\\signWrongOne}{%.0f}" % (100 * (1 - Phi(1.0))),
+          # ⛔ CAU DO NHAY CU SAI SO HOC. Bai viet "halving our sigma_d still leaves
+          # rho near unity and the sign wrong in roughly one run in SIX". Giam mot nua
+          # cho rho = 1,31 chu khong phai "gan mot", va sai dau MOT TREN MUOI chu khong
+          # phai mot tren sau. Toi lay con so cua truong hop rho = 1 roi gan nham cho
+          # truong hop rho = 1,31. Nay ca hai deu sinh tu ma.
+          "\\newcommand{\\rhoHalf}{%.2f}" % (typ / (sd_d_med / 2)),
+          "\\newcommand{\\signWrongHalf}{%.0f}" % (100 * (1 - Phi(typ / (sd_d_med / 2)))),
+          "\\newcommand{\\oneInHalf}{%.0f}" % round(1 / (1 - Phi(typ / (sd_d_med / 2)))),
+          "\\newcommand{\\rhoDouble}{%.2f}" % (typ / (sd_d_med * 2)),
+          "\\newcommand{\\signWrongDouble}{%.0f}" % (100 * (1 - Phi(typ / (sd_d_med * 2)))),
+          # sai so cua chinh uoc luong do lech, va no truyen sang rho
+          "\\newcommand{\\sdRelSE}{%.0f}" % (100 * rel_se),
+          "\\newcommand{\\sdDiffLo}{%.2f}" % sd_lo,
+          "\\newcommand{\\sdDiffHi}{%.2f}" % sd_hi,
+          "\\newcommand{\\rhoLo}{%.2f}" % (typ / sd_hi),
+          "\\newcommand{\\rhoHi}{%.2f}" % (typ / sd_lo),
+          "\\newcommand{\\signWrongLo}{%.0f}" % (100 * (1 - Phi(typ / sd_lo))),
+          "\\newcommand{\\signWrongHi}{%.0f}" % (100 * (1 - Phi(typ / sd_hi)))]
     for (A, B), (sd_d, r, ph) in sdd.items():
         k = KEY[A] + "Vs" + KEY[B]
         L += ["\\newcommand{\\sdd%s}{%.2f}" % (k, sd_d),

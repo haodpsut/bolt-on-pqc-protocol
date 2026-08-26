@@ -4,25 +4,28 @@
 \caption{The PQC effect in the target study, recomputed against the correct baseline. Each row is one (task, backbone) cell and $\Delta$ is \textsc{Quantum-KAN-}$X$ minus \textsc{KAN-}$X$, the only difference that isolates the quantum module; every value is arithmetic on the study's own published tables. \textbf{Bold} marks the largest and smallest cell. The final rows are computed from the cells above, so every figure quoted in the text is derivable here.}
 \label{tab:target}
 \small
-\begin{tabular}{@{}lllrrr@{}}
+\begin{tabular}{@{}lllrrrrr@{}}
 \toprule
-Task & Metric & Backbone & \textsc{kan-}$X$ & \textsc{q-kan-}$X$ & $\Delta$ (pp) \\
+Task & Metric & Backbone & $X$ & \textsc{kan-}$X$ & \textsc{q-kan-}$X$ & $\Delta_{\mathrm{int}}$ & $\Delta_Q$ \\
+& & & & & & (pp) & (pp) \\
 \midrule
-RSSCN7 & Accuracy & ResNet50 & 84.820 & 84.640 & $-0.18$ \\
-RSSCN7 & Accuracy & SwinT & 85.890 & 86.960 & $+1.07$ \\
-DeepSense 6G (Sc.\ 6) & Top-1 & ResNet50 & 43.170 & 42.080 & $-1.09$ \\
-DeepSense 6G (Sc.\ 8) & Top-1 & ResNet50 & 56.310 & 55.450 & $-0.86$ \\
-DeepSense 6G (Sc.\ 9) & Top-1 & ResNet50 & 52.430 & 48.740 & {\boldmath$-3.69$} \\
-DeepSense 6G (Sc.\ 6) & Top-1 & SwinT & 43.170 & 43.170 & $+0.00$ \\
-DeepSense 6G (Sc.\ 8) & Top-1 & SwinT & 59.780 & 58.040 & $-1.74$ \\
-DeepSense 6G (Sc.\ 9) & Top-1 & SwinT & 51.090 & 51.010 & $-0.08$ \\
-GenSC-6G & Test & ResNet50 & 61.146 & 68.385 & {\boldmath$+7.24$} \\
-GenSC-6G & Test & SwinT & 63.441 & 61.290 & $-2.15$ \\
+RSSCN7 & Accuracy & ResNet50 & 84.460 & 84.820 & 84.640 & $+0.18$ & $-0.18$ \\
+RSSCN7 & Accuracy & SwinT & 85.710 & 85.890 & 86.960 & $+1.25$ & $+1.07$ \\
+DeepSense 6G (Sc.\ 6) & Top-1 & ResNet50 & 37.160 & 43.170 & 42.080 & $+4.92$ & $-1.09$ \\
+DeepSense 6G (Sc.\ 8) & Top-1 & ResNet50 & 55.690 & 56.310 & 55.450 & $-0.24$ & $-0.86$ \\
+DeepSense 6G (Sc.\ 9) & Top-1 & ResNet50 & 50.840 & 52.430 & 48.740 & $-2.10$ & {\boldmath$-3.69$} \\
+DeepSense 6G (Sc.\ 6) & Top-1 & SwinT & 43.170 & 43.170 & 43.170 & $+0.00$ & $+0.00$ \\
+DeepSense 6G (Sc.\ 8) & Top-1 & SwinT & 57.180 & 59.780 & 58.040 & $+0.86$ & $-1.74$ \\
+DeepSense 6G (Sc.\ 9) & Top-1 & SwinT & 49.240 & 51.090 & 51.010 & $+1.77$ & $-0.08$ \\
+GenSC-6G & Test & ResNet50 & 64.635 & 61.146 & 68.385 & $+3.75$ & {\boldmath$+7.24$} \\
+GenSC-6G & Test & SwinT & 61.290 & 63.441 & 61.290 & $+0.00$ & $-2.15$ \\
 \midrule
-\multicolumn{5}{@{}l}{negative / zero / positive} & 7\,/\,1\,/\,2 \\
-\multicolumn{5}{@{}l}{two-sided binomial $p$} & 0.344 \\
-\multicolumn{5}{@{}l}{median of $\Delta$ (signed)} & $-0.52$ \\
-\multicolumn{5}{@{}l}{median of $|\Delta|$} & 1.08 \\
+\multicolumn{7}{@{}l}{negative / zero / positive} & 7\,/\,1\,/\,2 \\
+\multicolumn{7}{@{}l}{two-sided binomial $p$} & 0.344 \\
+\multicolumn{7}{@{}l}{median of $\Delta_Q$ (signed)} & $-0.52$ \\
+\multicolumn{7}{@{}l}{median of $|\Delta_Q|$} & 1.08 \\
+\multicolumn{7}{@{}l}{median of $|\Delta_{\mathrm{int}}|$} & 1.06 \\
+\multicolumn{7}{@{}l}{median of the confound $|\Delta_A|$} & 1.72 \\
 \bottomrule
 \end{tabular}
 \end{table*}

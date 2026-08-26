@@ -158,16 +158,27 @@ def main():
                            ("SwinT", "KAN-SwinT", "Quantum-KAN-SwinT")):
             if kan not in by or q not in by:
                 continue
+            base = by.get(bb, [])
             for k, (a, b) in enumerate(zip(by[kan], by[q])):
                 if len(a["metrics"]) > col and len(b["metrics"]) > col:
                     accA = 100 * a["metrics"][col]
                     accB = 100 * b["metrics"][col]
                     d = accB - accA
+                    # ⛔ DAY LA CHO SAI NHAN. Doc ngoai vong hai: bai goi 1,08 pp la
+                    # "the median effect the study interprets", nhung 1,08 la trung vi
+                    # cua |Q-KAN-X trừ KAN-X|, tuc hieu DA SUA CUA CHINH TA. Cai bai
+                    # dich dien giai la Q-KAN-X trừ X, so voi XUONG SONG TRAN, va no
+                    # gop ca lop KAN. Hai dai luong khac nhau, va su trung hop o tieu
+                    # de ("sd giua seed = hieu bai dich dien giai") doi nghia han khi
+                    # goi dung ten. Nay giu ca ba do chinh xac de bang tu bay ra ca
+                    # HIEU BAI DICH DIEN GIAI lan THANH PHAN GAY NHIEU (lop KAN).
+                    accX = (100 * base[k]["metrics"][col]
+                            if k < len(base) and len(base[k]["metrics"]) > col else None)
                     # nhan khoi: chi dan khi bang co NHIEU khoi VA ta doc duoc so hieu
                     lab = ""
                     if len(by[kan]) > 1 and scen and len(scen[0]) == len(by[kan]):
                         lab = " (Sc.\\ %s)" % scen[0][k]
-                    alld.append((num, bb, d, accA, accB, lab))
+                    alld.append((num, bb, d, accA, accB, lab, accX))
                     print("        %-10s%-10s %7.2f - %7.2f = %+6.2f"
                           % (bb, lab, accB, accA, d))
 
@@ -222,6 +233,14 @@ def main():
          # nhan mo ho va phep tinh khong tai lap duoc tu bang. Nay in CA HAI.
          "\\newcommand{\\tgtMedSigned}{%+.2f}" % st.median([x[2] for x in alld]),
          "\\newcommand{\\tgtMedAbs}{%.2f}" % st.median([abs(x[2]) for x in alld]),
+         # ⛔ BA DAI LUONG KHAC NHAU, ban truoc goi CHUNG mot ten:
+         #   tgtMedAbs      = median |Q-KAN-X  - KAN-X|  -> hieu DA SUA cua TA
+         #   tgtMedAbsInt   = median |Q-KAN-X  - X|      -> hieu BAI DICH DIEN GIAI
+         #   tgtMedAbsConf  = median |KAN-X    - X|      -> THANH PHAN GAY NHIEU
+         "\\newcommand{\\tgtMedAbsInt}{%.2f}"
+         % st.median([abs(x[4] - x[6]) for x in alld if x[6] is not None]),
+         "\\newcommand{\\tgtMedAbsConf}{%.2f}"
+         % st.median([abs(x[3] - x[6]) for x in alld if x[6] is not None]),
          # ⛔ PHEP THU MA CHINH BAI NAY DANG LE PHAI TU AP CHO MINH.
          # Doc ngoai y kien 3: "7 am / 1 khong / 2 duong" la tieu de cua muc T1, nhung
          # duoi gia thuyet dau ngau nhien thi ti le do KHONG khac ngau nhien:
@@ -240,7 +259,7 @@ def main():
     if len(deltas) >= 2:
         M.append("\\newcommand{\\tgtEntParams}{%d}" % (max(deltas) - min(deltas)))
     seen = {}
-    for num, bb, d, _a, _b, _l in alld:
+    for num, bb, d, _a, _b, _l, _x in alld:
         k = tbl[num] + bb.replace("50", "")
         seen[k] = seen.get(k, 0) + 1
         M.append("\\newcommand{\\tgtD%s%s}{%+.2f}" % (k, W[seen[k]], d))
@@ -265,16 +284,17 @@ def main():
           "text is derivable here.}"),
          "\\label{tab:target}",
          "\\small",
-         "\\begin{tabular}{@{}lllrrr@{}}", "\\toprule",
-         ("Task & Metric & Backbone & \\textsc{kan-}$X$ & "
-          "\\textsc{q-kan-}$X$ & $\\Delta$ (pp) \\\\"), "\\midrule"]
+         "\\begin{tabular}{@{}lllrrrrr@{}}", "\\toprule",
+         ("Task & Metric & Backbone & $X$ & \\textsc{kan-}$X$ & "
+          "\\textsc{q-kan-}$X$ & $\\Delta_{\\mathrm{int}}$ & $\\Delta_Q$ \\\\"),
+         ("& & & & & & (pp) & (pp) \\\\"), "\\midrule"]
     # ⛔ MOI DONG MANG DU NHAN CUA NO. Ban truoc bo trong o "Task" khi trung voi dong
     # tren, nen ba dong DeepSense/ResNet50 in ra GIONG HET NHAU va nguoi doc khong biet
     # chung la ba cai gi. Do la loi NOI DUNG. Nay lap lai nhan, va nhan mang so hieu
     # kich ban trich tu van xuoi bai dich.
     # Va in ca HAI do chinh xac nguon: phep tru trong cot cuoi tu kiem duoc tai cho,
     # dung dieu doc ngoai doi ("every figure quoted in the text is derivable here").
-    for num, bb, dd, accA, accB, lab in alld:
+    for num, bb, dd, accA, accB, lab, accX in alld:
         nm = DS[num] + lab
         mt = out[num]["acc_col_name"]
         # Dam = CUC TRI cua cot, khong phai "gia tri tot nhat". Bang nay dang cho
@@ -282,17 +302,25 @@ def main():
         # hai dau mut lam thay bien do do ngay lap tuc.
         lo, hi = min(x[2] for x in alld), max(x[2] for x in alld)
         cell = ("{\\boldmath$%+.2f$}" if dd in (lo, hi) else "$%+.2f$") % dd
-        T.append("%s & %s & %s & %.3f & %.3f & %s \\\\"
-                 % (nm, mt, bb, accA, accB, cell))
+        dint = (accB - accX) if accX is not None else None
+        T.append("%s & %s & %s & %s & %.3f & %.3f & %s & %s \\\\"
+                 % (nm, mt, bb,
+                    ("%.3f" % accX) if accX is not None else "--",
+                    accA, accB,
+                    ("$%+.2f$" % dint) if dint is not None else "--", cell))
     T += ["\\midrule",
-          "\\multicolumn{5}{@{}l}{negative / zero / positive} & %d\\,/\\,%d\\,/\\,%d \\\\"
+          "\\multicolumn{7}{@{}l}{negative / zero / positive} & %d\\,/\\,%d\\,/\\,%d \\\\"
           % (neg, zer, pos),
-          "\\multicolumn{5}{@{}l}{two-sided binomial $p$} & %.3f \\\\"
+          "\\multicolumn{7}{@{}l}{two-sided binomial $p$} & %.3f \\\\"
           % binom_two(neg, len(alld)),
-          "\\multicolumn{5}{@{}l}{median of $\\Delta$ (signed)} & $%+.2f$ \\\\"
+          "\\multicolumn{7}{@{}l}{median of $\\Delta_Q$ (signed)} & $%+.2f$ \\\\"
           % st.median([x[2] for x in alld]),
-          "\\multicolumn{5}{@{}l}{median of $|\\Delta|$} & %.2f \\\\"
+          "\\multicolumn{7}{@{}l}{median of $|\\Delta_Q|$} & %.2f \\\\"
           % st.median([abs(x[2]) for x in alld]),
+          "\\multicolumn{7}{@{}l}{median of $|\\Delta_{\\mathrm{int}}|$} & %s \\\\"
+          % ("%.2f" % st.median([abs(x[4] - x[6]) for x in alld if x[6] is not None])),
+          "\\multicolumn{7}{@{}l}{median of the confound $|\\Delta_A|$} & %s \\\\"
+          % ("%.2f" % st.median([abs(x[3] - x[6]) for x in alld if x[6] is not None])),
           "\\bottomrule", "\\end{tabular}", "\\end{table*}"]
     (ROOT / "results" / "tables" / "tab_target.tex").write_text(
         "\n".join(T) + "\n", encoding="utf-8")
@@ -349,16 +377,17 @@ def main():
           "text is derivable here.}"),
          "\\label{tab:target}",
          "\\small",
-         "\\begin{tabular}{@{}lllrrr@{}}", "\\toprule",
-         ("Task & Metric & Backbone & \\textsc{kan-}$X$ & "
-          "\\textsc{q-kan-}$X$ & $\\Delta$ (pp) \\\\"), "\\midrule"]
+         "\\begin{tabular}{@{}lllrrrrr@{}}", "\\toprule",
+         ("Task & Metric & Backbone & $X$ & \\textsc{kan-}$X$ & "
+          "\\textsc{q-kan-}$X$ & $\\Delta_{\\mathrm{int}}$ & $\\Delta_Q$ \\\\"),
+         ("& & & & & & (pp) & (pp) \\\\"), "\\midrule"]
     # ⛔ MOI DONG MANG DU NHAN CUA NO. Ban truoc bo trong o "Task" khi trung voi dong
     # tren, nen ba dong DeepSense/ResNet50 in ra GIONG HET NHAU va nguoi doc khong biet
     # chung la ba cai gi. Do la loi NOI DUNG. Nay lap lai nhan, va nhan mang so hieu
     # kich ban trich tu van xuoi bai dich.
     # Va in ca HAI do chinh xac nguon: phep tru trong cot cuoi tu kiem duoc tai cho,
     # dung dieu doc ngoai doi ("every figure quoted in the text is derivable here").
-    for num, bb, dd, accA, accB, lab in alld:
+    for num, bb, dd, accA, accB, lab, accX in alld:
         nm = DS[num] + lab
         mt = out[num]["acc_col_name"]
         # Dam = CUC TRI cua cot, khong phai "gia tri tot nhat". Bang nay dang cho
@@ -366,17 +395,25 @@ def main():
         # hai dau mut lam thay bien do do ngay lap tuc.
         lo, hi = min(x[2] for x in alld), max(x[2] for x in alld)
         cell = ("{\\boldmath$%+.2f$}" if dd in (lo, hi) else "$%+.2f$") % dd
-        T.append("%s & %s & %s & %.3f & %.3f & %s \\\\"
-                 % (nm, mt, bb, accA, accB, cell))
+        dint = (accB - accX) if accX is not None else None
+        T.append("%s & %s & %s & %s & %.3f & %.3f & %s & %s \\\\"
+                 % (nm, mt, bb,
+                    ("%.3f" % accX) if accX is not None else "--",
+                    accA, accB,
+                    ("$%+.2f$" % dint) if dint is not None else "--", cell))
     T += ["\\midrule",
-          "\\multicolumn{5}{@{}l}{negative / zero / positive} & %d\\,/\\,%d\\,/\\,%d \\\\"
+          "\\multicolumn{7}{@{}l}{negative / zero / positive} & %d\\,/\\,%d\\,/\\,%d \\\\"
           % (neg, zer, pos),
-          "\\multicolumn{5}{@{}l}{two-sided binomial $p$} & %.3f \\\\"
+          "\\multicolumn{7}{@{}l}{two-sided binomial $p$} & %.3f \\\\"
           % binom_two(neg, len(alld)),
-          "\\multicolumn{5}{@{}l}{median of $\\Delta$ (signed)} & $%+.2f$ \\\\"
+          "\\multicolumn{7}{@{}l}{median of $\\Delta_Q$ (signed)} & $%+.2f$ \\\\"
           % st.median([x[2] for x in alld]),
-          "\\multicolumn{5}{@{}l}{median of $|\\Delta|$} & %.2f \\\\"
+          "\\multicolumn{7}{@{}l}{median of $|\\Delta_Q|$} & %.2f \\\\"
           % st.median([abs(x[2]) for x in alld]),
+          "\\multicolumn{7}{@{}l}{median of $|\\Delta_{\\mathrm{int}}|$} & %s \\\\"
+          % ("%.2f" % st.median([abs(x[4] - x[6]) for x in alld if x[6] is not None])),
+          "\\multicolumn{7}{@{}l}{median of the confound $|\\Delta_A|$} & %s \\\\"
+          % ("%.2f" % st.median([abs(x[3] - x[6]) for x in alld if x[6] is not None])),
           "\\bottomrule", "\\end{tabular}", "\\end{table*}"]
     (ROOT / "results" / "tables" / "tab_target.tex").write_text(
         "\n".join(T) + "\n", encoding="utf-8")

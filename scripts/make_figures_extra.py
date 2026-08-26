@@ -212,7 +212,7 @@ def fig_metric(meta, med_effect):
                     mfc="white", mec=A, mew=0.8)
     ax.axhline(med_effect, color=C, lw=FST.LW['accent'], ls="--")
     ax.text(len(VAR) - 0.55, med_effect + 0.12,
-            "median effect the study interprets (%.2f pp)" % med_effect,
+            "median PQC effect, chain restored (%.2f pp)" % med_effect,
             fontsize=FST.FS['note'], color=C, ha="right", va="bottom")
     ax.axhline(st.median(sp), color=GRAY, lw=FST.LW['rule'], ls=":")
     # ⛔ HAI DUONG KE CACH NHAU 0,13 pp, va ban truoc dat CA HAI nhan o phia TREN
@@ -231,7 +231,7 @@ def fig_metric(meta, med_effect):
     ax.set_ylabel("spread across the three\nsummary metrics (pp)")
     ax.set_xlim(-0.5, len(VAR) - 0.5)
     n_over = sum(1 for x in sp if x > med_effect)
-    ax.set_title("%d of %d runs spread further than the interpreted effect"
+    ax.set_title("%d of %d runs spread further than that effect"
                  % (n_over, len(sp)), fontsize=FST.FS['panel'], color=GRAY, loc="left")
     fig.tight_layout()
     declare("fig_metric", fig)

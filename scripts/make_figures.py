@@ -181,7 +181,7 @@ def fig_t2(runs, med_effect, pairs):
     for yy in (base, base + med_effect):
         ax.plot([xr - 0.08, xr + 0.08], [yy, yy], color=C, lw=FST.LW['data'])
     ax.text(xr, base + med_effect + 0.35,
-            "median\neffect the\nstudy\ninterprets\n(%.2f pp)" % med_effect,
+            "median\nPQC effect,\nchain\nrestored\n(%.2f pp)" % med_effect,
             fontsize=FST.FS['note'], color=C, ha="center", va="bottom", linespacing=1.15)
     ax.set_xticks(range(len(VAR)))
     ax.set_xticklabels([SHORT[v] for v in VAR], fontsize=FST.FS['note'])
