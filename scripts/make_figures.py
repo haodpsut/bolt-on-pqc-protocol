@@ -67,12 +67,7 @@ plt.rcParams.update(FST.rcparams([ROOT / "results" / "tables" / f for f in
 # do, macro cua ban thao chua ton tai, nen "\\fullParams" lam no chet voi
 # "Undefined control sequence" va KHONG sinh ra hinh nao. Nap dung cac tep macro vao
 # preamble cua pgf, bang duong dan TUYET DOI vi matplotlib chay LaTeX trong thu muc tam.
-_MACROS = [OUT.parent.parent / "repo" / "results" / "tables" / f
-           for f in ("macros.tex", "target_macros.tex", "verify_macros.tex",
-                     "machine_macros.tex")]
-plt.rcParams["pgf.preamble"] = "\n".join(
-    ["\\providecommand{\\mathdefault}[1]{#1}"]
-    + ["\\input{%s}" % m.resolve().as_posix() for m in _MACROS if m.exists()])
+plt.rcParams["pgf.preamble"] = FST.pgf_preamble(ROOT)
 
 # KHO THAT o che do HAI COT, do bang \the\columnwidth / \the\textwidth:
 #   mot cot 3,49 inch  |  hai cot 7,22 inch

@@ -118,3 +118,33 @@ def rcparams(macro_files):
         "ytick.major.width": LW["rule"],
         "lines.linewidth": LW["data"],
     }
+
+
+# ── PREAMBLE cho .pgf ───────────────────────────────────────────────────────
+# ⛔ HAI CA THAT, deu chi lo ra khi chay tu CLONE SACH, 26/08/2026.
+#
+# (1) Ban truoc nap macro bang \input{<duong dan TUYET DOI>}, vi matplotlib chay mot
+#     tien trinh LaTeX rieng trong thu muc TAM nen duong dan tuong doi khong tro dung.
+#     He qua: moi tep .pgf mang nguyen duong dan thu muc nha cua may sinh ra no. Hai
+#     may khac nhau cho hai tep .pgf khac nhau => phep thu null "byte y het" chi dung
+#     TREN MOT MAY, va no am tham dua duong dan cuc bo vao artifact cong bo.
+#
+# (2) Duong dan do lai duoc dung tu OUT.parent.parent/"repo"/... , tuc no gia dinh
+#     cay thu muc CUA BAN THAO. Trong clone thi khong co, `m.exists()` tra False,
+#     macro khong duoc nap, va pdflatex chet o make_figures_extra vi \fullParams.
+#
+# Cach dung: NOI TUYEN dinh nghia macro thang vao preamble. Khong duong dan, khong gia
+# dinh cay thu muc, va .pgf giong het byte tren may bat ky. Dung \providecommand chu
+# khong \newcommand vi ban thao cung nap chinh cac macro do.
+def pgf_preamble(root):
+    """root = goc kho artifact (chua results/tables/)."""
+    import re
+    out = ["\\providecommand{\\mathdefault}[1]{#1}"]
+    for f in ("macros.tex", "target_macros.tex", "verify_macros.tex", "machine_macros.tex"):
+        p = Path(root) / "results" / "tables" / f
+        if not p.exists():
+            continue
+        for m in re.finditer(r"^\\newcommand\{\\(\w+)\}\{(.*)\}\s*$",
+                             p.read_text(encoding="utf-8"), re.M):
+            out.append("\\providecommand{\\%s}{%s}" % (m.group(1), m.group(2)))
+    return "\n".join(out)
