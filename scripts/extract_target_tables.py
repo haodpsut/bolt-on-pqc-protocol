@@ -21,7 +21,9 @@ Bang tham so cua ho ngu y HAI mach khac nhau. Bai khong khai su khac biet nay o 
 """
 from __future__ import annotations
 import json
+import math
 import re
+import statistics as st
 import subprocess
 import sys
 from pathlib import Path
@@ -47,6 +49,14 @@ TABLES = {"III": ("RSSCN7", 0, "Accuracy"),
 LINE = re.compile(
     r"^\s*(Quantum-KAN-ResNet50|Quantum-KAN-SwinT|KAN-ResNet50|KAN-SwinT|ResNet50|SwinT)"
     r"\s+([\d,]{7,})\s+(.*)$")
+
+
+def binom_two(k, n, p=0.5):
+    """Phep thu nhi thuc HAI PHIA, cach cong xac suat cua moi ket cuc khong-nhieu-kha-
+    nang-hon ket cuc quan sat. Viet tay de khong keo them scipy vao artifact."""
+    pr = [math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(n + 1)]
+    obs = pr[k]
+    return min(1.0, sum(x for x in pr if x <= obs + 1e-12))
 
 
 def main():
@@ -168,10 +178,32 @@ def main():
          "\\newcommand{\\tgtZero}{%d}" % zer,
          "\\newcommand{\\tgtPos}{%d}" % pos,
          "\\newcommand{\\tgtMinDelta}{%+.2f}" % min(d for _, _, d in alld),
-         "\\newcommand{\\tgtMaxDelta}{%+.2f}" % max(d for _, _, d in alld)]
+         "\\newcommand{\\tgtMaxDelta}{%+.2f}" % max(d for _, _, d in alld),
+         # ⛔ HAI TRUNG VI, VA BAI PHAI NOI RO DUNG CAI NAO.
+         # Doc ngoai 26/08 (Claude Max, Major Revision, y kien 2): con so 1,08 chay
+         # khap bai ma "khong rut ra duoc tu bang nao"; ai tinh trung vi cua Bang 2 se
+         # ra -0,52. Dung. 1,08 la trung vi cua TRI TUYET DOI, -0,52 la trung vi CO
+         # DAU. Ban truoc chi in mot cai va goi no la "the median PQC effect", tuc
+         # nhan mo ho va phep tinh khong tai lap duoc tu bang. Nay in CA HAI.
+         "\\newcommand{\\tgtMedSigned}{%+.2f}" % st.median([d for _, _, d in alld]),
+         "\\newcommand{\\tgtMedAbs}{%.2f}" % st.median([abs(d) for _, _, d in alld]),
+         # ⛔ PHEP THU MA CHINH BAI NAY DANG LE PHAI TU AP CHO MINH.
+         # Doc ngoai y kien 3: "7 am / 1 khong / 2 duong" la tieu de cua muc T1, nhung
+         # duoi gia thuyet dau ngau nhien thi ti le do KHONG khac ngau nhien:
+         # nhi thuc hai phia, n=10, k=7 => p = 0,344. Bai di bat nguoi khac vi dien
+         # giai chenh lech khong phan biet duoc voi nhieu, ma chinh no lai de mot ti le
+         # khong phan biet duoc voi tung dong xu o ngay tieu de. Phai IN ra.
+         "\\newcommand{\\tgtSignP}{%.3f}" % binom_two(neg, len(alld)),
+         "\\newcommand{\\tgtSignN}{%d}" % len(alld)]
     for dp in sorted(deltas):
         M.append("\\newcommand{\\tgtPqcParams%s}{%d}"
                  % ("Small" if dp == min(deltas) else "Large", dp))
+    # ⛔ HIEU giua hai so dem = so tham so cua vong rang buoc CO THAM SO. Toi da GO TAY
+    # "72" vao hinh mach va vao §4.2 ("adds 72"), va cong xuat xu bat dung no. 72 khong
+    # phai hang so: no la 152 - 80, tuc no doi neu bang cua bai dich duoc trich lai.
+    # Moi so IN RA phai co mot cho o, ke ca so nam ben trong mot hinh ve tay.
+    if len(deltas) >= 2:
+        M.append("\\newcommand{\\tgtEntParams}{%d}" % (max(deltas) - min(deltas)))
     seen = {}
     for num, bb, d in alld:
         k = tbl[num] + bb.replace("50", "")
@@ -194,18 +226,37 @@ def main():
           "\\textsc{Quantum-KAN-}$X$ minus \\textsc{KAN-}$X$, the only difference that "
           "isolates the quantum module. All values are arithmetic on the study's own "
           "published tables; no re-execution is involved. The study compares against the "
-          "bare backbone instead, which moves the KAN layer and the PQC together.}"),
+          "bare backbone instead, which moves the KAN layer and the PQC together. "
+          "\\textbf{Bold} marks the largest and the smallest cell: for the same module, "
+          "the study's own numbers span %.2f\\,pp and disagree in sign. The last three "
+          "rows are computed from the cells above so that every figure quoted in the "
+          "text is derivable here: note that the signed and absolute medians differ in "
+          "sign as well as magnitude, and that the sign split alone does not differ "
+          "from chance.}"
+          % (max(x for _, _, x in alld) - min(x for _, _, x in alld))),
          "\\label{tab:target}",
+         "\\small",
          "\\begin{tabular}{@{}llr@{}}", "\\toprule",
          "Task & Backbone & $\\Delta$ (pp) \\\\", "\\midrule"]
     prev = None
     for num, bb, dd in alld:
         nm = DS[num] if num != prev else ""
         prev = num
-        T.append("%s & %s & $%+.2f$ \\\\" % (nm, bb, dd))
+        # Dam = CUC TRI cua cot, khong phai "gia tri tot nhat". Bang nay dang cho
+        # thay cac o cua chinh bai dich TRAI DAU va trai nhau toi %.1f pp; danh dau
+        # hai dau mut lam thay bien do do ngay lap tuc.
+        lo, hi = min(x for _, _, x in alld), max(x for _, _, x in alld)
+        cell = ("{\\boldmath$%+.2f$}" if dd in (lo, hi) else "$%+.2f$") % dd
+        T.append("%s & %s & %s \\\\" % (nm, bb, cell))
     T += ["\\midrule",
           "\\multicolumn{2}{@{}l}{negative / zero / positive} & %d\\,/\\,%d\\,/\\,%d \\\\"
           % (neg, zer, pos),
+          "\\multicolumn{2}{@{}l}{two-sided binomial $p$} & %.3f \\\\"
+          % binom_two(neg, len(alld)),
+          "\\multicolumn{2}{@{}l}{median of $\\Delta$ (signed)} & $%+.2f$ \\\\"
+          % st.median([d for _, _, d in alld]),
+          "\\multicolumn{2}{@{}l}{median of $|\\Delta|$} & %.2f \\\\"
+          % st.median([abs(d) for _, _, d in alld]),
           "\\bottomrule", "\\end{tabular}", "\\end{table}"]
     (ROOT / "results" / "tables" / "tab_target.tex").write_text(
         "\n".join(T) + "\n", encoding="utf-8")
@@ -258,18 +309,37 @@ def main():
           "\\textsc{Quantum-KAN-}$X$ minus \\textsc{KAN-}$X$, the only difference that "
           "isolates the quantum module. All values are arithmetic on the study's own "
           "published tables; no re-execution is involved. The study compares against the "
-          "bare backbone instead, which moves the KAN layer and the PQC together.}"),
+          "bare backbone instead, which moves the KAN layer and the PQC together. "
+          "\\textbf{Bold} marks the largest and the smallest cell: for the same module, "
+          "the study's own numbers span %.2f\\,pp and disagree in sign. The last three "
+          "rows are computed from the cells above so that every figure quoted in the "
+          "text is derivable here: note that the signed and absolute medians differ in "
+          "sign as well as magnitude, and that the sign split alone does not differ "
+          "from chance.}"
+          % (max(x for _, _, x in alld) - min(x for _, _, x in alld))),
          "\\label{tab:target}",
+         "\\small",
          "\\begin{tabular}{@{}llr@{}}", "\\toprule",
          "Task & Backbone & $\\Delta$ (pp) \\\\", "\\midrule"]
     prev = None
     for num, bb, dd in alld:
         nm = DS[num] if num != prev else ""
         prev = num
-        T.append("%s & %s & $%+.2f$ \\\\" % (nm, bb, dd))
+        # Dam = CUC TRI cua cot, khong phai "gia tri tot nhat". Bang nay dang cho
+        # thay cac o cua chinh bai dich TRAI DAU va trai nhau toi %.1f pp; danh dau
+        # hai dau mut lam thay bien do do ngay lap tuc.
+        lo, hi = min(x for _, _, x in alld), max(x for _, _, x in alld)
+        cell = ("{\\boldmath$%+.2f$}" if dd in (lo, hi) else "$%+.2f$") % dd
+        T.append("%s & %s & %s \\\\" % (nm, bb, cell))
     T += ["\\midrule",
           "\\multicolumn{2}{@{}l}{negative / zero / positive} & %d\\,/\\,%d\\,/\\,%d \\\\"
           % (neg, zer, pos),
+          "\\multicolumn{2}{@{}l}{two-sided binomial $p$} & %.3f \\\\"
+          % binom_two(neg, len(alld)),
+          "\\multicolumn{2}{@{}l}{median of $\\Delta$ (signed)} & $%+.2f$ \\\\"
+          % st.median([d for _, _, d in alld]),
+          "\\multicolumn{2}{@{}l}{median of $|\\Delta|$} & %.2f \\\\"
+          % st.median([abs(d) for _, _, d in alld]),
           "\\bottomrule", "\\end{tabular}", "\\end{table}"]
     (ROOT / "results" / "tables" / "tab_target.tex").write_text(
         "\n".join(T) + "\n", encoding="utf-8")

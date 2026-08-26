@@ -1,0 +1,29 @@
+# HANG SO GIAO THUC cua bai nay. Moi dong: "so  # ly do".
+# ⚠ BAT BUOC co ly do. Them mot con so vao day ma khong kem ly do la cach im lang
+# lam cong het keu thay vi sua bai.
+8      # so qubit (bai dich khai)
+10     # so lop PQC (bai dich khai)
+50     # so epoch (bai dich khai)
+32     # batch size (bai dich khai)
+5      # patience cua ReduceLROnPlateau (bai dich khai)
+0.1    # he so giam lr (bai dich khai)
+80     # phan tram tap huan luyen; va so tham so PQC
+20     # phan tram tap kiem tra
+224    # kich thuoc cat anh — LUA CHON CUA TA, da khai trong §4
+256    # kich thuoc thu nho; va so bien do cua 8 qubit — LUA CHON CUA TA
+255    # can tren cua tong trong cong thuc ma hoa bien do: 2^8 - 1
+2800   # so anh RSSCN7
+7      # so lop RSSCN7
+400    # so anh moi lop RSSCN7
+2048   # so chieu dac trung ResNet50
+9      # so lop rang buoc trong ansatz 152 tham so
+6      # so quyet dinh bai dich khong khai
+3      # so phep thu cua giao thuc
+2      # so dieu kien null; va so GPU
+4      # so phep so ghep cap; va so phep thu xac minh mo phong
+1      # so may dung de chay
+0.05   # muc alpha
+4090   # ten model GPU, khong phai mot phep do
+1811.04968  # arXiv id
+2404.19756  # arXiv id
+2407.11075  # arXiv id

@@ -1,0 +1,6 @@
+torch>=2.2
+torchvision>=0.17
+numpy>=1.26
+matplotlib>=3.8
+pennylane>=0.35      # chi dung o scripts/verify_pqc.py, doi chieu doc lap
+pdfplumber>=0.11     # chi dung o scripts/extract_target_tables.py
