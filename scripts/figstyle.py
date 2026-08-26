@@ -79,7 +79,7 @@ MS = {
 #   + geometry khop BAN IN QMI            HAI cot : columnwidth 238,24 pt = 3,309 in
 #                                                  textwidth   493,28 pt = 6,851 in
 # Ve o 3,25 / 6,80 in de chua le lam tron va vien cua .pgf.
-W1, W2 = 3.25, 6.80
+W1, W2 = 3.25, 6.70
 
 FIGW = {
     "fig_t1":     W2,   # 10 dong nhan dai

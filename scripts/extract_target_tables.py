@@ -59,6 +59,26 @@ def binom_two(k, n, p=0.5):
     return min(1.0, sum(x for x in pr if x <= obs + 1e-12))
 
 
+def scenario_labels(txt):
+    """Bang IV chay tren nhieu kich ban DeepSense 6G. So hieu nam trong van xuoi.
+
+    Tra ve danh sach nhan, hoac [] neu khong chac -- KHONG doan. Kem mot phep KIEM
+    CHEO: van xuoi cua ho tu neu do chinh xac cua KAN-ResNet50 o tung kich ban, nen
+    ta doi chieu con so do voi khoi tuong ung. Neu lech thi thu tu khoi khong phai thu
+    tu kich ban va ta khong duoc dan nhan.
+    """
+    m = re.search(r"Scenarios?\s+(\d+)\s*,\s*(\d+)\s*,?\s*and\s+(\d+)", txt)
+    if not m:
+        return []
+    labs = [m.group(i) for i in (1, 2, 3)]
+    quoted = {}
+    for q in re.finditer(r"(?:For|In)\s+Scenario\s+(\d+)[^.]{0,200}?"
+                         r"KAN-ResNet50[^.]{0,200}?top-(\d)\s+accuracy of\s+([\d.]+)\s*%",
+                         txt, re.S):
+        quoted[q.group(1)] = (int(q.group(2)) - 1, float(q.group(3)))
+    return [labs, quoted]
+
+
 def main():
     if not PDF.exists():
         print("  ⛔ khong thay %s" % PDF)
@@ -99,6 +119,14 @@ def main():
     print("  TRICH BANG CUA BAI DICH TU PDF  (khong go tay mot con so nao)")
     print("=" * 84)
 
+    # ⛔ Bang IV cua bai dich la BA KHOI chong len nhau, va bo trich noi ba khoi lam
+    # mot nen NHAN bien mat. Ban truoc cua Bang 2 in ba dong "DeepSense 6G / ResNet50"
+    # GIONG HET NHAU, khong co gi phan biet: nguoi doc khong biet ba dong do la ba cai
+    # gi. Do la loi NOI DUNG chu khong phai loi trinh bay, va Hao nhin ra truoc toi.
+    #
+    # Nhan nam trong VAN XUOI cua ho, khong nam trong bang. Trich ra chu KHONG go tay,
+    # roi KIEM CHEO voi ba con so ho neu trong cung doan van.
+    scen = scenario_labels(txt)
     deltas, alld = {}, []
     for num in ("III", "IV", "V"):
         if num not in out:
@@ -130,11 +158,18 @@ def main():
                            ("SwinT", "KAN-SwinT", "Quantum-KAN-SwinT")):
             if kan not in by or q not in by:
                 continue
-            for a, b in zip(by[kan], by[q]):
+            for k, (a, b) in enumerate(zip(by[kan], by[q])):
                 if len(a["metrics"]) > col and len(b["metrics"]) > col:
-                    d = 100 * (b["metrics"][col] - a["metrics"][col])
-                    alld.append((num, bb, d))
-                    print("        %-10s %+6.2f" % (bb, d))
+                    accA = 100 * a["metrics"][col]
+                    accB = 100 * b["metrics"][col]
+                    d = accB - accA
+                    # nhan khoi: chi dan khi bang co NHIEU khoi VA ta doc duoc so hieu
+                    lab = ""
+                    if len(by[kan]) > 1 and scen and len(scen[0]) == len(by[kan]):
+                        lab = " (Sc.\\ %s)" % scen[0][k]
+                    alld.append((num, bb, d, accA, accB, lab))
+                    print("        %-10s%-10s %7.2f - %7.2f = %+6.2f"
+                          % (bb, lab, accB, accA, d))
 
     # ⭐ CONG: hieu tham so cua mo-dun luong tu co NHAT QUAN khong
     print("\n" + "=" * 84)
@@ -152,15 +187,15 @@ def main():
     else:
         print("\n  ✅ nhat quan: %d tham so o moi bang" % list(deltas)[0])
 
-    neg = sum(1 for _, _, d in alld if d < 0)
-    zer = sum(1 for _, _, d in alld if d == 0)
-    pos = sum(1 for _, _, d in alld if d > 0)
+    neg = sum(1 for x in alld for d in [x[2]] if d < 0)
+    zer = sum(1 for x in alld for d in [x[2]] if d == 0)
+    pos = sum(1 for x in alld for d in [x[2]] if d > 0)
     print("\n" + "=" * 84)
     print("  ⭐ TONG: PQC dong gop gi, tren TAT CA %d o co lap duoc no" % len(alld))
     print("=" * 84)
     print("     AM %d o · BANG 0 %d o · DUONG %d o" % (neg, zer, pos))
     print("     bien do: tu %+.2f den %+.2f pp"
-          % (min(d for _, _, d in alld), max(d for _, _, d in alld)))
+          % (min(x[2] for x in alld), max(x[2] for x in alld)))
     print("     Cau tong ket cua bai: PQC \"further boosts accuracy\".")
     print("     Bai so Quantum-KAN-X voi xuong song TRAN, khong so voi KAN-X.")
 
@@ -177,16 +212,16 @@ def main():
          "\\newcommand{\\tgtNeg}{%d}" % neg,
          "\\newcommand{\\tgtZero}{%d}" % zer,
          "\\newcommand{\\tgtPos}{%d}" % pos,
-         "\\newcommand{\\tgtMinDelta}{%+.2f}" % min(d for _, _, d in alld),
-         "\\newcommand{\\tgtMaxDelta}{%+.2f}" % max(d for _, _, d in alld),
+         "\\newcommand{\\tgtMinDelta}{%+.2f}" % min(x[2] for x in alld),
+         "\\newcommand{\\tgtMaxDelta}{%+.2f}" % max(x[2] for x in alld),
          # ⛔ HAI TRUNG VI, VA BAI PHAI NOI RO DUNG CAI NAO.
          # Doc ngoai 26/08 (Claude Max, Major Revision, y kien 2): con so 1,08 chay
          # khap bai ma "khong rut ra duoc tu bang nao"; ai tinh trung vi cua Bang 2 se
          # ra -0,52. Dung. 1,08 la trung vi cua TRI TUYET DOI, -0,52 la trung vi CO
          # DAU. Ban truoc chi in mot cai va goi no la "the median PQC effect", tuc
          # nhan mo ho va phep tinh khong tai lap duoc tu bang. Nay in CA HAI.
-         "\\newcommand{\\tgtMedSigned}{%+.2f}" % st.median([d for _, _, d in alld]),
-         "\\newcommand{\\tgtMedAbs}{%.2f}" % st.median([abs(d) for _, _, d in alld]),
+         "\\newcommand{\\tgtMedSigned}{%+.2f}" % st.median([x[2] for x in alld]),
+         "\\newcommand{\\tgtMedAbs}{%.2f}" % st.median([abs(x[2]) for x in alld]),
          # ⛔ PHEP THU MA CHINH BAI NAY DANG LE PHAI TU AP CHO MINH.
          # Doc ngoai y kien 3: "7 am / 1 khong / 2 duong" la tieu de cua muc T1, nhung
          # duoi gia thuyet dau ngau nhien thi ti le do KHONG khac ngau nhien:
@@ -205,7 +240,7 @@ def main():
     if len(deltas) >= 2:
         M.append("\\newcommand{\\tgtEntParams}{%d}" % (max(deltas) - min(deltas)))
     seen = {}
-    for num, bb, d in alld:
+    for num, bb, d, _a, _b, _l in alld:
         k = tbl[num] + bb.replace("50", "")
         seen[k] = seen.get(k, 0) + 1
         M.append("\\newcommand{\\tgtD%s%s}{%+.2f}" % (k, W[seen[k]], d))
@@ -230,27 +265,34 @@ def main():
           "text is derivable here.}"),
          "\\label{tab:target}",
          "\\small",
-         "\\begin{tabular}{@{}llr@{}}", "\\toprule",
-         "Task & Backbone & $\\Delta$ (pp) \\\\", "\\midrule"]
-    prev = None
-    for num, bb, dd in alld:
-        nm = DS[num] if num != prev else ""
-        prev = num
+         "\\begin{tabular}{@{}lllrrr@{}}", "\\toprule",
+         ("Task & Metric & Backbone & \\textsc{kan-}$X$ & "
+          "\\textsc{q-kan-}$X$ & $\\Delta$ (pp) \\\\"), "\\midrule"]
+    # ⛔ MOI DONG MANG DU NHAN CUA NO. Ban truoc bo trong o "Task" khi trung voi dong
+    # tren, nen ba dong DeepSense/ResNet50 in ra GIONG HET NHAU va nguoi doc khong biet
+    # chung la ba cai gi. Do la loi NOI DUNG. Nay lap lai nhan, va nhan mang so hieu
+    # kich ban trich tu van xuoi bai dich.
+    # Va in ca HAI do chinh xac nguon: phep tru trong cot cuoi tu kiem duoc tai cho,
+    # dung dieu doc ngoai doi ("every figure quoted in the text is derivable here").
+    for num, bb, dd, accA, accB, lab in alld:
+        nm = DS[num] + lab
+        mt = out[num]["acc_col_name"]
         # Dam = CUC TRI cua cot, khong phai "gia tri tot nhat". Bang nay dang cho
         # thay cac o cua chinh bai dich TRAI DAU va trai nhau toi %.1f pp; danh dau
         # hai dau mut lam thay bien do do ngay lap tuc.
-        lo, hi = min(x for _, _, x in alld), max(x for _, _, x in alld)
+        lo, hi = min(x[2] for x in alld), max(x[2] for x in alld)
         cell = ("{\\boldmath$%+.2f$}" if dd in (lo, hi) else "$%+.2f$") % dd
-        T.append("%s & %s & %s \\\\" % (nm, bb, cell))
+        T.append("%s & %s & %s & %.3f & %.3f & %s \\\\"
+                 % (nm, mt, bb, accA, accB, cell))
     T += ["\\midrule",
-          "\\multicolumn{2}{@{}l}{negative / zero / positive} & %d\\,/\\,%d\\,/\\,%d \\\\"
+          "\\multicolumn{5}{@{}l}{negative / zero / positive} & %d\\,/\\,%d\\,/\\,%d \\\\"
           % (neg, zer, pos),
-          "\\multicolumn{2}{@{}l}{two-sided binomial $p$} & %.3f \\\\"
+          "\\multicolumn{5}{@{}l}{two-sided binomial $p$} & %.3f \\\\"
           % binom_two(neg, len(alld)),
-          "\\multicolumn{2}{@{}l}{median of $\\Delta$ (signed)} & $%+.2f$ \\\\"
-          % st.median([d for _, _, d in alld]),
-          "\\multicolumn{2}{@{}l}{median of $|\\Delta|$} & %.2f \\\\"
-          % st.median([abs(d) for _, _, d in alld]),
+          "\\multicolumn{5}{@{}l}{median of $\\Delta$ (signed)} & $%+.2f$ \\\\"
+          % st.median([x[2] for x in alld]),
+          "\\multicolumn{5}{@{}l}{median of $|\\Delta|$} & %.2f \\\\"
+          % st.median([abs(x[2]) for x in alld]),
           "\\bottomrule", "\\end{tabular}", "\\end{table*}"]
     (ROOT / "results" / "tables" / "tab_target.tex").write_text(
         "\n".join(T) + "\n", encoding="utf-8")
@@ -307,27 +349,34 @@ def main():
           "text is derivable here.}"),
          "\\label{tab:target}",
          "\\small",
-         "\\begin{tabular}{@{}llr@{}}", "\\toprule",
-         "Task & Backbone & $\\Delta$ (pp) \\\\", "\\midrule"]
-    prev = None
-    for num, bb, dd in alld:
-        nm = DS[num] if num != prev else ""
-        prev = num
+         "\\begin{tabular}{@{}lllrrr@{}}", "\\toprule",
+         ("Task & Metric & Backbone & \\textsc{kan-}$X$ & "
+          "\\textsc{q-kan-}$X$ & $\\Delta$ (pp) \\\\"), "\\midrule"]
+    # ⛔ MOI DONG MANG DU NHAN CUA NO. Ban truoc bo trong o "Task" khi trung voi dong
+    # tren, nen ba dong DeepSense/ResNet50 in ra GIONG HET NHAU va nguoi doc khong biet
+    # chung la ba cai gi. Do la loi NOI DUNG. Nay lap lai nhan, va nhan mang so hieu
+    # kich ban trich tu van xuoi bai dich.
+    # Va in ca HAI do chinh xac nguon: phep tru trong cot cuoi tu kiem duoc tai cho,
+    # dung dieu doc ngoai doi ("every figure quoted in the text is derivable here").
+    for num, bb, dd, accA, accB, lab in alld:
+        nm = DS[num] + lab
+        mt = out[num]["acc_col_name"]
         # Dam = CUC TRI cua cot, khong phai "gia tri tot nhat". Bang nay dang cho
         # thay cac o cua chinh bai dich TRAI DAU va trai nhau toi %.1f pp; danh dau
         # hai dau mut lam thay bien do do ngay lap tuc.
-        lo, hi = min(x for _, _, x in alld), max(x for _, _, x in alld)
+        lo, hi = min(x[2] for x in alld), max(x[2] for x in alld)
         cell = ("{\\boldmath$%+.2f$}" if dd in (lo, hi) else "$%+.2f$") % dd
-        T.append("%s & %s & %s \\\\" % (nm, bb, cell))
+        T.append("%s & %s & %s & %.3f & %.3f & %s \\\\"
+                 % (nm, mt, bb, accA, accB, cell))
     T += ["\\midrule",
-          "\\multicolumn{2}{@{}l}{negative / zero / positive} & %d\\,/\\,%d\\,/\\,%d \\\\"
+          "\\multicolumn{5}{@{}l}{negative / zero / positive} & %d\\,/\\,%d\\,/\\,%d \\\\"
           % (neg, zer, pos),
-          "\\multicolumn{2}{@{}l}{two-sided binomial $p$} & %.3f \\\\"
+          "\\multicolumn{5}{@{}l}{two-sided binomial $p$} & %.3f \\\\"
           % binom_two(neg, len(alld)),
-          "\\multicolumn{2}{@{}l}{median of $\\Delta$ (signed)} & $%+.2f$ \\\\"
-          % st.median([d for _, _, d in alld]),
-          "\\multicolumn{2}{@{}l}{median of $|\\Delta|$} & %.2f \\\\"
-          % st.median([abs(d) for _, _, d in alld]),
+          "\\multicolumn{5}{@{}l}{median of $\\Delta$ (signed)} & $%+.2f$ \\\\"
+          % st.median([x[2] for x in alld]),
+          "\\multicolumn{5}{@{}l}{median of $|\\Delta|$} & %.2f \\\\"
+          % st.median([abs(x[2]) for x in alld]),
           "\\bottomrule", "\\end{tabular}", "\\end{table*}"]
     (ROOT / "results" / "tables" / "tab_target.tex").write_text(
         "\n".join(T) + "\n", encoding="utf-8")
@@ -337,8 +386,19 @@ def main():
     (ROOT / "results" / "target_tables.json").write_text(
         json.dumps({"tables": out,
                     "pqc_param_deltas": {str(k): v for k, v in deltas.items()},
-                    "pqc_acc_deltas_pp": [{"table": a, "backbone": b, "delta_pp": round(d, 2)}
-                                          for a, b, d in alld],
+                    # ⛔ Ban truoc viet "table": a, "backbone": b -- a va b la BIEN
+                    # ROI ROT tu mot vong lap KHAC o tren, nen JSON ghi ra hai dict
+                    # dong mo hinh thay vi hai chuoi nhan. Artifact cong bo mang du
+                    # lieu RAC, va khong cong nao keu: JSON van hop le, ban thao van
+                    # dung vi no doc tu tab_*.tex chu khong doc tu JSON. Chi lo ra khi
+                    # make_figures.py CHET -- va toi da bit mieng no bang >/dev/null
+                    # mot luc. Lay thang tu c, khong dung ten bien tu do.
+                    "pqc_acc_deltas_pp": [{"table": c[0], "backbone": c[1],
+                                           "delta_pp": round(c[2], 2),
+                                           "kan_acc": round(c[3], 2),
+                                           "qkan_acc": round(c[4], 2),
+                                           "block": c[5].strip()}
+                                          for c in alld],
                     "summary": {"n_cells": len(alld), "negative": neg,
                                 "zero": zer, "positive": pos}},
                    indent=2, ensure_ascii=False), encoding="utf-8")

@@ -348,52 +348,82 @@
     {
       "table": "III",
       "backbone": "ResNet50",
-      "delta_pp": -0.18
+      "delta_pp": -0.18,
+      "kan_acc": 84.82,
+      "qkan_acc": 84.64,
+      "block": ""
     },
     {
       "table": "III",
       "backbone": "SwinT",
-      "delta_pp": 1.07
+      "delta_pp": 1.07,
+      "kan_acc": 85.89,
+      "qkan_acc": 86.96,
+      "block": ""
     },
     {
       "table": "IV",
       "backbone": "ResNet50",
-      "delta_pp": -1.09
+      "delta_pp": -1.09,
+      "kan_acc": 43.17,
+      "qkan_acc": 42.08,
+      "block": "(Sc.\\ 6)"
     },
     {
       "table": "IV",
       "backbone": "ResNet50",
-      "delta_pp": -0.86
+      "delta_pp": -0.86,
+      "kan_acc": 56.31,
+      "qkan_acc": 55.45,
+      "block": "(Sc.\\ 8)"
     },
     {
       "table": "IV",
       "backbone": "ResNet50",
-      "delta_pp": -3.69
+      "delta_pp": -3.69,
+      "kan_acc": 52.43,
+      "qkan_acc": 48.74,
+      "block": "(Sc.\\ 9)"
     },
     {
       "table": "IV",
       "backbone": "SwinT",
-      "delta_pp": 0.0
+      "delta_pp": 0.0,
+      "kan_acc": 43.17,
+      "qkan_acc": 43.17,
+      "block": "(Sc.\\ 6)"
     },
     {
       "table": "IV",
       "backbone": "SwinT",
-      "delta_pp": -1.74
+      "delta_pp": -1.74,
+      "kan_acc": 59.78,
+      "qkan_acc": 58.04,
+      "block": "(Sc.\\ 8)"
     },
     {
       "table": "IV",
       "backbone": "SwinT",
-      "delta_pp": -0.08
+      "delta_pp": -0.08,
+      "kan_acc": 51.09,
+      "qkan_acc": 51.01,
+      "block": "(Sc.\\ 9)"
     },
     {
       "table": "V",
       "backbone": "ResNet50",
-      "delta_pp": 7.24
+      "delta_pp": 7.24,
+      "kan_acc": 61.15,
+      "qkan_acc": 68.38,
+      "block": ""
     },
     {
       "table": "V",
       "backbone": "SwinT",
-      "delta_pp": -2.15
+      "delta_pp": -2.15,
+      "kan_acc": 63.44,
+      "qkan_acc": 61.29,
+      "block": ""
     }
   ],
   "summary": {

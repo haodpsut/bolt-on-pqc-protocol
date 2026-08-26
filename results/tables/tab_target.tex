@@ -4,25 +4,25 @@
 \caption{The PQC effect in the target study, recomputed against the correct baseline. Each row is one (task, backbone) cell and $\Delta$ is \textsc{Quantum-KAN-}$X$ minus \textsc{KAN-}$X$, the only difference that isolates the quantum module; every value is arithmetic on the study's own published tables. \textbf{Bold} marks the largest and smallest cell. The final rows are computed from the cells above, so every figure quoted in the text is derivable here.}
 \label{tab:target}
 \small
-\begin{tabular}{@{}llr@{}}
+\begin{tabular}{@{}lllrrr@{}}
 \toprule
-Task & Backbone & $\Delta$ (pp) \\
+Task & Metric & Backbone & \textsc{kan-}$X$ & \textsc{q-kan-}$X$ & $\Delta$ (pp) \\
 \midrule
-RSSCN7 & ResNet50 & $-0.18$ \\
- & SwinT & $+1.07$ \\
-DeepSense 6G & ResNet50 & $-1.09$ \\
- & ResNet50 & $-0.86$ \\
- & ResNet50 & {\boldmath$-3.69$} \\
- & SwinT & $+0.00$ \\
- & SwinT & $-1.74$ \\
- & SwinT & $-0.08$ \\
-GenSC-6G & ResNet50 & {\boldmath$+7.24$} \\
- & SwinT & $-2.15$ \\
+RSSCN7 & Accuracy & ResNet50 & 84.820 & 84.640 & $-0.18$ \\
+RSSCN7 & Accuracy & SwinT & 85.890 & 86.960 & $+1.07$ \\
+DeepSense 6G (Sc.\ 6) & Top-1 & ResNet50 & 43.170 & 42.080 & $-1.09$ \\
+DeepSense 6G (Sc.\ 8) & Top-1 & ResNet50 & 56.310 & 55.450 & $-0.86$ \\
+DeepSense 6G (Sc.\ 9) & Top-1 & ResNet50 & 52.430 & 48.740 & {\boldmath$-3.69$} \\
+DeepSense 6G (Sc.\ 6) & Top-1 & SwinT & 43.170 & 43.170 & $+0.00$ \\
+DeepSense 6G (Sc.\ 8) & Top-1 & SwinT & 59.780 & 58.040 & $-1.74$ \\
+DeepSense 6G (Sc.\ 9) & Top-1 & SwinT & 51.090 & 51.010 & $-0.08$ \\
+GenSC-6G & Test & ResNet50 & 61.146 & 68.385 & {\boldmath$+7.24$} \\
+GenSC-6G & Test & SwinT & 63.441 & 61.290 & $-2.15$ \\
 \midrule
-\multicolumn{2}{@{}l}{negative / zero / positive} & 7\,/\,1\,/\,2 \\
-\multicolumn{2}{@{}l}{two-sided binomial $p$} & 0.344 \\
-\multicolumn{2}{@{}l}{median of $\Delta$ (signed)} & $-0.52$ \\
-\multicolumn{2}{@{}l}{median of $|\Delta|$} & 1.08 \\
+\multicolumn{5}{@{}l}{negative / zero / positive} & 7\,/\,1\,/\,2 \\
+\multicolumn{5}{@{}l}{two-sided binomial $p$} & 0.344 \\
+\multicolumn{5}{@{}l}{median of $\Delta$ (signed)} & $-0.52$ \\
+\multicolumn{5}{@{}l}{median of $|\Delta|$} & 1.08 \\
 \bottomrule
 \end{tabular}
 \end{table*}

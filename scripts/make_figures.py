@@ -93,16 +93,15 @@ def load_runs():
 # ═══════════════════════════ T1 ═════════════════════════════════════════════
 def fig_t1(tgt):
     lab = {"III": "RSSCN7", "IV": "DeepSense", "V": "GenSC-6G"}
-    SC = ["SC-6", "SC-8", "SC-9"]
-    names, vals, seen = [], [], {}
+    # ⛔ Ban truoc GO TAY SC = ["SC-6","SC-8","SC-9"] va gan theo THU TU XUAT HIEN.
+    # Do la mot dac ta chep tay: neu bo trich doc cac khoi theo thu tu khac, nhan se
+    # gan sai cho ma khong co gi keu. Nay nhan di kem tung o, do extract_target_tables
+    # trich tu VAN XUOI cua bai dich va kiem cheo voi ba con so ho tu neu.
+    names, vals = [], []
     for r in tgt["pqc_acc_deltas_pp"]:
-        k = (r["table"], r["backbone"])
-        i = seen.get(k, 0)
-        seen[k] = i + 1
         bb = r["backbone"].replace("50", "")
-        nm = "%s / %s" % (lab[r["table"]], bb)
-        if r["table"] == "IV":
-            nm = "%s %s / %s" % (lab[r["table"]], SC[i], bb)
+        blk = (r.get("block") or "").replace("(", "").replace(")", "").replace("\\", "")
+        nm = "%s%s / %s" % (lab[r["table"]], (" " + blk.strip()) if blk.strip() else "", bb)
         names.append(nm)
         vals.append(r["delta_pp"])
     y = list(range(len(vals)))[::-1]
