@@ -365,7 +365,10 @@ def main():
           "\\newcommand{\\pqcFrac}{%.1f\\times 10^{-6}}" % (1e6 * (nq - nk) / nq),
           "\\newcommand{\\pqcPct}{%.5f}" % (100.0 * (nq - nk) / nq),
           "\\newcommand{\\paperMaxDelta}{%.2f}" % mx,
-          "\\newcommand{\\paperMedDelta}{%.2f}" % typ,
+          # ⛔ Day la trung vi cua |Delta|, KHONG phai trung vi co dau (= -0,52).
+          # Ten cu "paperMedDelta" khong noi len dieu do va doc ngoai bat dung
+          # cho mo ho ay. Ten moi tu khai ban chat.
+          "\\newcommand{\\paperMedAbsDelta}{%.2f}" % typ,
           "\\newcommand{\\sdMedian}{%.2f}" % sd_med,
           "\\newcommand{\\sdDiffMedian}{%.2f}" % sd_d_med,
           # ⚠ rhoTarget = chenh lech BAI DICH dien giai chia cho sigma_d CUA TA. No
